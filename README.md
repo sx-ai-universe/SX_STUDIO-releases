@@ -1,2 +1,2 @@
-# SX_STUDIO-releases
-Studio Universe: website and SX Studio downloads
+# SX Studio Universe
+The website and the SX Studio downloads.

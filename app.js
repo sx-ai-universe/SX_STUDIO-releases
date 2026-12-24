@@ -71,7 +71,7 @@ if ($("#sky")) {
 
 if ($("#product")) {
   const s = SOFTWARE.find((x) => x.id === new URLSearchParams(location.search).get("id")) || SOFTWARE[0];
-  document.title = `${s.name} · Studio Universe`;
+  document.title = `${s.name} · SX Studio Universe`;
   $("#product").innerHTML = `<section class="band phead"><div class="in"><div><div class="n"><img src="${s.logo}" alt=""><h1>${s.name}</h1></div><p>${s.short}</p>${downloads(s)}</div><div>${s.shot ? `<img class="shot" src="${s.shot}" alt="${s.name}-র স্ক্রিন">` : pic("tp-video-o1-1")}</div></div></section>
     <section class="band"><div class="in"><h2>ভিতরে যা আছে</h2>${(s.tools || []).map((t) => `<article class="tool" id="${t.id}">${face(t)}<div><h3>${t.name}</h3><p>${t.text}</p></div></article>`).join("")}</div></section>
     <section class="band" style="padding-top:0"><div class="in"><h2>দাম</h2><div class="plans">${plans(s).replace(/<a class="btn" [^]*?<\/a>/, "")}</div></div></section>
