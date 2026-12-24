@@ -66,10 +66,11 @@ if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-
 
 if ($("#sky")) {
   const s = SOFTWARE[0];
-  // six playing designs on one circle around the logo; the circle turns, the designs stay upright (style.css); the set before this one is the git tag hero-money-video. Name, width %
-  const around = [["share", 35], ["speed", 25], ["food", 35], ["coins", 26], ["globe", 35], ["pitha", 24]];
-  $("#sky").innerHTML = `<svg viewBox="0 0 100 92" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"><circle cx="50" cy="46" r="18"/><circle cx="50" cy="46" r="36"/><circle cx="50" cy="46" r="49"/></g><g class="dots" fill="#ffd02e"><circle cx="50" cy="28" r="1"/><circle cx="7.600" cy="21.500" r="1.300"/><circle cx="68" cy="91.600" r="1.600"/><circle cx="92.400" cy="21.500" r="1.100"/></g></svg>
-    <img class="sun" src="${s.logo}" alt=""><div class="planets">` + around.map(([id, w], i) => { const a = (i / 6 - 0.17) * 2 * Math.PI; return `<img src="img/hero-${id}.webp" alt="" style="left:${(50 + 36 * Math.sin(a)).toFixed(2)}%;top:${(50 - 36 * Math.cos(a)).toFixed(2)}%;width:${w}%">`; }).join("") + "</div>";
+  // the designs around the logo, each in its own place, as on the first day of the site; lights run along the rings. Name, left %, top %, width %
+  // (another set, money and video, is kept as the git tag hero-money-video)
+  const around = [["coins", 27, 15, 28], ["speed", 77, 21, 28], ["food", 22, 52, 36], ["globe", 80, 55, 36], ["share", 31, 84, 36], ["pitha", 69, 84, 25]];
+  $("#sky").innerHTML = `<svg viewBox="0 0 100 92" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"><circle cx="50" cy="46" r="18"/><circle cx="50" cy="46" r="32"/><circle cx="50" cy="46" r="47"/></g><g fill="#ffd02e"><g class="run"><circle cx="64.500" cy="35.500" r="1"/></g><g class="run back"><circle cx="50" cy="14" r="1.300"/><circle cx="50" cy="78" r="1"/></g><g class="run slow"><circle cx="7" cy="27.500" r="1.300"/><circle cx="50" cy="93" r="1.600"/></g></g></svg>
+    <img class="sun" src="${s.logo}" alt="">` + around.map(([id, x, y, w], i) => `<img src="img/hero-${id}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;animation-delay:${-i * 1.1}s">`).join("");
   // the still pictures are there at once; when the page is ready each one is changed for the same design playing
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("load", () => { for (const el of $("#sky").querySelectorAll("img:not(.sun)")) { const live = new Image(); live.onload = () => { el.src = live.src; }; live.src = el.src.replace(".webp", "-live.webp"); } });
 
