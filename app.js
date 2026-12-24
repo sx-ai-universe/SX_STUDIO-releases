@@ -95,12 +95,16 @@ if ($("#sky")) {
   $("#burst").setAttribute("d", `M${Array.from({ length: 48 }, (_, k) => { const r = k % 2 ? 86 : 98, a = (k * Math.PI) / 24; return `${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join("L")}z`);
   $("#wave").innerHTML = Array.from({ length: 34 }, (_, k) => `<i style="height:${Math.round(18 + 82 * Math.abs(Math.sin(k * 0.55) * Math.cos(k * 0.21)))}%;animation-delay:${-(k * 0.13).toFixed(2)}s"></i>`).join("");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // the two big numbers count up when they come into view
-    const seen = new IntersectionObserver((all) => { for (const { target: el, isIntersecting } of all) if (isIntersecting) {
-      seen.unobserve(el); const end = +el.dataset.count, from = performance.now();
-      const step = (now) => { const t = Math.min(1, Math.max(0, now - from) / 1600); el.textContent = Math.round(end * (1 - (1 - t) ** 4)).toLocaleString("bn-BD"); if (t < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    } }, { threshold: 0.4 });
+    // the two big numbers count up from 0 each time you scroll to them, once the whole number is on the screen
+    const show = (el, n) => { el.textContent = Math.round(n).toLocaleString("bn-BD"); };
+    const seen = new IntersectionObserver((all) => { for (const { target: el, intersectionRatio: r } of all) {
+      if (r === 0) { cancelAnimationFrame(el.run); el.run = 0; show(el, 0); }
+      else if (r > 0.9 && !el.run) {
+        const end = +el.dataset.count, from = performance.now();
+        const step = (now) => { const t = Math.min(1, Math.max(0, now - from) / 2200); show(el, end * (1 - (1 - t) ** 2.5)); if (t < 1) el.run = requestAnimationFrame(step); };
+        el.run = requestAnimationFrame(step);
+      }
+    } }, { threshold: [0, 0.95], rootMargin: "-76px 0px 0px" });
     for (const el of document.querySelectorAll("[data-count]")) seen.observe(el);
   }
   $("#os").innerHTML = osCards(s);
