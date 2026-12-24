@@ -10,9 +10,13 @@
     <img class="sun" src="${SOFTWARE[0].logo}" alt="">` + around.map(([id, w, deg, far], i) => { const a = (deg * Math.PI) / 180; return `<img src="img/hero-${id}.webp" alt="" style="left:${(50 + far * Math.sin(a)).toFixed(2)}%;top:${(50 - far * Math.cos(a)).toFixed(2)}%;width:${w}%;animation-delay:${-i * 1.1}s">`; }).join("");
 
   // the still pictures are there at once; when the page is ready they are changed for the playing ones
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("load", async () => {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // fetched at once, so that all of it is there when the button on the first page is pressed
+  const early = Promise.all(around.map(([id]) => fetch(`img/hero-${id}-beat.webp`).then((r) => r.blob())));
+  const bytes = fetch("img/hero-sound.mp3").then((r) => r.arrayBuffer());
+  addEventListener("load", async () => {
     const pics = [...sky.querySelectorAll("img:not(.sun)")];
-    const files = await Promise.all(around.map(([id]) => fetch(`img/hero-${id}-beat.webp`).then((r) => r.blob())));
+    const files = await early;
     let old = [];
     // a new address makes the browser play a picture from its first moment, so all eight begin together
     const restart = async () => {
@@ -51,7 +55,7 @@
       if (playing || busy) return;
       busy = true;
       try {
-        sound ||= await fetch("img/hero-sound.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b));
+        sound ||= await bytes.then((b) => ctx.decodeAudioData(b.slice(0)));
         await restart();
         if (should()) {
           playing = ctx.createBufferSource();
@@ -78,4 +82,5 @@
     };
     update();
   });
+  }
 }
