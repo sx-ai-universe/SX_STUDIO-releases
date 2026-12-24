@@ -18,7 +18,7 @@ const ICON = {
 ICON.iphone = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M14 5h20a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM20 37h8"/></svg>`;
 ICON.android = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 32a16 16 0 0 1 32 0zM13.500 9.500l2.600-1.500 4 7-2.600 1.500zM34.500 9.500l-2.600-1.500-4 7 2.600 1.500z"/><circle cx="17.500" cy="25.500" r="2" fill="#5f22dd"/><circle cx="30.500" cy="25.500" r="2" fill="#5f22dd"/></svg>`;
 const also = (d) => d.also ? `<a class="also" href="${esc(d.also.link)}">${d.also.text}</a>` : "";
-const install = (s) => (s.install || []).map((x) => `<div class="install"><h2>${x.title}</h2><ol class="steps">${x.steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol></div>`).join("");
+const install = (s) => (s.install || []).map((x) => `<div class="install"><h2>${x.title}</h2><ol class="steps" style="--r:${Math.ceil(x.steps.length / 2)}">${x.steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol></div>`).join("");
 const osCards = (s) => s.downloads.map((d) => `<div class="oscard">${ICON[d.icon]}<div><h3>${d.os}</h3><p>${d.need}${d.size ? `, ${d.size}` : ""}</p></div>${d.link
   ? `<a class="btn sun" href="${esc(d.link)}">${d.open ? `${d.os}-এ খুলুন` : `${d.os}-এর জন্য ডাউনলোড`}</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${also(d)}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
 const downloads = (s) => `<div class="dl">${s.downloads.map((d) => d.link
