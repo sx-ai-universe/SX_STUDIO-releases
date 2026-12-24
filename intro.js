@@ -1,4 +1,4 @@
-// First one button, "প্রবেশ করুন": browsers allow sound only after a click, so everybody hears the slams.
+// First one button, "প্রবেশ করুন", with the running page in a light shadow behind it: browsers allow sound only after a click, so everybody hears the slams.
 // Then: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. All of it over the page, which is already running, in about two seconds.
 // intro-loud.mp3 is made for the same moments (0.38 s and 1 s). Loaded at the top of the page, so that the page is not seen first.
 {
@@ -14,9 +14,10 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !inside && from !== "back_forward" && !location.hash) window.introDone = new Promise((done) => {
     const box = document.createElement("div");
     box.className = "intro";
-    box.innerHTML = `<div class="stage" aria-hidden="true"><div class="slab"><b>৯,৫০০</b><span>মোশন গ্রাফিক্স</span></div><div class="slab two"><b>৩,৫০০</b><span>সাউন্ড ইফেক্ট</span></div></div><div class="gate"><img src="img/sx-logo.png" alt="" width="104" height="104"><button type="button">প্রবেশ করুন</button></div><button type="button" class="skip">এড়িয়ে যান</button>`;
+    box.innerHTML = `<div class="stage" aria-hidden="true"><div class="slab"><b>৯,৫০০</b><span>মোশন গ্রাফিক্স</span></div><div class="slab two"><b>৩,৫০০</b><span>সাউন্ড ইফেক্ট</span></div></div><div class="gate"><button type="button">প্রবেশ করুন</button></div><button type="button" class="skip">এড়িয়ে যান</button>`;
     document.documentElement.append(box);
-    document.documentElement.style.overflow = "hidden"; // the page behind stays where it is until the button is pressed
+    // the page behind is seen but stays where it is until the button is pressed (its scroll bar too, so nothing jumps)
+    for (const k of ["wheel", "touchmove"]) box.addEventListener(k, (e) => { if (!begun) e.preventDefault(); }, { passive: false });
     const stage = box.firstChild, [one, two] = stage.children;
 
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -43,7 +44,6 @@
       for (const k of GESTURES) removeEventListener(k, wake);
       for (const k of AWAY) removeEventListener(k, leave);
       removeEventListener("keydown", escape);
-      document.documentElement.style.overflow = "";
       box.remove();
       done();
     };
@@ -141,7 +141,6 @@
       try { sessionStorage.introSeen = 1; } catch { /* nothing is remembered here */ }
       wake();
       box.classList.add("falling");
-      document.documentElement.style.overflow = "";
       setTimeout(end, 8000); // whatever happens, the page is never kept away
       // the letters and the little pictures first, but never longer than a moment
       Promise.race([ready, wait(1500)]).then(() => requestAnimationFrame(start));
