@@ -66,14 +66,6 @@ if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-
 
 if ($("#sky")) {
   const s = SOFTWARE[0];
-  // eight designs around the logo: four cards in the corners, four round ones between them. Name, width %, angle from the top, distance from the middle %
-  // (earlier sets are kept as the git tags hero-money-video and hero-first-day)
-  const around = [["coins", 19, 0, 38], ["timeline", 33, 47, 42], ["colour", 16, 90, 38], ["gold", 32, 133, 42], ["export", 15, 180, 37], ["savings", 32, 227, 42], ["bell", 20, 270, 38], ["player", 31, 313, 42]];
-  $("#sky").innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="48"/></g><g fill="#ffd02e"><circle class="run" cx="50" cy="32" r="1"/><g class="run back"><circle cx="50" cy="2" r="1.300"/><circle cx="50" cy="98" r="1.300"/></g></g></svg>
-    <img class="sun" src="${s.logo}" alt="">` + around.map(([id, w, deg, far], i) => { const a = (deg * Math.PI) / 180; return `<img src="img/hero-${id}.webp" alt="" style="left:${(50 + far * Math.sin(a)).toFixed(2)}%;top:${(50 - far * Math.cos(a)).toFixed(2)}%;width:${w}%;animation-delay:${-i * 1.1}s">`; }).join("");
-  // the still pictures are there at once; when the page is ready each one is changed for the same design playing
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("load", () => { for (const el of $("#sky").querySelectorAll("img:not(.sun)")) { const live = new Image(); live.onload = () => { el.src = live.src; }; live.src = el.src.replace(".webp", "-live.webp"); } });
-
   let cat = "all";
   const find = $("#find");
   $("#chips").innerHTML = [["all", "সব"], ...CATEGORIES].map(([id, n]) => `<button type="button" data-c="${id}">${n}</button>`).join("");
