@@ -67,9 +67,11 @@ if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-
 if ($("#sky")) {
   const s = SOFTWARE[0];
   // name, left %, top %, width %
-  const around = [["tp-video-o1-3", 25, 17, 45], ["tp-finance-o3-1", 78, 20, 33], ["tp-finance-o7-3", 19, 51, 32], ["tp-video-o5-2", 83, 55, 29], ["tp-finance-o1-5", 30, 84, 39], ["so-milestone", 71, 85, 31]];
+  const around = [["tp-video-o1-3", 25, 17, 45], ["3d-cube-sx", 78, 19, 25], ["tp-finance-o4-2", 19, 51, 37], ["tp-video-o7-2", 82, 54, 35], ["tp-finance-o1-5", 29, 84, 39], ["3d-chart-coin-stacks", 72, 85, 28]];
   $("#sky").innerHTML = `<svg viewBox="0 0 100 92" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"><circle cx="50" cy="46" r="18"/><circle cx="50" cy="46" r="32"/><circle cx="50" cy="46" r="47"/></g><g fill="#ffd02e"><circle cx="50" cy="14" r="1.300"/><circle cx="64.500" cy="35.500" r="1"/><circle cx="7" cy="27.500" r="1.300"/><circle cx="50" cy="93" r="1.600"/></g></svg>
     <img class="sun" src="${s.logo}" alt="">` + around.map(([id, x, y, w], i) => `<img src="img/${id}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;animation-delay:${-i * 1.1}s">`).join("");
+  // the still pictures are there at once; when the page is ready each one is changed for the same design playing
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("load", () => { for (const el of $("#sky").querySelectorAll("img:not(.sun)")) { const live = new Image(); live.onload = () => { el.src = live.src; }; live.src = el.src.replace(".webp", "-live.webp"); } });
 
   let cat = "all";
   const find = $("#find");
