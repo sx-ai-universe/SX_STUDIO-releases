@@ -61,7 +61,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
 .oscard{background:var(--deep);color:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
 .phone dd a{color:inherit}
-.oscard svg{width:72px;height:72px;color:var(--sun)}.oscard h3{font-size:34px}.oscard .btn,.oscard .note{grid-column:1/-1}.oscard{align-content:start}
+.oscard svg{width:72px;height:72px;color:var(--sun)}.oscard h3{font-size:34px}.oscard .btn,.oscard .note,.oscard .also{grid-column:1/-1}.also{color:inherit;font-weight:600;text-underline-offset:4px}.oscard{align-content:start}
 .phone{background:var(--v);color:#fff;border-radius:28px;padding:clamp(26px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}.phone p{font-size:19px;margin:16px 0 24px;max-width:34em}.phone dl{margin-top:20px}.phone dl div{border-color:#fff3;grid-template-columns:6em 1fr}.phone dl div:last-child{border:0;padding-bottom:0}
 .phone figure{margin:0;display:grid;gap:12px;justify-items:center;font-weight:500}.phone figure img{border-radius:20px;background:#fff}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}

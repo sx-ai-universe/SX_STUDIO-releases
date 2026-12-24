@@ -18,8 +18,9 @@ const SOFTWARE = [
     short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
     price: 499, days: 30,
     downloads: [
-      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "660 MB", note: "টেস্ট কপি। ZIP ফাইলটা খুলতে পাসওয়ার্ড লাগবে, নির্মাতার কাছ থেকে নিন।",
-        link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX.Studio.Setup.zip" },
+      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি। খুললে পাসওয়ার্ড চাইবে, নির্মাতার কাছ থেকে নিন। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
+        link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX.Studio.Setup.exe",
+        also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX.Studio.Setup.zip" } },
       { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ, macOS 13+", size: "700 MB", note: "টেস্ট কপি। ZIP ফাইলটা খুলতে পাসওয়ার্ড লাগবে, নির্মাতার কাছ থেকে নিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX.Studio.for.Mac.zip" },
       { os: "Android", icon: "android", need: "Android 8 বা নতুন", size: "19 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
@@ -50,6 +51,6 @@ const FAQ = [
   ["৩০ দিন পরে কী হবে?", "Pro নিজে থেকে বন্ধ হয়ে যাবে, কোনো টাকা কাটবে না। আপনার প্রজেক্ট আর ভিডিও থেকে যাবে, ফ্রি অংশও চলবে।"],
   ["একটা Pro key কয়টা কম্পিউটারে চলে?", "একটায়। প্রতিটা key একটা কম্পিউটারের PC code দিয়ে বানানো হয়।"],
   ["আমার ভিডিও কি ইন্টারনেটে যায়?", "না। ক্যাপশন, কাট, এক্সপোর্ট সব আপনার কম্পিউটারেই হয়। আসল ভিডিওটাও কখনো বদলায় না।"],
-  ["ইনস্টলের সময় নীল সতর্কবার্তা আসে কেন?", "অ্যাপটা নতুন, তাই Windows এখনো চেনে না। “More info” চেপে “Run anyway” দিন।"],
+  ["ইনস্টলের সময় সতর্কবার্তা আসে কেন?", "অ্যাপটা নতুন, তাই Windows এখনো চেনে না। “Run” চাপুন। “Run” না দেখালে আগে “More info” চাপুন। Edge ফাইলটা আটকালে ডাউনলোড তালিকায় ফাইলের পাশের তিন ফোঁটা থেকে “Keep”, তারপর “Delete”-এর পাশের তীর থেকে “Keep anyway” দিন।"],
   ["Mac-এ প্রথমবার খুলতে চায় না কেন?", "অ্যাপটা Apple-এ নিবন্ধিত না, তাই Mac আটকায়। “Done” চাপুন, তারপর System Settings ▸ Privacy & Security-তে গিয়ে নিচে “Open Anyway” দিন। শুধু প্রথমবার লাগে।"],
 ];
