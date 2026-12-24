@@ -19,8 +19,8 @@ const SOFTWARE = [
     price: 499, days: 0, // days 0 = একবার কিনলে লাইফটাইম
     downloads: [
       { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি। খুললে পাসওয়ার্ড চাইবে, নির্মাতার কাছ থেকে নিন। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
-        link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX.Studio.Setup.exe",
-        also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX.Studio.Setup.zip" } },
+        link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
+        also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
       { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ, macOS 13+", size: "700 MB", note: "টেস্ট কপি। ZIP ফাইলটা খুলতে পাসওয়ার্ড লাগবে, নির্মাতার কাছ থেকে নিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX.Studio.for.Mac.zip" },
       { os: "Android", icon: "android", need: "Android 8 বা নতুন", size: "19 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
