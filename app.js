@@ -67,7 +67,7 @@ if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-
 if ($("#sky")) {
   const s = SOFTWARE[0];
   // name, left %, top %, width %
-  const around = [["tp-culture-o1-1", 27, 17, 38], ["tp-auto-o1-1", 77, 21, 28], ["tp-food-o1-1", 22, 52, 36], ["tp-geography-o1-1", 80, 55, 36], ["tp-travel-o1-1", 31, 83, 37], ["tp-culture-o3-5", 69, 84, 25]];
+  const around = [["tp-video-o1-3", 25, 17, 45], ["tp-finance-o3-1", 78, 20, 33], ["tp-finance-o7-3", 19, 51, 32], ["tp-video-o5-2", 83, 55, 29], ["tp-finance-o1-5", 30, 84, 39], ["so-milestone", 71, 85, 31]];
   $("#sky").innerHTML = `<svg viewBox="0 0 100 92" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"><circle cx="50" cy="46" r="18"/><circle cx="50" cy="46" r="32"/><circle cx="50" cy="46" r="47"/></g><g fill="#ffd02e"><circle cx="50" cy="14" r="1.300"/><circle cx="64.500" cy="35.500" r="1"/><circle cx="7" cy="27.500" r="1.300"/><circle cx="50" cy="93" r="1.600"/></g></svg>
     <img class="sun" src="${s.logo}" alt="">` + around.map(([id, x, y, w], i) => `<img src="img/${id}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;animation-delay:${-i * 1.1}s">`).join("");
 
