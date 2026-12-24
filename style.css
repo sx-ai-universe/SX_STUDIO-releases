@@ -61,6 +61,8 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
 .oscard{background:var(--deep);color:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
 .oscard svg{width:72px;height:72px;color:var(--sun)}.oscard h3{font-size:34px}.oscard .btn,.oscard .note{grid-column:1/-1}.oscard{align-content:start}
+.phone{background:var(--v);color:#fff;border-radius:28px;padding:clamp(26px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}.phone p{font-size:19px;margin:16px 0 24px;max-width:34em}.phone dl{margin-top:20px}.phone dl div{border-color:#fff3;grid-template-columns:6em 1fr}.phone dl div:last-child{border:0;padding-bottom:0}
+.phone figure{margin:0;display:grid;gap:12px;justify-items:center;font-weight:500}.phone figure img{border-radius:20px;background:#fff}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
 .plan{border-radius:28px;padding:clamp(26px,3.4vw,44px);background:var(--soft);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .plan.pro{background:var(--v);color:#fff}.plan .cost b{font-size:54px;line-height:1}
@@ -93,7 +95,7 @@ footer{background:var(--ink);color:#fff;padding:52px max(calc(5vw / var(--z)),18
 dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:16px 0;border-bottom:2px solid var(--line)}dt{font-weight:600}dd{margin:0}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:44px}.tool:nth-child(odd) .pic{order:2}.tool .pic{border-radius:28px}.tool p{font-size:19px;margin-top:12px}.tool h3{font-size:32px}
 
-@media(max-width:940px){header nav{display:none}.hero .in,.flag,.wall .in,.buy .in,.faq .in,.phead .in,.needs{grid-template-columns:minmax(0,1fr)}.hero .in{padding-top:36px}.sky{margin:0 -4vw;max-width:680px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{margin-block:0 -60px}}
+@media(max-width:940px){.phone{grid-template-columns:minmax(0,1fr)}.phone figure{justify-self:center}header nav{display:none}.hero .in,.flag,.wall .in,.buy .in,.faq .in,.phead .in,.needs{grid-template-columns:minmax(0,1fr)}.hero .in{padding-top:36px}.sky{margin:0 -4vw;max-width:680px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{margin-block:0 -60px}}
 @media(max-width:620px){.wafab{padding:0;width:58px;height:58px;justify-content:center;right:14px;bottom:14px}.wafab span{display:none}footer{padding-bottom:96px}body{font-size:16px}.grid,.plans,.os,.tool{grid-template-columns:minmax(0,1fr)}.tool:nth-child(odd) .pic{order:0}.tiles{columns:2}.logo{font-size:17px;gap:7px}.logo svg{width:32px;height:32px}header .in{gap:12px}header .btn{padding:6px 14px}.find{flex:1 1 100%}.hero .btn{flex:1 1 100%}dl div{grid-template-columns:7em 1fr}}
 /* big monitors: everything grows with the screen, so nothing sits small in the middle */
 @media(min-width:1600px){:root{--z:1.18}}

@@ -29,6 +29,9 @@ for (const a of document.querySelectorAll("[data-wa]")) { a.href = waLink(); a.t
 for (const a of document.querySelectorAll("[data-mail]")) { a.href = `mailto:${SHOP.email}`; a.textContent = SHOP.email; }
 for (const a of document.querySelectorAll("[data-fb]")) { a.href = SHOP.facebook; a.target = "_blank"; a.rel = "noopener"; }
 
+// the code points at the address this page itself is open on
+if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-git.svg";
+
 if ($("#sky")) {
   const s = SOFTWARE[0];
   // name, left %, top %, width %
