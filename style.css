@@ -1,4 +1,4 @@
-:root{--v:#5f22dd;--deep:#2a0c6b;--ink:#1c0b45;--soft:#f1ebff;--line:#d9ccf7;--sun:#ffd02e;--muted:#5d4f80}
+:root{--z:1;--v:#5f22dd;--deep:#2a0c6b;--ink:#1c0b45;--soft:#f1ebff;--line:#d9ccf7;--sun:#ffd02e;--muted:#5d4f80}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 "Anek Bangla","Noto Sans Bengali","Nirmala UI",sans-serif;overflow-x:clip}
@@ -6,24 +6,24 @@ img{max-width:100%;display:block}
 h1,h2,h3{line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
 h1{font-size:clamp(38px,5vw,64px);font-weight:800}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px}
 p{margin:0}a{color:inherit}
-.band{padding:clamp(52px,7vw,104px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.band{padding:clamp(52px,7vw,104px) max(calc(5vw / var(--z)),18px)}.in{max-width:1240px;margin:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:2px solid transparent;border-radius:14px;font-family:inherit;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none;cursor:pointer;background:var(--v);color:#fff;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn.sun{background:var(--sun);color:var(--ink)}.btn.line{background:none;border-color:currentColor;color:inherit}
 .btn[aria-disabled=true]{background:var(--line);color:var(--muted);cursor:default;transform:none}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
 header{position:sticky;top:0;z-index:9;background:var(--v);color:#fff}
-header .in{display:flex;align-items:center;gap:28px;padding:12px max(5vw,18px);max-width:calc(1240px + 10vw)}
+header .in{display:flex;align-items:center;gap:28px;padding:12px max(calc(5vw / var(--z)),18px);max-width:calc(1240px + 10vw / var(--z))}
 .logo{display:flex;align-items:center;gap:10px;font:700 21px/1 "Anek Latin","Anek Bangla",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo svg{width:38px;height:38px}
 header nav{display:flex;gap:26px}header nav a{text-decoration:none;padding:8px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 
 .hero{background:var(--v);color:#fff;overflow:clip}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(720px,calc(100vh - 68px));padding:24px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:clamp(480px,calc(100vh / var(--z) - 68px),900px);padding:24px max(calc(5vw / var(--z)),18px);max-width:calc(1240px + 10vw / var(--z))}
 .hero p{font-size:20px;margin:22px 0 30px;max-width:27em}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.sky{position:relative;aspect-ratio:1/.92;margin-right:-4vw}
+.sky{position:relative;aspect-ratio:1/.92;margin-right:calc(-4vw / var(--z))}
 .sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sky img{position:absolute;translate:-50% -50%;filter:none}
 .sky .sun{width:21%;left:50%;top:50%;border-radius:22%}
@@ -83,7 +83,7 @@ form .btn{width:100%}form p{font-size:16px;color:var(--muted)}form p[role=status
 .faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
 details{border-bottom:2px solid var(--line)}summary{padding:18px 40px 18px 0;font-weight:600;font-size:20px;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;line-height:1.2;font-weight:400}details[open] summary::after{content:"–"}details p{padding:0 40px 22px 0;max-width:62ch}
-footer{background:var(--ink);color:#fff;padding:52px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}footer a{padding-block:8px}footer small{font-size:15px;opacity:.8;width:100%}
+footer{background:var(--ink);color:#fff;padding:52px max(calc(5vw / var(--z)),18px)}footer .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}footer a{padding-block:8px}footer small{font-size:15px;opacity:.8;width:100%}
 
 .phead{background:var(--v);color:#fff}.phead .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .phead .n{display:flex;gap:20px;align-items:center;margin-bottom:20px}.phead .n img{width:92px;border-radius:22px;border:3px solid #fff}.phead p{font-size:20px;margin-bottom:26px}
@@ -95,3 +95,13 @@ dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:9em 1fr;gap:1
 
 @media(max-width:940px){header nav{display:none}.hero .in,.flag,.wall .in,.buy .in,.faq .in,.phead .in,.needs{grid-template-columns:minmax(0,1fr)}.hero .in{padding-top:36px}.sky{margin:0 -4vw;max-width:680px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{margin-block:0 -60px}}
 @media(max-width:620px){.wafab{padding:0;width:58px;height:58px;justify-content:center;right:14px;bottom:14px}.wafab span{display:none}footer{padding-bottom:96px}body{font-size:16px}.grid,.plans,.os,.tool{grid-template-columns:minmax(0,1fr)}.tool:nth-child(odd) .pic{order:0}.tiles{columns:2}.logo{font-size:18px}.find{flex:1 1 100%}.hero .btn{flex:1 1 100%}dl div{grid-template-columns:7em 1fr}}
+/* big monitors: everything grows with the screen, so nothing sits small in the middle */
+@media(min-width:1600px){:root{--z:1.18}}
+@media(min-width:1850px){:root{--z:1.36}}
+@media(min-width:2200px){:root{--z:1.6}}
+@media(min-width:2500px){:root{--z:1.82}}
+@media(min-width:3000px){:root{--z:2.2}}
+@media(min-width:3700px){:root{--z:2.72}}
+@media(min-width:5000px){:root{--z:3.6}}
+body{zoom:var(--z)}
+@media(min-width:941px){.sky{width:min(100%,max(470px,calc((100vh / var(--z) - 90px) * 1.08)));justify-self:center}}
