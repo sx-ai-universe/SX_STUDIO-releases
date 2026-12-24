@@ -1,6 +1,6 @@
 // First one button, "প্রবেশ করুন": browsers allow sound only after a click, so everybody hears the slams.
 // Then: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. All of it over the page, which is already running, in about two seconds.
-// intro-fast.mp3 is made for the same moments (0.38 s and 1 s). Loaded at the top of the page, so that the page is not seen first.
+// intro-loud.mp3 is made for the same moments (0.38 s and 1 s). Loaded at the top of the page, so that the page is not seen first.
 {
   const FALL = 0.38, SECOND = 1, LEAVE = 1.95, BACK = 0.3, PICTURES = 28;
   const from = performance.getEntriesByType("navigation")[0]?.type;
@@ -22,7 +22,7 @@
     const Ctx = window.AudioContext || window.webkitAudioContext;
     const ctx = Ctx ? (window.heroCtx = new Ctx()) : null;
     let sound = null, playing = null, begun = 0, leaving = 0, over = false, last = 0;
-    if (ctx) fetch("img/intro-fast.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((s) => { sound = s; hear(); }).catch(() => {});
+    if (ctx) fetch("img/intro-loud.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((s) => { sound = s; hear(); }).catch(() => {});
     // joins in at the right moment when the browser allows sound only after a click
     const hear = () => {
       const at = (performance.now() - begun) / 1000;
