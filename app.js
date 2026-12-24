@@ -121,9 +121,9 @@ if ($("#sky")) {
   $("#order").onsubmit = (e) => { e.preventDefault(); window.open(waLink(text()), "_blank", "noopener"); $("#msg").textContent = "WhatsApp খুলছে। সেখানে “Send” চাপলেই মেসেজ চলে আসবে।"; };
   $("#copy").onclick = async () => { if ($("#order").reportValidity()) $("#msg").textContent = (await copy(text())) ? "কপি হয়েছে। এবার WhatsApp বা Facebook-এ পেস্ট করে পাঠান।" : "কপি হয়নি, “ইমেইলে পাঠান” চাপুন।"; };
   $("#mail").onclick = (e) => { e.preventDefault(); if ($("#order").reportValidity()) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(s.name + " Pro")}&body=${encodeURIComponent(text())}`; };
-  $("#faqs").innerHTML = FAQ.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
-  // one answer at a time: opening a question closes the one before it
-  $("#faqs").addEventListener("toggle", (e) => { if (e.target.open) for (const d of $("#faqs").children) if (d !== e.target) d.open = false; }, true);
+  $("#faqs").innerHTML = FAQ.map(([q, a], i) => `<div class="qa${i ? "" : " on"}"><h3><button type="button" aria-expanded="${!i}" aria-controls="a${i}">${q}</button></h3><div class="ans" id="a${i}"><div><p>${a}</p></div></div></div>`).join("");
+  // one answer at a time: the one before it closes while the new one opens (the movement is in style.css)
+  $("#faqs").onclick = (e) => { const b = e.target.closest("button"); if (b) for (const x of $("#faqs").querySelectorAll("button")) x.setAttribute("aria-expanded", x.closest(".qa").classList.toggle("on", x === b && !b.closest(".qa").classList.contains("on"))); };
 }
 
 if ($("#product")) {
