@@ -122,6 +122,8 @@ if ($("#sky")) {
   $("#copy").onclick = async () => { if ($("#order").reportValidity()) $("#msg").textContent = (await copy(text())) ? "কপি হয়েছে। এবার WhatsApp বা Facebook-এ পেস্ট করে পাঠান।" : "কপি হয়নি, “ইমেইলে পাঠান” চাপুন।"; };
   $("#mail").onclick = (e) => { e.preventDefault(); if ($("#order").reportValidity()) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(s.name + " Pro")}&body=${encodeURIComponent(text())}`; };
   $("#faqs").innerHTML = FAQ.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+  // one answer at a time: opening a question closes the one before it
+  $("#faqs").addEventListener("toggle", (e) => { if (e.target.open) for (const d of $("#faqs").children) if (d !== e.target) d.open = false; }, true);
 }
 
 if ($("#product")) {
