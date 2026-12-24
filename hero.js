@@ -34,9 +34,11 @@
     const ctx = new Ctx(), loud = ctx.createGain();
     loud.connect(ctx.destination);
     let want = true, seen = true, sound = null, playing = null, busy = false;
-    try { want = localStorage.heroSound !== "off"; } catch { /* private window: nothing is remembered */ }
+    // on by itself at every visit; turned off, it stays off until the tab is closed
+    try { want = sessionStorage.heroSound !== "off"; } catch { /* nothing can be remembered here */ }
     const label = () => {
       const on = want && ctx.state === "running";
+      button.classList.toggle("wait", want && !on);
       button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4.500v-15L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="${on ? "M15.500 9a4.500 4.500 0 0 1 0 6M18.300 6a8.500 8.500 0 0 1 0 12" : "M16 9.500l5 5M21 9.500l-5 5"}"/></svg>${on ? "সাউন্ড বন্ধ" : "সাউন্ড শুনুন"}`;
     };
     // plays only when it is wanted, allowed by the browser and the circle is on the screen
@@ -66,12 +68,12 @@
     ctx.onstatechange = update;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }, { threshold: 0.3 }).observe(sky);
     document.addEventListener("visibilitychange", update);
-    // browsers keep a page silent until its visitor clicks, taps or presses a key somewhere: the first one starts the sound
+    // where the browser allows it the sound is on at once; most keep a page silent until the first click, tap or key, anywhere on it, and that starts it
     const first = (e) => { if (ctx.state !== "running" && !button.contains(e.target)) ctx.resume(); };
-    for (const k of ["click", "touchend", "keydown"]) addEventListener(k, first, { passive: true });
+    for (const k of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(k, first, { passive: true });
     button.onclick = () => {
       want = !(want && ctx.state === "running");
-      try { localStorage.heroSound = want ? "on" : "off"; } catch { /* private window */ }
+      try { sessionStorage.heroSound = want ? "on" : "off"; } catch { /* nothing can be remembered here */ }
       if (want) ctx.resume().then(update);
       update();
     };
