@@ -1,7 +1,7 @@
 /* Keeps the app on the phone, so it opens without internet. The app's own files are asked for anew each time there is a
    connection (a new version comes by itself); designs and sounds are kept once they were used. */
-const APP = "sx-app-45683368", DATA = "sx-data-b20cecc0";
-const FIRST = ["./","app.webmanifest","a/index-Cc2nPQVL.css","a/index-D8PtVOuG.js","a/__vite-browser-external-BIHI7g3E.js","ui/anek-bn.woff2","ui/anek-la.woff2","ui/apple-touch-icon.png","ui/icon-192.png","ui/icon-512.png","ui/icon-mask.png","data/index.json","data/sx-logo.png","data/fonts/hind.woff2","data/fonts/noto.woff2","data/fonts/serif.woff2","data/fonts/galada.woff2"];
+const APP = "sx-app-476db117", DATA = "sx-data-b20cecc0";
+const FIRST = ["./","app.webmanifest","a/index-BeGdsJX2.js","a/index-TrBE_xiF.css","a/__vite-browser-external-BIHI7g3E.js","ui/anek-bn.woff2","ui/anek-la.woff2","ui/apple-touch-icon.png","ui/icon-192.png","ui/icon-512.png","ui/icon-mask.png","ui/logo.webp","data/index.json","data/sx-logo.png","data/fonts/hind.woff2","data/fonts/noto.woff2","data/fonts/serif.woff2","data/fonts/galada.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(APP).then((c) => c.addAll(FIRST.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("sx-") && k !== APP && k !== DATA).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
