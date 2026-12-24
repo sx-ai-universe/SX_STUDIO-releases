@@ -1,12 +1,14 @@
 // First one button, "প্রবেশ করুন": browsers allow sound only after a click, so everybody hears the slams.
-// Then: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. Then all of it drops away and the page is there.
-// intro-slam.mp3 is made for the same moments (0.55 s and 1.95 s). Loaded at the top of the page, so that the page is not seen first.
+// Then: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. All of it over the page, which is already running, in about two seconds.
+// intro-fast.mp3 is made for the same moments (0.38 s and 1 s). Loaded at the top of the page, so that the page is not seen first.
 {
-  const FALL = 0.55, SECOND = 1.95, LEAVE = 4.1, BACK = 0.3, PICTURES = 28;
+  const FALL = 0.38, SECOND = 1, LEAVE = 1.95, BACK = 0.3, PICTURES = 28;
   const from = performance.getEntriesByType("navigation")[0]?.type;
-  const inside = document.referrer.startsWith(location.origin + "/") && from !== "reload";
-  let off = false;
-  try { off = sessionStorage.heroSound === "off"; } catch { /* nothing is remembered here */ }
+  // from another page of this site? The server's own check page also sends its visitors here, with this very address as the page before,
+  // so the address alone says nothing: only software.html, or a front page that was already seen in this tab
+  let seen = false;
+  try { seen = !!sessionStorage.introSeen; } catch { /* nothing is remembered here */ }
+  const inside = from !== "reload" && document.referrer.startsWith(location.origin + "/") && (seen || document.referrer.includes("/software.html"));
 
   // not for people who asked for calm, came from another page of this site, or opened a link to one part of the page
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !inside && from !== "back_forward" && !location.hash) window.introDone = new Promise((done) => {
@@ -20,11 +22,11 @@
     const Ctx = window.AudioContext || window.webkitAudioContext;
     const ctx = Ctx ? (window.heroCtx = new Ctx()) : null;
     let sound = null, playing = null, begun = 0, leaving = 0, over = false, last = 0;
-    if (ctx) fetch("img/intro-slam.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((s) => { sound = s; hear(); }).catch(() => {});
+    if (ctx) fetch("img/intro-fast.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((s) => { sound = s; hear(); }).catch(() => {});
     // joins in at the right moment when the browser allows sound only after a click
     const hear = () => {
       const at = (performance.now() - begun) / 1000;
-      if (off || playing || over || leaving || !sound || !begun || ctx.state !== "running" || at > sound.duration) return;
+      if (playing || over || leaving || !sound || !begun || ctx.state !== "running" || at > sound.duration) return;
       playing = ctx.createBufferSource();
       playing.buffer = sound;
       playing.connect(ctx.destination);
@@ -65,19 +67,19 @@
       slabs[0].y = ground; slabs[1].y = wide ? ground : ground - slabs[0].h - size * 0.12;
 
       const small = Math.max(46, Math.min(92, W * 0.062)), bits = [];
-      const bit = (el, begin, k, x) => { stage.append(el); bits.push({ el, begin, x, y: -small * (1.5 + R() * 3), vx: (R() - 0.5) * 140, vy: 900 + R() * 500, a: (R() - 0.5) * 90, va: (R() - 0.5) * 420, k, floor: ground + small * 0.55 + R() * Math.max(20, H - ground - small * 1.1) }); };
+      const bit = (el, begin, k, x) => { stage.append(el); bits.push({ el, begin, x, y: -small * (1.5 + R() * 3), vx: (R() - 0.5) * 140, vy: 1300 + R() * 600, a: (R() - 0.5) * 90, va: (R() - 0.5) * 420, k, floor: ground + small * 0.55 + R() * Math.max(20, H - ground - small * 1.1) }); };
       const some = wide ? PICTURES : 18;
       for (let i = 0; i < some; i++) {
         const el = document.createElement("i");
         el.style.cssText = `width:${small}px;height:${small}px;background:url(img/intro-fall.webp) ${-((i * 5) % PICTURES) * small}px 0/${PICTURES * small}px ${small}px`;
-        bit(el, 0.1 + R() * 0.75, 1, W * (0.04 + (0.92 * (i + R() * 0.8)) / some));
+        bit(el, 0.02 + R() * 0.4, 1, W * (0.04 + (0.92 * (i + R() * 0.8)) / some));
       }
       for (let i = 0; i < (wide ? 16 : 10); i++) {
         const el = document.createElement("i"), s = small * 0.62;
         el.className = "note";
         el.style.cssText = `width:${s}px;height:${s}px;background:${COLOURS[i % 5]}`;
         el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#1c0b45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${NOTES[i % 4]}"/></svg>`;
-        bit(el, SECOND - 0.4 + R() * 0.7, 0.62, W * (0.05 + (0.9 * (i + R())) / (wide ? 16 : 10)));
+        bit(el, SECOND - 0.35 + R() * 0.35, 0.62, W * (0.05 + (0.9 * (i + R())) / (wide ? 16 : 10)));
       }
       bits.sort((p, q) => p.floor - q.floor).forEach((b, i) => { b.el.style.zIndex = 5 + i; });
 
@@ -87,7 +89,7 @@
         wave.style.cssText = `left:${s.x}px;top:${s.y}px;width:${s.w}px`;
         stage.append(wave);
         // everything that lies there already jumps
-        for (const b of bits) if (b.rest) { const near = Math.max(0.35, 1 - Math.abs(b.x - s.x) / W); b.rest = false; b.vy = -(380 + R() * 420) * near; b.va = (R() - 0.5) * 500; b.vx = (R() - 0.5) * 160; }
+        for (const b of bits) if (b.rest) { const near = Math.max(0.35, 1 - Math.abs(b.x - s.x) / W); b.rest = false; b.vy = -(520 + R() * 520) * near; b.va = (R() - 0.5) * 500; b.vx = (R() - 0.5) * 160; }
       };
       begun = last = performance.now();
       hear();
@@ -96,7 +98,7 @@
         const t = (now - begun) / 1000, dt = Math.min(0.033, (now - last) / 1000), out = leaving ? (now - leaving) / 1000 : 0;
         last = now;
         if (t > LEAVE) leave();
-        const drop = 2600 * out * out;
+        const drop = 4200 * out * out;
         let shake = 0;
         for (const s of slabs) {
           const high = s.y + s.h * 0.4, k = t - s.at;       // begins far above the screen
@@ -114,7 +116,7 @@
         for (const b of bits) {
           if (t < b.begin) continue;
           if (!b.rest && !out) {
-            b.vy += 3400 * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.a += b.va * dt;
+            b.vy += 5600 * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.a += b.va * dt;
             const low = b.floor - small * b.k;
             if (b.y > low) {
               b.y = low;
@@ -125,7 +127,7 @@
           b.el.style.transform = `translate(${b.x - (small * b.k) / 2}px,${b.y + drop * (0.7 + (b.floor / H) * 0.5)}px) rotate(${b.a}deg)`;
         }
         stage.style.transform = shake > 0.3 && !out ? `translate(${Math.sin(t * 91) * shake * 0.4}px,${Math.cos(t * 77) * shake}px)` : "";
-        if (out > 0.75) end(); else requestAnimationFrame(frame);
+        if (out > 0.6) end(); else requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
     };
@@ -136,10 +138,11 @@
     const gate = box.querySelector(".gate"), enter = gate.lastChild;
     enter.onclick = () => {
       enter.onclick = null;
+      try { sessionStorage.introSeen = 1; } catch { /* nothing is remembered here */ }
       wake();
       box.classList.add("falling");
       document.documentElement.style.overflow = "";
-      setTimeout(end, 12000); // whatever happens, the page is never kept away
+      setTimeout(end, 8000); // whatever happens, the page is never kept away
       // the letters and the little pictures first, but never longer than a moment
       Promise.race([ready, wait(1500)]).then(() => requestAnimationFrame(start));
     };

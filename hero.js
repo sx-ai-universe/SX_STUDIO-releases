@@ -34,8 +34,7 @@
     const ctx = window.heroCtx || new Ctx(), loud = ctx.createGain();
     loud.connect(ctx.destination);
     let want = true, seen = true, waiting = !!window.introDone, sound = null, playing = null, busy = false;
-    // on by itself at every visit; turned off, it stays off until the tab is closed
-    try { want = sessionStorage.heroSound !== "off"; } catch { /* nothing can be remembered here */ }
+    // on by itself whenever the page is opened; the button turns it off until the page is opened again
     const label = () => {
       const on = want && ctx.state === "running";
       button.classList.toggle("wait", want && !on);
@@ -74,7 +73,6 @@
     for (const k of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(k, first, { passive: true });
     button.onclick = () => {
       want = !(want && ctx.state === "running");
-      try { sessionStorage.heroSound = want ? "on" : "off"; } catch { /* nothing can be remembered here */ }
       if (want) ctx.resume().then(update);
       update();
     };
