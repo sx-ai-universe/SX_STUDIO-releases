@@ -87,7 +87,22 @@ if ($("#sky")) {
   find.oninput = show;
   show();
 
-  $("#tiles").innerHTML = ["tp-shop-o1-1", "tp-food-o3-5", "tp-news-o6-4", "tp-auto-o3-5", "tp-history-o1-1", "tp-science-o6-4", "tp-sports-o3-5", "tp-coding-o1-1", "tp-motivation-o3-5", "tp-medical-o1-1", "3d-solar-panels", "tp-business-o3-5"].map((x) => pic(x)).join("");
+  // three columns of designs that keep moving; each strip holds its pictures three times, so the end meets the beginning
+  $("#tiles").innerHTML = [["tp-shop-o1-1", "tp-food-o3-5", "tp-news-o6-4", "tp-auto-o3-5", "tp-travel-o1-1"], ["tp-history-o1-1", "tp-science-o6-4", "tp-sports-o3-5", "tp-coding-o1-1", "tp-culture-o1-1"], ["tp-motivation-o3-5", "tp-medical-o1-1", "3d-solar-panels", "tp-business-o3-5", "tp-finance-o1-1"]]
+    .map((c) => `<div><div class="strip">${[...c, ...c, ...c].map((x) => pic(x)).join("")}</div></div>`).join("");
+  // (a moving picture would load too late: all of them, once the section is near)
+  new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); for (const i of $("#tiles").querySelectorAll("img")) i.loading = "eager"; } }, { rootMargin: "900px" }).observe($("#tiles"));
+  $("#burst").setAttribute("d", `M${Array.from({ length: 48 }, (_, k) => { const r = k % 2 ? 86 : 98, a = (k * Math.PI) / 24; return `${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join("L")}z`);
+  $("#wave").innerHTML = Array.from({ length: 34 }, (_, k) => `<i style="height:${Math.round(18 + 82 * Math.abs(Math.sin(k * 0.55) * Math.cos(k * 0.21)))}%;animation-delay:${-(k * 0.13).toFixed(2)}s"></i>`).join("");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // the two big numbers count up when they come into view
+    const seen = new IntersectionObserver((all) => { for (const { target: el, isIntersecting } of all) if (isIntersecting) {
+      seen.unobserve(el); const end = +el.dataset.count, from = performance.now();
+      const step = (now) => { const t = Math.min(1, Math.max(0, now - from) / 1600); el.textContent = Math.round(end * (1 - (1 - t) ** 4)).toLocaleString("bn-BD"); if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    } }, { threshold: 0.4 });
+    for (const el of document.querySelectorAll("[data-count]")) seen.observe(el);
+  }
   $("#os").innerHTML = osCards(s);
   $("#os").insertAdjacentHTML("afterend", install(s));
   $("#plans").innerHTML = plans(s);
