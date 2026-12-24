@@ -15,10 +15,12 @@ const ICON = {
   win: `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 5h18v18H5zM25 5h18v18H25zM5 25h18v18H5zM25 25h18v18H25z"/></svg>`,
   mac: `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M17 17h14v14H17zM17 17h-5a5.500 5.500 0 1 1 5-5zM31 17v-5a5.500 5.500 0 1 1 5 5zM31 31h5a5.500 5.500 0 1 1-5 5zM17 31v5a5.500 5.500 0 1 1-5-5z"/></svg>`,
 };
+ICON.iphone = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M14 5h20a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM20 37h8"/></svg>`;
+ICON.android = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 32a16 16 0 0 1 32 0zM13.500 9.500l2.600-1.500 4 7-2.600 1.500zM34.500 9.500l-2.600-1.500-4 7 2.600 1.500z"/><circle cx="17.500" cy="25.500" r="2" fill="#5f22dd"/><circle cx="30.500" cy="25.500" r="2" fill="#5f22dd"/></svg>`;
 const osCards = (s) => s.downloads.map((d) => `<div class="oscard">${ICON[d.icon]}<div><h3>${d.os}</h3><p>${d.need}${d.size ? `, ${d.size}` : ""}</p></div>${d.link
-  ? `<a class="btn sun" href="${esc(d.link)}">${d.os}-এর জন্য ডাউনলোড</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
+  ? `<a class="btn sun" href="${esc(d.link)}">${d.open ? `${d.os}-এ খুলুন` : `${d.os}-এর জন্য ডাউনলোড`}</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
 const downloads = (s) => `<div class="dl">${s.downloads.map((d) => d.link
-  ? `<a class="btn sun" href="${esc(d.link)}"><span>ডাউনলোড</span><span>${d.os}</span></a>${d.note ? `<small>${d.note}</small>` : ""}`
+  ? `<a class="btn sun" href="${esc(d.link)}"><span>${d.open ? "খুলুন" : "ডাউনলোড"}</span><span>${d.os}</span></a>${d.note ? `<small>${d.note}</small>` : ""}`
   : `<span class="btn" aria-disabled="true"><span>${d.os}</span><span>শীঘ্রই আসছে</span></span>`).join("")}</div>`;
 const plans = (s) => `<div class="plan"><h3>ফ্রি</h3><div class="cost"><b>৳০</b></div><ul>${s.free.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn" href="index.html#download">ডাউনলোড</a></div>
   <div class="plan pro"><h3>Pro</h3><div class="cost"><b>৳${bn(s.price)}</b> / ${bn(s.days)} দিন</div><ul>${s.pro.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn sun" href="index.html#buy">Pro কিনুন</a></div>`;
