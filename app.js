@@ -18,6 +18,7 @@ const ICON = {
 ICON.iphone = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M14 5h20a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM20 37h8"/></svg>`;
 ICON.android = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 32a16 16 0 0 1 32 0zM13.500 9.500l2.600-1.500 4 7-2.600 1.500zM34.500 9.500l-2.600-1.500-4 7 2.600 1.500z"/><circle cx="17.500" cy="25.500" r="2" fill="#5f22dd"/><circle cx="30.500" cy="25.500" r="2" fill="#5f22dd"/></svg>`;
 const also = (d) => d.also ? `<a class="also" href="${esc(d.also.link)}">${d.also.text}</a>` : "";
+const install = (s) => s.install ? `<div class="install" id="install"><h2>${s.install.title}</h2><ol class="steps">${s.install.steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol></div>` : "";
 const osCards = (s) => s.downloads.map((d) => `<div class="oscard">${ICON[d.icon]}<div><h3>${d.os}</h3><p>${d.need}${d.size ? `, ${d.size}` : ""}</p></div>${d.link
   ? `<a class="btn sun" href="${esc(d.link)}">${d.open ? `${d.os}-এ খুলুন` : `${d.os}-এর জন্য ডাউনলোড`}</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${also(d)}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
 const downloads = (s) => `<div class="dl">${s.downloads.map((d) => d.link
@@ -60,6 +61,7 @@ if ($("#sky")) {
 
   $("#tiles").innerHTML = ["tp-shop-o1-1", "tp-food-o3-5", "tp-news-o6-4", "tp-auto-o3-5", "tp-history-o1-1", "tp-science-o6-4", "tp-sports-o3-5", "tp-coding-o1-1", "tp-motivation-o3-5", "tp-medical-o1-1", "3d-solar-panels", "tp-business-o3-5"].map((x) => pic(x)).join("");
   $("#os").innerHTML = osCards(s);
+  $("#os").insertAdjacentHTML("afterend", install(s));
   $("#plans").innerHTML = plans(s);
   $("#steps").innerHTML = `<li><b>PC code নিন</b>SX Studio খুলে “Upgrade to Pro” চাপুন, ৮ অক্ষরের একটা কোড দেখাবে।</li>
     <li><b>৳${bn(s.price)} Send Money করুন</b><span class="num">${SHOP.bkash}</span><button class="copy" type="button" id="cp">কপি</button><br>bKash অ্যাপে Send Money বেছে নিন, তারপর TrxID লিখে রাখুন।</li>
@@ -79,6 +81,7 @@ if ($("#product")) {
   const s = SOFTWARE.find((x) => x.id === new URLSearchParams(location.search).get("id")) || SOFTWARE[0];
   document.title = `${s.name} · SX Studio Universe`;
   $("#product").innerHTML = `<section class="band phead"><div class="in"><div><div class="n"><img src="${s.logo}" alt=""><h1>${s.name}</h1></div><p>${s.short}</p>${downloads(s)}</div><div>${s.shot ? `<img class="shot" src="${s.shot}" alt="${s.name}-র স্ক্রিন">` : pic("tp-video-o1-1")}</div></div></section>
+    ${s.install ? `<section class="band" style="padding-bottom:0"><div class="in">${install(s)}</div></section>` : ""}
     <section class="band"><div class="in"><h2>ভিতরে যা আছে</h2>${(s.tools || []).map((t) => `<article class="tool" id="${t.id}">${face(t)}<div><h3>${t.name}</h3><p>${t.text}</p></div></article>`).join("")}</div></section>
     <section class="band" style="padding-top:0"><div class="in"><h2>দাম</h2><div class="plans">${plans(s).replace(/<a class="btn" [^]*?<\/a>/, "")}</div></div></section>
     <section class="band" style="padding-top:0"><div class="in needs"><h2>আপনার কম্পিউটারে চলবে?</h2><dl>${s.needs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>`;
