@@ -1,0 +1,47 @@
+/* এই ফাইলটাই পুরো দোকান। নতুন সফটওয়্যার, দাম বা ডাউনলোড লিংক বদলাতে শুধু এখানে লিখুন। */
+const SHOP = {
+  email: "sxai.universe@gmail.com",
+  facebook: "https://facebook.com/sakibxplorexofficial",
+  bkash: "01770017818",
+};
+
+const CATEGORIES = [
+  ["video", "ভিডিও এডিটিং"], ["caption", "ক্যাপশন"], ["motion", "মোশন গ্রাফিক্স"],
+  ["sound", "সাউন্ড"], ["color", "কালার"], ["ai", "AI"], ["font", "ফন্ট"],
+];
+
+/* download: লিংক ফাঁকা ("") থাকলে বাটনে "শীঘ্রই আসছে" দেখায় */
+const SOFTWARE = [
+  {
+    id: "sx-studio", name: "SX Studio", logo: "img/sx-logo.png", category: ["video", "caption", "motion", "sound", "color", "ai", "font"],
+    short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
+    price: 499, days: 30,
+    downloads: [
+      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "660 MB", note: "টেস্ট কপি। ZIP ফাইলটা খুলতে পাসওয়ার্ড লাগবে, নির্মাতার কাছ থেকে নিন।",
+        link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX.Studio.Setup.zip" },
+      { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ", size: "", link: "" },
+    ],
+    free: ["সব টুল: ক্যাপশন, কাট, অডিও, কালার, AI", "প্রতি ক্যাটাগরিতে ৫০টা, মোট ২,১৫০ মোশন প্রিসেট", "৫০টা সাউন্ড ইফেক্ট"],
+    pro: ["ফ্রি-র সবকিছু", "৪৩ ক্যাটাগরির সব ৯,৫০০ মোশন প্রিসেট", "সব ৩,৫০০ সাউন্ড ইফেক্ট, ক্লায়েন্টের কাজেও"],
+    needs: [["সিস্টেম", "Windows 10 বা 11 (64-bit)"], ["মেমরি", "কমপক্ষে 8 GB, 16 GB হলে ভালো"], ["জায়গা", "অ্যাপ 1.6 GB, AI মডেল 5–20 GB"], ["গ্রাফিক্স কার্ড", "না থাকলেও চলে, NVIDIA থাকলে অনেক দ্রুত"], ["ইন্টারনেট", "শুধু AI মডেল নামাতে, প্রথমবার"]],
+    tools: [
+      { id: "caption", name: "Caption Studio", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি ক্যাপশন লেখে। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
+      { id: "motion", name: "Motion Graphics", cat: "motion", img: "tp-culture-o1-1", text: "৯,৫০০ তৈরি ডিজাইন। লেখা আর রঙ বদলে ভিডিওতে বসিয়ে দিন।" },
+      { id: "cut", name: "Silence & Auto Cut", cat: "video", img: "tp-video-o1-1", text: "চুপ থাকা আর ভুল করে দুবার বলা অংশ খুঁজে দেয়। আপনি দেখে নিলে তবেই কাটে।" },
+      { id: "sfx", name: "Sound Effects", cat: "sound", img: "tp-music-o3-5", text: "৩,৫০০ সাউন্ড, ৬০টা বিষয়ে সাজানো। হাসি, দরজা, হুশ, গাড়ি, সবই আছে।" },
+      { id: "audio", name: "Audio Studio", cat: "sound", img: "tp-music-o6-4", text: "আওয়াজ পরিষ্কার করে, শব্দের মাত্রা ঠিক করে, অনেক ট্র্যাক একসাথে মেলায়।" },
+      { id: "color", name: "Color Grade", cat: "color", img: "tp-video-o3-5", text: "আলো, কনট্রাস্ট, কালার হুইল আর কার্ভ। নিজের LUT-ও বসানো যায়।" },
+      { id: "ai", name: "SX AI Assistant", cat: "ai", art: "chat", text: "বাংলায় বলুন কী চান। আগে প্ল্যান দেখায়, আপনি হ্যাঁ বললে কাজ করে।" },
+      { id: "carousel", name: "3D Carousel", cat: "motion", art: "carousel", text: "ছবি আর ভিডিও দিয়ে ঘুরন্ত 3D গ্যালারি। ১০ রকমের সাজ।" },
+      { id: "font", name: "Font & Typography", cat: "font", img: "tp-uiux-o3-5", text: "বাংলা আর ইংরেজি ফন্ট অ্যাপের ভিতরেই থাকে, Windows-এ আলাদা ইনস্টল লাগে না।" },
+    ],
+  },
+];
+
+const FAQ = [
+  ["টাকা ছাড়া কি ব্যবহার করা যায়?", "হ্যাঁ। সব টুল ফ্রি। Pro নিলে বাকি মোশন প্রিসেট আর সাউন্ড ইফেক্টগুলো খুলে যায়।"],
+  ["৩০ দিন পরে কী হবে?", "Pro নিজে থেকে বন্ধ হয়ে যাবে, কোনো টাকা কাটবে না। আপনার প্রজেক্ট আর ভিডিও থেকে যাবে, ফ্রি অংশও চলবে।"],
+  ["একটা Pro key কয়টা কম্পিউটারে চলে?", "একটায়। প্রতিটা key একটা কম্পিউটারের PC code দিয়ে বানানো হয়।"],
+  ["আমার ভিডিও কি ইন্টারনেটে যায়?", "না। ক্যাপশন, কাট, এক্সপোর্ট সব আপনার কম্পিউটারেই হয়। আসল ভিডিওটাও কখনো বদলায় না।"],
+  ["ইনস্টলের সময় নীল সতর্কবার্তা আসে কেন?", "অ্যাপটা নতুন, তাই Windows এখনো চেনে না। “More info” চেপে “Run anyway” দিন।"],
+];
