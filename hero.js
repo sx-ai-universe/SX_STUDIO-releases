@@ -11,33 +11,29 @@
 
   // the still pictures are there at once; when the page is ready they are changed for the playing ones
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  // fetched at once, so that all of it is there when the button on the first page is pressed
-  const early = Promise.all(around.map(([id]) => fetch(`img/hero-${id}-beat.webp`).then((r) => r.blob())));
-  const bytes = fetch("img/hero-sound.mp3").then((r) => r.arrayBuffer());
-  addEventListener("load", async () => {
+  // fetched at once; the sound first, because it is small and never waits for the pictures
+  const bytes = fetch("img/hero-sound.mp3", { priority: "high" }).then((r) => r.arrayBuffer());
+  const early = Promise.all(around.map(([id]) => fetch(`img/hero-${id}-beat.webp`, { priority: "low" }).then((r) => r.blob())));
+  (async () => {
     const pics = [...sky.querySelectorAll("img:not(.sun)")];
-    const files = await early;
-    let old = [];
+    let files = null, old = [];
     // a new address makes the browser play a picture from its first moment, so all eight begin together
-    const restart = async () => {
+    const ready = async () => {
       const urls = files.map((f) => URL.createObjectURL(f));
       await Promise.all(urls.map((u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); }));
-      pics.forEach((el, i) => { el.src = urls[i]; });
-      old.forEach((u) => URL.revokeObjectURL(u));
-      old = urls;
-      await new Promise((done) => requestAnimationFrame(done));
+      return urls;
     };
-    await restart();
+    const show = (urls) => { pics.forEach((el, i) => { el.src = urls[i]; }); old.forEach((u) => URL.revokeObjectURL(u)); old = urls; };
 
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
+    if (!Ctx) { files = await early; show(await ready()); return; }
     const button = document.createElement("button");
     button.type = "button";
     button.className = "hear";
     sky.append(button);
     const ctx = window.heroCtx || new Ctx(), loud = ctx.createGain();
     loud.connect(ctx.destination);
-    let want = true, seen = true, waiting = !!window.introDone, sound = null, playing = null, busy = false;
+    let want = true, seen = true, waiting = !!window.introDone, sound = null, playing = null, busy = false, began = 0;
     // on by itself whenever the page is opened; the button turns it off until the page is opened again
     const label = () => {
       const on = want && ctx.state === "running";
@@ -56,7 +52,8 @@
       busy = true;
       try {
         sound ||= await bytes.then((b) => ctx.decodeAudioData(b.slice(0)));
-        await restart();
+        const urls = files && await ready();
+        if (urls) { show(urls); await new Promise((done) => requestAnimationFrame(done)); }
         if (should()) {
           playing = ctx.createBufferSource();
           Object.assign(playing, { buffer: sound, loop: true, loopStart: BEFORE, loopEnd: BEFORE + ROUND });
@@ -64,13 +61,14 @@
           loud.gain.cancelScheduledValues(ctx.currentTime);
           loud.gain.setValueAtTime(0.7, ctx.currentTime);
           playing.start(0, BEFORE);
+          began = ctx.currentTime;
         }
       } finally { busy = false; }
       if (playing && !should()) update();
     };
     window.introDone?.then(() => { waiting = false; update(); }); // first the numbers that fall from the sky (intro.js)
     ctx.onstatechange = update;
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }, { threshold: 0.3 }).observe(sky);
+    new IntersectionObserver((all) => { seen = all[all.length - 1].isIntersecting; update(); }, { threshold: 0.3 }).observe(sky);
     document.addEventListener("visibilitychange", update);
     // where the browser allows it the sound is on at once; most keep a page silent until the first click, tap or key, anywhere on it, and that starts it
     const first = (e) => { if (ctx.state !== "running" && !button.contains(e.target)) ctx.resume(); };
@@ -81,6 +79,15 @@
       update();
     };
     update();
-  });
+
+    // the pictures come later than the sound on a slow line: then they join in when its next round begins
+    files = await early;
+    const urls = await ready();
+    while (busy) await new Promise((r) => setTimeout(r, 30));
+    const now = playing;
+    if (now) await new Promise((r) => setTimeout(r, (ROUND - ((ctx.currentTime - began) % ROUND)) * 1000));
+    if (now === playing && !busy) show(urls);
+    else if (!old.length) show(urls);
+  })();
   }
 }
