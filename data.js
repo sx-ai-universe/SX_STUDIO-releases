@@ -1,7 +1,7 @@
 /* এই ফাইলটাই পুরো দোকান। নতুন সফটওয়্যার, দাম বা ডাউনলোড লিংক বদলাতে শুধু এখানে লিখুন। */
 const SHOP = {
   email: "sxai.universe@gmail.com",
-  facebook: "https://facebook.com/sakibxplorexofficial",
+  facebook: "https://facebook.com/sxstudiouniverse",
   whatsapp: "01770017818",
   bkash: "01770017818",
 };
