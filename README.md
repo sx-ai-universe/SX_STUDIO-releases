@@ -1,2 +1,12 @@
-# SX Studio Universe
-The website and the SX Studio downloads.
+# SX Studio Universe: ওয়েবসাইট
+এটা sxstudiouniverse.com-এর সম্পূর্ণ ওয়েবসাইট। কোনো ডাটাবেস বা PHP লাগে না, ফাইলগুলো আপলোড করলেই চলে।
+
+## নতুন হোস্টিংয়ে বসানো
+1. নতুন হোস্টিংয়ের File Manager খুলে `public_html` ফোল্ডারে যান।
+2. `SX Studio Website.zip` আপলোড করে সেখানেই Extract করুন। `index.html` যেন সরাসরি `public_html`-এর ভিতরে থাকে, আরেকটা ফোল্ডারের ভিতরে না।
+3. ডোমেইনের DNS বা Nameserver নতুন হোস্টিংয়ের দিকে দিন। কী বসাতে হবে নতুন হোস্টিং বলে দেবে।
+4. SSL (https) চালু করুন। এটা ছাড়া ফোনের অ্যাপ চলবে না।
+
+## মনে রাখবেন
+- Windows, Mac আর Android-এর ডাউনলোড ফাইলগুলো এখানে নেই। সেগুলো GitHub-এর `SX_STUDIO-releases` রিপোজিটরির Releases থেকে নামে, তাই ওই রিপোজিটরি মুছবেন না।
+- `app` ফোল্ডারটা ফোনের অ্যাপ, `img` ফোল্ডারে ছবি আর সাউন্ড।
