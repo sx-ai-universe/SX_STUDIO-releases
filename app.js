@@ -66,8 +66,8 @@ if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-
 
 if ($("#sky")) {
   const s = SOFTWARE[0];
-  // six designs about money and video on one circle around the logo; the circle turns, the designs stay upright (style.css). Name, width %
-  const around = [["share", 35], ["export", 21], ["income", 35], ["colour", 21], ["growth", 32], ["coins", 25]];
+  // six playing designs on one circle around the logo; the circle turns, the designs stay upright (style.css); the set before this one is the git tag hero-money-video. Name, width %
+  const around = [["share", 35], ["speed", 25], ["food", 35], ["coins", 26], ["globe", 35], ["pitha", 24]];
   $("#sky").innerHTML = `<svg viewBox="0 0 100 92" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"><circle cx="50" cy="46" r="18"/><circle cx="50" cy="46" r="36"/><circle cx="50" cy="46" r="49"/></g><g class="dots" fill="#ffd02e"><circle cx="50" cy="28" r="1"/><circle cx="7.600" cy="21.500" r="1.300"/><circle cx="68" cy="91.600" r="1.600"/><circle cx="92.400" cy="21.500" r="1.100"/></g></svg>
     <img class="sun" src="${s.logo}" alt=""><div class="planets">` + around.map(([id, w], i) => { const a = (i / 6 - 0.17) * 2 * Math.PI; return `<img src="img/hero-${id}.webp" alt="" style="left:${(50 + 36 * Math.sin(a)).toFixed(2)}%;top:${(50 - 36 * Math.cos(a)).toFixed(2)}%;width:${w}%">`; }).join("") + "</div>";
   // the still pictures are there at once; when the page is ready each one is changed for the same design playing
