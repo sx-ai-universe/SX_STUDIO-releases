@@ -23,7 +23,7 @@ const SOFTWARE = [
         also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
       { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ, macOS 13+", size: "700 MB", note: "টেস্ট কপি। ZIP ফাইলটা খুলতে পাসওয়ার্ড লাগবে, নির্মাতার কাছ থেকে নিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip" },
-      { os: "Android", icon: "android", need: "Android 8 বা নতুন", size: "19 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
+      { os: "Android", icon: "android", need: "Android 8 বা নতুন", size: "20 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/android-1/SX.Studio.apk" },
       { os: "iPhone", icon: "iphone", need: "iOS 16.4 বা নতুন", size: "", open: true, note: "iPhone-এ ডাউনলোড লাগে না। Safari-তে খুলে Share চাপুন, তারপর “Add to Home Screen”।",
         link: "app/" },
