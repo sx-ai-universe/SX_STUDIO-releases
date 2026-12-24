@@ -10,7 +10,49 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, ['ok' => false]);
 $in = json_decode((string) file_get_contents('php://input', false, null, 0, 400000), true);
 if (!is_array($in)) out(400, ['ok' => false]);
 $text = fn(string $k): string => is_string($in[$k] ?? null) ? $in[$k] : '';
-$real = fn(string $sig, string $msg): bool => strlen($sig) === 64 && sodium_crypto_sign_verify_detached($sig, $msg, hex2bin(PUB));
+$real = fn(string $sig, string $msg): bool => strlen($sig) === 64 && Ed::verify($sig, $msg, hex2bin(PUB));
+/** Ed25519 (RFC 8032) with GMP: this hosting has no sodium. The same steps as engine/sx_engine/pro/ed25519.py. */
+final class Ed {
+    private static \GMP $p, $d, $root;
+    private static function m(\GMP $x): \GMP { return gmp_mod($x, self::$p); }
+    private static function int(string $b): \GMP { return gmp_import($b, 1, GMP_LSW_FIRST); }
+    private static function add(array $a, array $b): array {
+        $q = self::m(($a[1] - $a[0]) * ($b[1] - $b[0])); $r = self::m(($a[1] + $a[0]) * ($b[1] + $b[0]));
+        $s = self::m(2 * $a[3] * $b[3] * self::$d); $t = self::m(2 * $a[2] * $b[2]);
+        $e = $r - $q; $f = $t - $s; $g = $t + $s; $h = $r + $q;
+        return [self::m($e * $f), self::m($g * $h), self::m($f * $g), self::m($e * $h)];
+    }
+    private static function mul(\GMP $n, array $a): array {
+        $out = [gmp_init(0), gmp_init(1), gmp_init(1), gmp_init(0)];
+        for ($i = 0, $bits = strlen(gmp_strval($n, 2)); $i < $bits; $i++) {
+            if (gmp_testbit($n, $i)) $out = self::add($out, $a);
+            $a = self::add($a, $a);
+        }
+        return $out;
+    }
+    private static function unpack(string $b): ?array {
+        $sign = ord($b[31]) >> 7; $b[31] = chr(ord($b[31]) & 127); $y = self::int($b); $p = self::$p;
+        if ($y >= $p) return null;
+        $x2 = self::m(($y * $y - 1) * gmp_powm(self::m(self::$d * $y * $y + 1), $p - 2, $p));
+        if ($x2 == 0) return $sign ? null : [gmp_init(0), $y, gmp_init(1), gmp_init(0)];
+        $x = gmp_powm($x2, gmp_div_q($p + 3, 8), $p);
+        if (self::m($x * $x - $x2) != 0) $x = self::m($x * self::$root);
+        if (self::m($x * $x - $x2) != 0) return null;
+        if ((int) gmp_testbit($x, 0) !== $sign) $x = $p - $x;
+        return [$x, $y, gmp_init(1), self::m($x * $y)];
+    }
+    public static function verify(string $sig, string $msg, string $pub): bool {
+        self::$p = $p = gmp_pow(2, 255) - 19;
+        self::$d = self::m(gmp_init(-121665) * gmp_powm(121666, $p - 2, $p));
+        self::$root = gmp_powm(2, gmp_div_q($p - 1, 4), $p);
+        $l = gmp_pow(2, 252) + gmp_init('27742317777372353535851937790883648493');
+        $g = self::unpack("\x58" . str_repeat("\x66", 31)); $a = self::unpack($pub); $r = self::unpack(substr($sig, 0, 32)); $s = self::int(substr($sig, 32));
+        if (!$g || !$a || !$r || $s >= $l) return false;
+        $k = gmp_mod(self::int(hash('sha512', substr($sig, 0, 32) . $pub . $msg, true)), $l);
+        $x = self::mul($s, $g); $y = self::add($r, self::mul($k, $a));
+        return self::m($x[0] * $y[2] - $y[0] * $x[2]) == 0 && self::m($x[1] * $y[2] - $y[1] * $x[2]) == 0;
+    }
+}
 function code(string $b): string {
     $bits = ''; foreach (str_split($b) as $c) $bits .= str_pad(decbin(ord($c)), 8, '0', STR_PAD_LEFT);
     $s = ''; foreach (str_split($bits, 5) as $x) $s .= 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[bindec($x)];
@@ -31,7 +73,6 @@ function store(?callable $change, string $file = 'seen'): array {
     return $all;
 }
 
-if ($text('do') === 'can') out(200, ['ok' => true, 'can' => array_map('extension_loaded', ['sodium', 'gmp', 'bcmath', 'mbstring'])]);
 if ($text('do') === 'state') out(200, ['ok' => true, 'list' => store(null, 'off')['list'] ?? null]);
 if ($text('do') === 'off') {        // only the owner can sign this list, and an older one never replaces a newer one
     $l = json_decode($text('list'), true); $body = is_array($l) && is_string($l['body'] ?? null) ? $l['body'] : '';
