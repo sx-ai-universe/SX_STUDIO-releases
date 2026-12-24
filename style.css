@@ -30,8 +30,8 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sky img{position:absolute;translate:-50% -50%;filter:none}
 .sky .sun{width:21%;left:50%;top:50%;border-radius:22%}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media(prefers-reduced-motion:no-preference){.sky img:not(.sun){animation:bob 6s ease-in-out infinite}}
+.planets{position:absolute;left:0;width:100%;aspect-ratio:1;top:50%;margin-top:-50%}.dots{transform-origin:50px 46px}
+@media(prefers-reduced-motion:no-preference){.planets{animation:turn 60s linear infinite}.planets img{animation:turn 60s linear infinite reverse}.dots{animation:turn 34s linear infinite reverse}}@keyframes turn{from{transform:rotate(0)}to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 .tools-head{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end;margin-bottom:26px}
