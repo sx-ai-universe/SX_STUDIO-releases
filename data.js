@@ -2,6 +2,7 @@
 const SHOP = {
   email: "sxai.universe@gmail.com",
   facebook: "https://facebook.com/sakibxplorexofficial",
+  whatsapp: "01770017818",
   bkash: "01770017818",
 };
 
