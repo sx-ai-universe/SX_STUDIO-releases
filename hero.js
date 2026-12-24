@@ -31,7 +31,7 @@
     button.type = "button";
     button.className = "hear";
     sky.append(button);
-    const ctx = window.heroCtx || new Ctx(), loud = ctx.createGain();
+    const ctx = (window.heroCtx ||= new Ctx()), loud = ctx.createGain();
     loud.connect(ctx.destination);
     let want = true, seen = true, waiting = !!window.introDone, sound = null, playing = null, busy = false, began = 0;
     // on by itself whenever the page is opened; the button turns it off until the page is opened again
@@ -75,6 +75,7 @@
     for (const k of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(k, first, { passive: true });
     button.onclick = () => {
       want = !(want && ctx.state === "running");
+      window.heroQuiet = !want; // also for the counting numbers further down (app.js)
       if (want) ctx.resume().then(update);
       update();
     };

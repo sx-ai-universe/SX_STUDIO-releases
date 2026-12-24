@@ -5,10 +5,34 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const catName = Object.fromEntries(CATEGORIES);
 const pic = (id, alt = "") => `<img src="img/${id}.webp" alt="${alt}" loading="lazy">`;
 const ART = {
-  caption: `<div class="cap">আজকে আমরা শিখবো<br><mark>ভিডিও এডিটিং</mark></div>`,
-  chat: `<div class="chat"><span>এই ভিডিওর ক্যাপশন করো, তারপর চুপ থাকা অংশ কাটো</span><span>দুইটা ধাপে করব। শুরু করি?</span></div>`,
+  // a small Caption Studio: the words light up one after the other, then the next font, colour and style is chosen (see "studio" below)
+  caption: `<div class="studio" data-look="0" data-word="1"><div class="scene"><p><span>ভিডিওতে</span> <span>সাবটাইটেল</span> <span>বসান</span></p><i></i></div>
+    <div class="dock"><b>ফন্ট</b><div class="fonts"><span>হিন্দ শিলিগুড়ি</span><span>গালাদা</span><span>নোটো সেরিফ</span></div>
+    <b>রঙ</b><div class="dots"><i></i><i></i><i></i><i></i></div>
+    <b>স্টাইল</b><div class="looks"><span>ক</span><span>ক</span><span>ক</span></div></div></div>`,
+  // the design "Icon Orbit" of the app, as a small film that fills the card
+  orbit: `<video class="film" src="img/motion-edit.mp4" poster="img/motion-edit.webp" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? 'preload="none"' : "autoplay"} aria-hidden="true"></video>`,
+// sound buttons that are pressed one after the other, each with its wave below
+  pads: `<div class="pads" data-pad="0"><div class="keys"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.500 13.500a4.700 4.700 0 0 0 9 0zM8 9.500l1.500-1 1.500 1M13 9.500l1.500-1 1.500 1"/></svg>হাসি</span><span><svg viewBox="0 0 24 24"><path d="M6 21V3h9v18M3 21h18M15 5l4 2v14M12 12v.500"/></svg>দরজা</span><span><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></svg>হুশ</span><span><svg viewBox="0 0 24 24"><path d="M3 16v-4l3-1 2-4h7l3 4 3 1v4zM6 11h12"/><circle cx="7.500" cy="17" r="2"/><circle cx="16.500" cy="17" r="2"/></svg>গাড়ি</span><span><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 0-8 5 5 0 0 1 9.500 1A3.500 3.500 0 0 1 17 14zM8 17l-1 3M12.500 17l-1 3M17 17l-1 3"/></svg>বৃষ্টি</span><span><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4M12 3v2"/></svg>ঘণ্টা</span></div><div class="strip"><b></b><i style="height:16%"></i><i style="height:64%"></i><i style="height:87%"></i><i style="height:78%"></i><i style="height:47%"></i><i style="height:17%"></i><i style="height:25%"></i><i style="height:19%"></i><i style="height:38%"></i><i style="height:42%"></i><i style="height:21%"></i><i style="height:51%"></i><i style="height:87%"></i><i style="height:97%"></i><i style="height:73%"></i><i style="height:26%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:61%"></i><i style="height:36%"></i><i style="height:18%"></i><i style="height:20%"></i><i style="height:41%"></i><i style="height:62%"></i><i style="height:61%"></i><i style="height:31%"></i><i style="height:48%"></i><i style="height:88%"></i><i style="height:99%"></i><i style="height:75%"></i><i style="height:33%"></i><i style="height:36%"></i><i style="height:49%"></i><i style="height:38%"></i><i style="height:18%"></i><i style="height:21%"></i><i style="height:27%"></i><i style="height:58%"></i><i style="height:81%"></i><i style="height:78%"></i></div></div>`,
+  // the assistant: a robot that does the jobs of its list one by one
+  robot: `<div class="bot" data-job="1"><svg viewBox="0 0 120 150"><path class="ear" d="M60 24V11"/><circle class="bulb" cx="60" cy="8" r="6"/>
+    <rect x="10" y="46" width="12" height="24" rx="6" fill="#c3a9ff"/><rect x="98" y="46" width="12" height="24" rx="6" fill="#c3a9ff"/><rect x="18" y="22" width="84" height="70" rx="24" fill="#fff"/><rect x="27" y="34" width="66" height="44" rx="17" fill="#1c0b45"/>
+    <g class="eyes" fill="#35d6f2"><rect x="41" y="46" width="10" height="15" rx="5"/><rect x="69" y="46" width="10" height="15" rx="5"/></g><path d="M52 67q8 6 16 0" fill="none" stroke="#35d6f2" stroke-width="3" stroke-linecap="round"/>
+    <path class="arm" d="M91 108q14-4 16-20" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M29 108q-12 6-11 24" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M30 116a18 18 0 0 1 18-18h24a18 18 0 0 1 18 18v34H30z" fill="#fff"/><circle cx="60" cy="122" r="13" fill="#ffd02e"/><path d="M56 115.500v13l10.500-6.500z" fill="#1c0b45"/></svg>
+    <div class="jobs"><em>ভিডিওটা রেডি করে দাও</em><span>ক্যাপশন লেখা</span><span>চুপ অংশ কাটা</span><span>সাউন্ড বসানো</span><span>কালার ঠিক করা</span></div></div>`,
   carousel: `<div class="car">${["tp-science-o6-4", "tp-culture-o3-5", "tp-auto-o1-1"].map((x) => pic(x)).join("")}</div>`,
 };
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let beat = 1, count = 0;
+  setInterval(() => {
+    beat = (beat + 1) % 15; // five beats for each look: three words, then the whole line for two
+    for (const el of document.querySelectorAll(".studio")) { el.dataset.look = Math.floor(beat / 5); el.dataset.word = beat % 5; }
+    for (const el of document.querySelectorAll(".pads")) el.dataset.pad = Math.floor(count / 2) % 6;
+    for (const el of document.querySelectorAll(".bot")) el.dataset.job = Math.min(4, Math.floor(count / 2) % 7);
+    count++;
+  }, 520);
+}
 const face = (t) => `<div class="pic ${t.cat}">${t.art ? ART[t.art] : pic(t.img)}</div>`;
 const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro <b>৳${bn(s.price)}</b> / ${bn(s.days)} দিন</div>`;
 const ICON = {
@@ -114,13 +138,31 @@ if ($("#sky")) {
   $("#wave").innerHTML = Array.from({ length: 34 }, (_, k) => `<i style="height:${Math.round(18 + 82 * Math.abs(Math.sin(k * 0.55) * Math.cos(k * 0.21)))}%;animation-delay:${-(k * 0.13).toFixed(2)}s"></i>`).join("");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     // the two big numbers count up from 0 each time you scroll to them, once the whole number is on the screen
+    // each has its own counting sound, made for exactly this movement (1.5 s); quiet when the sound button says so or the browser does not allow sound yet
+    const COUNT = 1500, noise = {};
+    for (const [n, f] of [[9500, "count-motion"], [3500, "count-sound"]]) noise[n] = fetch(`img/${f}.mp3`, { priority: "low" }).then((r) => r.arrayBuffer()).catch(() => null);
+    const hush = (el) => { try { el.noise?.stop(); } catch {} el.noise = null; };
+    const sing = async (el, from) => {
+      const ctx = window.heroCtx, n = el.dataset.count;
+      if (!ctx || ctx.state !== "running" || window.heroQuiet) return;
+      const bytes = await noise[n];
+      if (!bytes) return;
+      const sound = (el.sound ||= await ctx.decodeAudioData(bytes.slice(0))), late = (performance.now() - from) / 1000;
+      if (!el.run || late > 1 || window.heroQuiet) return;
+      hush(el);
+      el.noise = ctx.createBufferSource();
+      el.noise.buffer = sound;
+      el.noise.connect(ctx.destination);
+      el.noise.start(0, late);
+    };
     const show = (el, n) => { el.textContent = Math.round(n).toLocaleString("bn-BD"); };
     const seen = new IntersectionObserver((all) => { for (const { target: el, intersectionRatio: r } of all) {
-      if (r === 0) { cancelAnimationFrame(el.run); el.run = 0; show(el, 0); }
+      if (r === 0) { cancelAnimationFrame(el.run); el.run = 0; hush(el); show(el, 0); }
       else if (r > 0.9 && !el.run) {
         const end = +el.dataset.count, from = performance.now();
-        const step = (now) => { const t = Math.min(1, Math.max(0, now - from) / 2200); show(el, end * (1 - (1 - t) ** 2.5)); if (t < 1) el.run = requestAnimationFrame(step); };
+        const step = (now) => { const t = Math.min(1, Math.max(0, now - from) / COUNT); show(el, end * (1 - (1 - t) ** 2.5)); if (t < 1) el.run = requestAnimationFrame(step); };
         el.run = requestAnimationFrame(step);
+        sing(el, from);
       }
     } }, { threshold: [0, 0.95], rootMargin: "-76px 0px 0px" });
     for (const el of document.querySelectorAll("[data-count]")) seen.observe(el);
