@@ -1,4 +1,5 @@
-// The first seconds: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. Then all of it drops away and the page is there.
+// First one button, "প্রবেশ করুন": browsers allow sound only after a click, so everybody hears the slams.
+// Then: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. Then all of it drops away and the page is there.
 // intro-slam.mp3 is made for the same moments (0.55 s and 1.95 s). Loaded at the top of the page, so that the page is not seen first.
 {
   const FALL = 0.55, SECOND = 1.95, LEAVE = 4.1, BACK = 0.3, PICTURES = 28;
@@ -11,8 +12,9 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !inside && from !== "back_forward" && !location.hash) window.introDone = new Promise((done) => {
     const box = document.createElement("div");
     box.className = "intro";
-    box.innerHTML = `<div class="stage" aria-hidden="true"><div class="slab"><b>৯,৫০০</b><span>মোশন গ্রাফিক্স</span></div><div class="slab two"><b>৩,৫০০</b><span>সাউন্ড ইফেক্ট</span></div></div><button type="button">এড়িয়ে যান</button>`;
+    box.innerHTML = `<div class="stage" aria-hidden="true"><div class="slab"><b>৯,৫০০</b><span>মোশন গ্রাফিক্স</span></div><div class="slab two"><b>৩,৫০০</b><span>সাউন্ড ইফেক্ট</span></div></div><div class="gate"><img src="img/sx-logo.png" alt="" width="104" height="104"><button type="button">প্রবেশ করুন</button></div><button type="button" class="skip">এড়িয়ে যান</button>`;
     document.documentElement.append(box);
+    document.documentElement.style.overflow = "hidden"; // the page behind stays where it is until the button is pressed
     const stage = box.firstChild, [one, two] = stage.children;
 
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -39,16 +41,16 @@
       for (const k of GESTURES) removeEventListener(k, wake);
       for (const k of AWAY) removeEventListener(k, leave);
       removeEventListener("keydown", escape);
+      document.documentElement.style.overflow = "";
       box.remove();
       done();
     };
-    const leave = () => { if (!leaving && begun) { leaving = performance.now(); box.classList.add("gone"); } else if (!begun) end(); };
-    const escape = (e) => { if (e.key === "Escape") leave(); };
+    const leave = () => { if (!leaving && begun) { leaving = performance.now(); box.classList.add("gone"); } };
+    const escape = (e) => { if (e.key === "Escape") { if (begun) leave(); else end(); } };
     for (const k of GESTURES) addEventListener(k, wake, { passive: true });
     for (const k of AWAY) addEventListener(k, leave, { passive: true });
     addEventListener("keydown", escape);
     box.lastChild.onclick = () => { try { playing?.stop(); } catch { /* it had ended */ } leave(); };
-    setTimeout(end, 12000); // whatever happens, the page is never kept away
 
     const NOTES = ["M9 18V6l10-2v11M9 18a2.500 2.500 0 1 1-2.500-2.500H9M19 15a2.500 2.500 0 1 1-2.500-2.500H19", "M4 10v4h3l5 4V6L7 10zM15.500 9.500a3.500 3.500 0 0 1 0 5M18 7a7 7 0 0 1 0 10", "M4 11v2M8 8v8M12 5v14M16 8v8M20 11v2", "M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10.500 20.500h3"];
     const COLOURS = ["#ffd02e", "#ff5c8a", "#22d3ee", "#34d399", "#fff"];
@@ -130,7 +132,17 @@
     const pictures = new Image();
     pictures.src = "img/intro-fall.webp";
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    // the letters and the little pictures first, but never longer than a moment
-    Promise.race([Promise.all([pictures.decode().catch(() => {}), document.fonts.load('800 90px "Anek Bangla"', "৯৫").catch(() => {})]), wait(1500)]).then(() => requestAnimationFrame(start));
+    const ready = Promise.all([pictures.decode().catch(() => {}), document.fonts.load('800 90px "Anek Bangla"', "৯৫").catch(() => {})]);
+    const gate = box.querySelector(".gate"), enter = gate.lastChild;
+    enter.onclick = () => {
+      enter.onclick = null;
+      wake();
+      box.classList.add("falling");
+      document.documentElement.style.overflow = "";
+      setTimeout(end, 12000); // whatever happens, the page is never kept away
+      // the letters and the little pictures first, but never longer than a moment
+      Promise.race([ready, wait(1500)]).then(() => requestAnimationFrame(start));
+    };
+    enter.focus({ preventScroll: true });
   });
 }
