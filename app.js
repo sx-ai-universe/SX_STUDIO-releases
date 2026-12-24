@@ -82,11 +82,34 @@ if ($("#sky")) {
   find.oninput = show;
   show();
 
-  // three columns of designs that keep moving; each strip holds its pictures three times, so the end meets the beginning
-  $("#tiles").innerHTML = [["tp-shop-o1-1", "tp-food-o3-5", "tp-news-o6-4", "tp-auto-o3-5", "tp-travel-o1-1"], ["tp-history-o1-1", "tp-science-o6-4", "tp-sports-o3-5", "tp-coding-o1-1", "tp-culture-o1-1"], ["tp-motivation-o3-5", "tp-medical-o1-1", "3d-solar-panels", "tp-business-o3-5", "tp-finance-o1-1"]]
-    .map((c) => `<div><div class="strip">${[...c, ...c, ...c].map((x) => pic(x)).join("")}</div></div>`).join("");
-  // (a moving picture would load too late: all of them, once the section is near)
-  new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); for (const i of $("#tiles").querySelectorAll("img")) i.loading = "eager"; } }, { rootMargin: "900px" }).observe($("#tiles"));
+  // 1,000 different designs (all in one picture, 32 in a row, 72x54 each) on a spiral, pulled from the outside into the logo
+  {
+    const box = $("#tiles"), N = 1000, TURN = 48.37, STEP = 0.00213, SECONDS = 26;
+    box.innerHTML = `<canvas role="img" aria-label="১,০০০ মোশন গ্রাফিক্স বাইরে থেকে SX Studio-র ভেতরে ঢুকছে"></canvas><img src="${s.logo}" alt="">`;
+    const c = box.firstChild, g = c.getContext("2d"), all = new Image(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let on = false, going = false, time = 0, last = 0, size = 0;
+    const draw = () => {
+      const px = Math.round(box.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2));
+      if (px !== size) { size = px; c.width = c.height = px; }
+      g.clearRect(0, 0, px, px);
+      const w0 = ((2 * Math.PI) / TURN) * 1.02, R = px / 2 / (1 + w0 / 2), move = (time / SECONDS) * N;
+      for (let i = 0; i < N; i++) {
+        const u = (i + move) % N, r = R * Math.exp(-STEP * u), a = (i / TURN) * 2 * Math.PI + time * 0.05 + u * 0.0006, w = r * w0, h = w * 0.75;
+        g.globalAlpha = Math.min(1, u / 70, (N - u) / 60);
+        g.drawImage(all, (i % 32) * 72, Math.floor(i / 32) * 54, 72, 54, px / 2 + r * Math.cos(a) - w / 2, px / 2 + r * Math.sin(a) - h / 2, w, h);
+      }
+    };
+    const run = (now) => {
+      going = on && !calm;
+      time += Math.min(0.05, (now - last) / 1000);
+      last = now;
+      draw();
+      if (going) requestAnimationFrame(run);
+    };
+    const go = () => { if (on && !going && all.naturalWidth) { going = true; last = performance.now(); requestAnimationFrame(run); } };
+    all.onload = go;
+    new IntersectionObserver((e) => { on = e[e.length - 1].isIntersecting; if (on && !all.src) all.src = "img/thousand.webp"; go(); }, { rootMargin: "300px" }).observe(box);
+  }
   $("#burst").setAttribute("d", `M${Array.from({ length: 48 }, (_, k) => { const r = k % 2 ? 86 : 98, a = (k * Math.PI) / 24; return `${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join("L")}z`);
   $("#wave").innerHTML = Array.from({ length: 34 }, (_, k) => `<i style="height:${Math.round(18 + 82 * Math.abs(Math.sin(k * 0.55) * Math.cos(k * 0.21)))}%;animation-delay:${-(k * 0.13).toFixed(2)}s"></i>`).join("");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -31,9 +31,9 @@
     button.type = "button";
     button.className = "hear";
     sky.append(button);
-    const ctx = new Ctx(), loud = ctx.createGain();
+    const ctx = window.heroCtx || new Ctx(), loud = ctx.createGain();
     loud.connect(ctx.destination);
-    let want = true, seen = true, sound = null, playing = null, busy = false;
+    let want = true, seen = true, waiting = !!window.introDone, sound = null, playing = null, busy = false;
     // on by itself at every visit; turned off, it stays off until the tab is closed
     try { want = sessionStorage.heroSound !== "off"; } catch { /* nothing can be remembered here */ }
     const label = () => {
@@ -44,7 +44,7 @@
     // plays only when it is wanted, allowed by the browser and the circle is on the screen
     const update = async () => {
       label();
-      const should = () => want && seen && !document.hidden && ctx.state === "running";
+      const should = () => want && seen && !waiting && !document.hidden && ctx.state === "running";
       if (!should()) {
         if (playing) { loud.gain.setTargetAtTime(0, ctx.currentTime, 0.05); playing.stop(ctx.currentTime + 0.3); playing = null; }
         return;
@@ -65,6 +65,7 @@
       } finally { busy = false; }
       if (playing && !should()) update();
     };
+    window.introDone?.then(() => { waiting = false; update(); }); // first the numbers that fall from the sky (intro.js)
     ctx.onstatechange = update;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }, { threshold: 0.3 }).observe(sky);
     document.addEventListener("visibilitychange", update);
