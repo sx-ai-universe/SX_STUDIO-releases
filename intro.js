@@ -1,5 +1,5 @@
 // The first seconds: ৯,৫০০ falls from the sky with little designs, bounces once, then ৩,৫০০ with the sounds. Then all of it drops away and the page is there.
-// intro-sound.mp3 is made for the same moments (0.55 s and 1.95 s). Loaded at the top of the page, so that the page is not seen first.
+// intro-slam.mp3 is made for the same moments (0.55 s and 1.95 s). Loaded at the top of the page, so that the page is not seen first.
 {
   const FALL = 0.55, SECOND = 1.95, LEAVE = 4.1, BACK = 0.3, PICTURES = 28;
   const from = performance.getEntriesByType("navigation")[0]?.type;
@@ -18,7 +18,7 @@
     const Ctx = window.AudioContext || window.webkitAudioContext;
     const ctx = Ctx ? (window.heroCtx = new Ctx()) : null;
     let sound = null, playing = null, begun = 0, leaving = 0, over = false, last = 0;
-    if (ctx) fetch("img/intro-sound.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((s) => { sound = s; hear(); }).catch(() => {});
+    if (ctx) fetch("img/intro-slam.mp3").then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((s) => { sound = s; hear(); }).catch(() => {});
     // joins in at the right moment when the browser allows sound only after a click
     const hear = () => {
       const at = (performance.now() - begun) / 1000;
