@@ -17,8 +17,8 @@ header .in{display:flex;align-items:center;gap:28px;padding:12px max(calc(5vw / 
 .logo{display:flex;align-items:center;gap:10px;font:700 21px/1 "Anek Latin","Anek Bangla",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo svg{width:46px;height:46px;overflow:visible}
 /* the lamp on the logo's ring: short round dashes that run along the ring; behind the sun they are hidden by it */
-.logo g path{fill:none;stroke-linecap:round;--l:.01px;stroke-dasharray:var(--l) calc(100px - var(--l));stroke-dashoffset:calc(var(--l) - 62px)}.logo g .ring{stroke:#c3a9ff;stroke-width:2.200;stroke-dasharray:none}.logo g .tail{--l:24px;stroke:#ffe48a;stroke-width:2.200}.logo g .t2{--l:11px;stroke:#fff;stroke-width:2.800}.logo g .glow{stroke:#fff3b0;stroke-opacity:.45;stroke-width:11}.logo g .lamp{stroke:#fff;stroke-width:6}
-@media(prefers-reduced-motion:no-preference){.logo g path:not(.ring){animation:orbit 3.600s linear infinite}}@keyframes orbit{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:calc(var(--l) - 100px)}}
+.logo g path{fill:none;stroke-linecap:round;--l:.01px;stroke-dasharray:var(--l) calc(100px - var(--l));stroke-dashoffset:calc(var(--l) - 62px)}.logo g .ring{stroke:#c3a9ff;stroke-width:2.200;stroke-dasharray:none}.logo g .tail{--l:24px;stroke:#ffe48a;stroke-width:2.200}.logo g .t2{--l:11px;stroke:#fff;stroke-width:2.800}.logo g .glow{stroke:#fff3b0;stroke-opacity:.45;stroke-width:15}.logo g .lamp{stroke:#fff;stroke-width:8.500}
+@media(prefers-reduced-motion:no-preference){.logo g path:not(.ring){animation:orbit 6s linear infinite}}@keyframes orbit{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:calc(var(--l) - 100px)}}
 header nav{display:flex;gap:26px}header nav a{text-decoration:none;padding:8px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 
