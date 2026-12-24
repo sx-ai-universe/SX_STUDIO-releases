@@ -14,7 +14,7 @@ const CATEGORIES = [
 /* download: লিংক ফাঁকা ("") থাকলে বাটনে "শীঘ্রই আসছে" দেখায় */
 const SOFTWARE = [
   {
-    id: "sx-studio", name: "SX Studio", logo: "img/sx-logo.png", category: ["video", "caption", "motion", "sound", "color", "ai", "font"],
+    id: "sx-studio", name: "SX Studio", logo: "img/sx-studio.webp", category: ["video", "caption", "motion", "sound", "color", "ai", "font"],
     short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
     price: 499, days: 0, // days 0 = একবার কিনলে লাইফটাইম
     downloads: [
