@@ -298,6 +298,9 @@ body{zoom:var(--z)}
 #rv-list,#rv-see{isolation:isolate}.rv-light,.rv-glow{position:absolute;inset:-2px;border-radius:23px;overflow:hidden;pointer-events:none}
 .rv-light{padding:2.500px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}.rv-glow{inset:-4px;z-index:-1;filter:blur(9px);opacity:.8}
 .rv-light::before,.rv-glow::before{content:"";position:absolute;left:50%;top:50%;width:400%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#0000 62%,#ff7df0 82%,#ffd02e 96%,#fff)}
+/* the same light on the Pro buttons (a ring a little outside) and on the boxes with the Pro price */
+.lit{position:relative}.btn>.rv-light{inset:-7px;border-radius:19px;padding:3px}.plans{isolation:isolate}.plan>.rv-light{inset:-1px;border-radius:29px;padding:5px}.plan>.rv-glow{inset:-5px;border-radius:32px}
+.flag>.rv-light{inset:0;border-radius:28px;padding:5px}.flag .rv-light::before,.plans .rv-glow::before{background:conic-gradient(#0000 58%,#7a35e8 72%,#ff3fcf 88%,#ffb300)}
 @media(prefers-reduced-motion:no-preference){.rv-light::before,.rv-glow::before{animation:turn 6s linear var(--at,0s) infinite}}@media(prefers-reduced-motion:reduce){.rv-light,.rv-glow{display:none}}
 .rv-card h3{font-size:20px;line-height:1.3}.rv-card h3 svg{width:22px;height:22px;margin-left:6px;vertical-align:-4px}
 .rv-ok{display:flex;align-items:center;justify-content:center;width:max-content;margin:7px 0 5px;padding:6px 14px;border-radius:99px;background:#5a26c4;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap}

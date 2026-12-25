@@ -88,6 +88,12 @@ const toGoal = () => { if (goal) goal.scrollIntoView(); };
 const goTo = (el) => { if (!el) return; goal = el; clearTimeout(goalEnd); goalEnd = setTimeout(() => { goal = null; }, 5000); toGoal(); };
 const me = document.querySelector("#about");
 if (me) { me.classList.add("wait"); new IntersectionObserver(([e]) => { if (e.isIntersecting) me.classList.remove("wait"); me.classList.toggle("go", e.isIntersecting); }, { threshold: .35 }).observe(me.querySelector(".face")); }
+// the running light of the review cards (style.css) also on every "Pro কিনুন" button and on the two boxes with the Pro price; made again when the search draws them anew
+const light = () => { for (const el of document.querySelectorAll(".btn[href$='#buy'], .flag, .plan.pro")) if (!el.querySelector(":scope > .rv-light")) {
+  el.classList.add("lit");
+  for (const k of el.matches(".plan") ? ["rv-glow", "rv-light"] : ["rv-light"]) { const l = document.createElement("i"); l.className = k; l.ariaHidden = "true"; l.style.setProperty("--at", `-${Math.round(performance.now() % 6000)}ms`); el.append(l); }
+} };
+new MutationObserver(light).observe(document.querySelector("main"), { childList: true, subtree: true }); light();
 window.goTo = goTo;
 new ResizeObserver(toGoal).observe(document.body);
 // opened with a place in the address, for example from the page of one software
