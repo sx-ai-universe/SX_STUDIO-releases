@@ -139,6 +139,7 @@
   // near the film: get the engine and the small pictures, so that it starts at the first press
   new IntersectionObserver((all, me) => { if (!all.some((e) => e.isIntersecting)) return; me.disconnect(); if (!own()) script().catch(() => {}); new Image().src = `video/peek.webp?v=${V}`; }, { rootMargin: "200px" }).observe(P);
   // far away from it the film stops by itself, unless it is on the whole screen or in its own small window
+  document.querySelector(".yt")?.addEventListener("click", () => v.pause()); // it goes on over there, not in both
   new IntersectionObserver((all) => { if (!all[all.length - 1].isIntersecting && !v.paused && !isFull() && document.pictureInPictureElement !== v) v.pause(); }).observe(P);
   draw(); P.classList.add("stopped");
 }
