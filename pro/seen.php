@@ -73,6 +73,7 @@ function store(?callable $change, string $file = 'seen'): array {
     return $all;
 }
 
+if (defined('SX_LIB')) return;      // reviews.php uses only the parts above
 if ($text('do') === 'state') out(200, ['ok' => true, 'list' => store(null, 'off')['list'] ?? null]);
 if ($text('do') === 'off') {        // only the owner can sign this list, and an older one never replaces a newer one
     $l = json_decode($text('list'), true); $body = is_array($l) && is_string($l['body'] ?? null) ? $l['body'] : '';
