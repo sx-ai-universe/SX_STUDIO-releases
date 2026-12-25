@@ -18,10 +18,10 @@ const SOFTWARE = [
     short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
     price: 499, days: 0, // days 0 = একবার কিনলে লাইফটাইম
     downloads: [
-      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি। খুললে পাসওয়ার্ড চাইবে, নির্মাতার কাছ থেকে নিন। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
+      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
         also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
-      { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ, macOS 13+", size: "700 MB", note: "টেস্ট কপি। ZIP ফাইলটা খুলতে পাসওয়ার্ড লাগবে, নির্মাতার কাছ থেকে নিন।",
+      { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ, macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip" },
       { os: "Android", icon: "android", need: "Android 8 বা নতুন", size: "20 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/android-1/SX.Studio.apk" },
@@ -34,7 +34,7 @@ const SOFTWARE = [
         ["সেটআপ নামান", "“Windows-এর জন্য ডাউনলোড” বোতামে চাপ দিন (2.79 MB)।"],
         ["ওয়াইফাই অফ করুন", "নামানো শেষ হলে ওয়াইফাই অফ করুন।"],
         ["সেটআপ খুলুন", "ডাবল ক্লিক করুন। Windows জিজ্ঞেস করলে “Run” চাপুন।"],
-        ["পাসওয়ার্ড দিন", "পাসওয়ার্ড লিখে “Install” চাপুন।"],
+        ["ইনস্টল করুন", "“Install” চাপুন।"],
         ["ওয়াইফাই অন করুন", "বাকিটা (612 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
         ["“Retry” লেখা এলে", "ওয়াইফাই অন আছে কি না দেখে “Retry” চাপুন।"],
         ["ফোল্ডার বেছে দিন", "প্রথমবার SX Studio খুললে “Choose folder” চাপুন। পছন্দের ড্রাইভে (C: বাদে) একটা ফোল্ডার করে সেটা বেছে দিন। AI মডেল, এক্সপোর্ট, সব ওখানেই জমা হবে।"],
@@ -44,7 +44,7 @@ const SOFTWARE = [
       os: "mac", title: "Mac-এ ইনস্টলের নিয়ম", lead: "ZIP নামতে থাকুক, এই ফাঁকে নিচের ধাপগুলো দেখে নিন।",
       steps: [
         ["ZIP ফাইল নামান", "“Mac-এর জন্য ডাউনলোড” বোতামে চাপ দিন (700 MB)।"],
-        ["ZIP খুলুন", "ডাবল ক্লিক করে পাসওয়ার্ড দিন।"],
+        ["ZIP খুলুন", "ZIP ফাইলে ডাবল ক্লিক করুন।"],
         ["DMG খুলুন", "ভিতরের “SX Studio for Mac.dmg” ফাইলে ডাবল ক্লিক করুন।"],
         ["Applications-এ রাখুন", "SX Studio-কে টেনে Applications ফোল্ডারের উপর ছেড়ে দিন।"],
         ["প্রথমবার খুলুন", "Applications থেকে SX Studio খুলুন। Mac আটকালে “Done” চাপুন, “Move to Trash” চাপবেন না।"],

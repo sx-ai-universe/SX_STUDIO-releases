@@ -1,9 +1,9 @@
 // The film about SX Studio and its player. Nothing is loaded before the visitor comes near it; then the video comes in pieces of 4 seconds,
-// in the quality that the connection can carry (video/master.m3u8: 480, 720, 1080). iPhone and Safari play such a list themselves, the others with hls.js.
+// in the quality that the connection can carry (video/b/master.m3u8: 480, 720, 1080). iPhone and Safari play such a list themselves, the others with hls.js.
 {
   const box = document.querySelector("#film");
-  const FILM = "video/master.m3u8", V = "1", END = 635.48;
-  const PARTS = [[0, "এক নজরে"], [55.6, "ডাউনলোড ও ইনস্টল"], [96.2, "ড্যাশবোর্ড"], [133.8, "ক্যাপশন স্টুডিও"], [287.7, "ফাঁকা অংশ কাটা"], [330.4, "সাউন্ড ঠিক করা"], [359.6, "৩,৫০০ সাউন্ড ইফেক্ট"], [374.5, "৯,৫০০ মোশন গ্রাফিক্স"], [428.2, "কালার"], [443, "SX AI"], [521, "এক্সপোর্ট"], [535.3, "ফোনে চালানো"], [543.6, "ফ্রি আর Pro"]];
+  const FILM = "video/b/master.m3u8", V = "2", END = 631.78;
+  const PARTS = [[0, "এক নজরে"], [55.6, "ডাউনলোড ও ইনস্টল"], [92.5, "ড্যাশবোর্ড"], [130.1, "ক্যাপশন স্টুডিও"], [284, "ফাঁকা অংশ কাটা"], [326.7, "সাউন্ড ঠিক করা"], [355.9, "৩,৫০০ সাউন্ড ইফেক্ট"], [370.8, "৯,৫০০ মোশন গ্রাফিক্স"], [424.5, "কালার"], [439.3, "SX AI"], [517.3, "এক্সপোর্ট"], [531.6, "ফোনে চালানো"], [539.9, "ফ্রি আর Pro"]];
   const bn = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
   const time = (s) => bn(`${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`);
   const I = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
