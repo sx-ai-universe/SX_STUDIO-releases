@@ -45,7 +45,8 @@
     // plays only when it is wanted, allowed by the browser and the circle is on the screen
     const update = async () => {
       label();
-      const should = () => want && seen && !waiting && !document.hidden && ctx.state === "running";
+      const film = document.querySelector("#film video"); // never two sounds at once
+      const should = () => want && seen && !waiting && (!film || film.paused) && !document.hidden && ctx.state === "running";
       if (!should()) {
         if (playing) { loud.gain.setTargetAtTime(0, ctx.currentTime, 0.05); playing.stop(ctx.currentTime + 0.3); playing = null; }
         return;
@@ -69,6 +70,7 @@
       if (playing && !should()) update();
     };
     window.introDone?.then(() => { waiting = false; update(); }); // first the numbers that fall from the sky (intro.js)
+    document.addEventListener("film", update);
     ctx.onstatechange = update;
     new IntersectionObserver((all) => { seen = all[all.length - 1].isIntersecting; update(); }, { threshold: 0.3 }).observe(sky);
     document.addEventListener("visibilitychange", update);
