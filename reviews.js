@@ -34,7 +34,7 @@ post({ do: "list" }).then((d) => {
 
 let photo = "";
 const now = () => { const f = form.elements; return { name: f.name.value.trim(), job: f.job.value.trim(), text: f.text.value.trim(), stars: Number(f.stars.value), verified: /^SXPRO-/.test(f.key.value.trim()) }; };
-const show = () => { const r = now(); $("#rv-see").replaceChildren(card({ ...r, src: photo, name: r.name || "আপনার নাম", stars: r.stars || 5, text: r.text || "আপনার লেখা এখানে দেখাবে।" })); $("#rv-left").textContent = bn(500 - form.elements.text.value.length); };
+const show = () => { const r = now(); $("#rv-see").replaceChildren(card({ ...r, src: photo, name: r.name || "আপনার নাম", stars: r.stars, text: r.text || "আপনার লেখা এখানে দেখাবে।" })); $("#rv-left").textContent = bn(500 - form.elements.text.value.length); };
 form.addEventListener("input", show); show();
 form.elements.photo.onchange = async (e) => {
   const file = e.target.files[0]; if (!file) return;
