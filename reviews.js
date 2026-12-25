@@ -14,7 +14,7 @@ function card(r) {
   if (r.job) who.append(make("small", "", r.job));
   const st = make("div", "rv-stars"); st.setAttribute("role", "img"); st.setAttribute("aria-label", `৫-এ ${bn(r.stars)} স্টার`);
   for (let i = 1; i <= 5; i++) st.append(make("i", i <= r.stars ? "on" : "", "★"));
-  who.append(st); top.append(face, who); c.append(top, make("p", "", r.text));
+  who.append(st); const ring = make("span", "rv-ring"); ring.append(face); top.append(ring, who); c.append(top, make("p", "", r.text));
   if (r.edited) c.append(make("em", "", "সম্পাদিত"));
   return c;
 }
