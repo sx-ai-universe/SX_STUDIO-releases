@@ -314,6 +314,13 @@ body{zoom:var(--z)}
 .me .row{margin-top:28px}.me .btn.line{color:var(--v)}
 .me .face{position:relative;aspect-ratio:1;width:min(100%,max(420px,100vh / var(--z) - 190px));justify-self:end}.me .face::before{content:"";position:absolute;right:0;top:0;width:82%;aspect-ratio:1;border-radius:50%;background:var(--v)}
 .me .face img{position:absolute;left:0;bottom:0;width:90%;height:90%;border-radius:50%;background:#cbb4ff}
+.me mark{color:inherit;white-space:nowrap;margin:0 -.2em;padding:0 .2em;background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 48%/100% 74%}
+/* its motion: the two circles open when the part is reached (.wait and .go come from app.js), then a light runs round the photo as on the logo */
+.orb{position:absolute;left:0;bottom:0;width:90%;height:90%;border-radius:50%}.orb::before{content:"";position:absolute;inset:-11px;border-radius:50%;background:conic-gradient(#0000 62%,#ffd02e);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}.orb::after{content:"";position:absolute;left:50%;top:-18px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 5px #ffd02e59}
+@media(prefers-reduced-motion:no-preference){.me .face img,.me .face::before,.orb{transition:transform 1.1s cubic-bezier(.2,.9,.25,1),opacity .5s}.me mark{transition:background-size .6s cubic-bezier(.3,.7,.2,1) .75s}
+.me.wait .face img{transform:scale(.72);opacity:0}.me.wait .face::before{transform:translate(-9%,9%) scale(.7)}.me.wait .orb{opacity:0}.me.wait mark{background-size:0 74%}
+.me .face::before{transition-delay:.18s}.orb{transition-delay:.9s}.me.go .orb{animation:turn 9s linear infinite}.me.go .face::before{animation:sway 9s ease-in-out 1.4s infinite}}
+@keyframes sway{50%{translate:-2.500% 3%}}
 @media(max-width:940px){.me .in{grid-template-columns:minmax(0,1fr)}.me .face{order:-1;width:min(100%,440px);justify-self:center}}
 @media(min-width:941px) and (max-width:1060px){header .in{gap:12px}header nav{gap:11px;font-size:15px}header .logo{font-size:16px;gap:6px}header .logo svg{width:42px;height:42px}}
 @media(min-width:3000px) and (min-aspect-ratio:3/1){.me .in{max-width:1400px}}

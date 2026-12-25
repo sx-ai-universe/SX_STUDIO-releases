@@ -24,7 +24,7 @@ const post = async (d) => { const r = await fetch(API, { method: "POST", headers
 post({ do: "list" }).then((d) => {
   if (!d.ok) return;
   box.hidden = false; $("#rv-nav").hidden = false;
-  if (location.hash === "#reviews") box.scrollIntoView();
+  if (location.hash === "#reviews") goTo(box);
   if (!d.count) return;
   $("#rv-title").textContent = "ব্যবহারকারীরা যা বলছেন"; $("#rv-sub").textContent = `${bn(d.count)}টি রিভিউ। আপনারটাও লিখুন।`;
   const all = d.list.map((r) => card({ ...r, src: r.photo ? `${API}?photo=${r.id}` : "" })), list = $("#rv-list"), more = $("#rv-more");

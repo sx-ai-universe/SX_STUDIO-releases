@@ -82,6 +82,22 @@ const GUIDE = {
 };
 const install = (s) => (s.install || []).map((x) => `${x.part ? `<div class="part"><div><h2>${x.part[0]}</h2><p>${x.part[1]}</p></div>${PART}</div>` : ""}<div class="install" id="install-${x.os}">${GUIDE[x.os] ? `<div class="part ${x.os}"><div><h2>${x.title}</h2><p>${x.lead}</p></div>${GUIDE[x.os]}</div>` : `<h2>${x.title}</h2>`}<ol class="steps" style="--r:${Math.ceil(x.steps.length / 2)}">${x.steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol></div>`).join("");
 // a download starts and the page goes to the steps for it
+// pictures and reviews above the place that was asked for arrive while the page is still moving and push it down: follow it until it stands still
+let goal = null, goalEnd = 0;
+const toGoal = () => { if (goal) goal.scrollIntoView(); };
+const goTo = (el) => { if (!el) return; goal = el; clearTimeout(goalEnd); goalEnd = setTimeout(() => { goal = null; }, 5000); toGoal(); };
+const me = document.querySelector("#about");
+if (me) { me.classList.add("wait"); new IntersectionObserver(([e]) => { if (e.isIntersecting) me.classList.remove("wait"); me.classList.toggle("go", e.isIntersecting); }, { threshold: .35 }).observe(me.querySelector(".face")); }
+window.goTo = goTo;
+new ResizeObserver(toGoal).observe(document.body);
+// opened with a place in the address, for example from the page of one software
+addEventListener("DOMContentLoaded", () => { if (location.hash) goTo(document.getElementById(location.hash.slice(1))); });
+for (const how of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(how, () => { goal = null; }, { passive: true, capture: true });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href*='#']"); if (!a || a.target || a.hash.length < 2 || a.pathname !== location.pathname && !(/\/(index\.html)?$/.test(a.pathname) && /\/(index\.html)?$/.test(location.pathname))) return;
+  const el = document.getElementById(a.hash.slice(1)); if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, "", a.hash); goTo(el);
+});
 document.addEventListener("click", (e) => { const a = e.target.closest("a[data-os]"), to = a && document.getElementById(`install-${a.dataset.os}`); if (to) setTimeout(() => to.scrollIntoView(), 300); });
 const osCards = (s) => s.downloads.map((d) => `<div class="oscard">${ICON[d.icon]}<div><h3>${d.os}</h3><p>${d.need}${d.size ? `, ${d.size}` : ""}</p></div>${d.link
   ? `<a class="btn sun" href="${esc(d.link)}"${d.open ? "" : ` data-os="${d.icon}"`}>${d.open ? `${d.os}-এ খুলুন` : `${d.os}-এর জন্য ডাউনলোড`}</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${also(d)}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
@@ -206,6 +222,6 @@ if ($("#product")) {
     <section class="band"><div class="in"><h2>ভিতরে যা আছে</h2>${(s.tools || []).map((t) => `<article class="tool" id="${t.id}">${face(t)}<div><h3>${t.name}</h3><p>${t.text}</p></div></article>`).join("")}</div></section>
     <section class="band" style="padding-top:0"><div class="in"><h2>দাম</h2><div class="plans">${plans(s).replace(/<a class="btn" [^]*?<\/a>/, "")}</div></div></section>
     <section class="band" style="padding-top:0"><div class="in needs"><h2>আপনার কম্পিউটারে চলবে?</h2><dl>${s.needs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>`;
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (location.hash) goTo(document.getElementById(location.hash.slice(1)));
 }
 }
