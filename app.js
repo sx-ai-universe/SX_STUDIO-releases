@@ -117,6 +117,7 @@ for (const a of document.querySelectorAll("[data-fb]")) { a.href = SHOP.facebook
 if ($("#qr") && location.hostname.endsWith("github.io")) $("#qr").src = "img/qr-git.svg";
 
 if ($("#sky")) {
+  if (location.hash === "#about") location.replace("about.html"); // it had its place here for one day
   const s = SOFTWARE[0];
   let cat = "all";
   const find = $("#find");

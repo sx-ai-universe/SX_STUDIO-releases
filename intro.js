@@ -5,10 +5,10 @@
   const FALL = 0.38, SECOND = 1, LEAVE = 1.95, BACK = 0.3, PICTURES = 28;
   const from = performance.getEntriesByType("navigation")[0]?.type;
   // from another page of this site? The server's own check page also sends its visitors here, with this very address as the page before,
-  // so the address alone says nothing: only software.html, or a front page that was already seen in this tab
+  // so the address alone says nothing: only software.html, about.html, or a front page that was already seen in this tab
   let seen = false;
   try { seen = !!sessionStorage.introSeen; } catch { /* nothing is remembered here */ }
-  const inside = from !== "reload" && document.referrer.startsWith(location.origin + "/") && (seen || document.referrer.includes("/software.html"));
+  const inside = from !== "reload" && document.referrer.startsWith(location.origin + "/") && (seen || /\/(software|about)\.html/.test(document.referrer));
 
   // not for people who asked for calm, came from another page of this site, or opened a link to one part of the page
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !inside && from !== "back_forward" && !location.hash) window.introDone = new Promise((done) => {
