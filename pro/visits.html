@@ -1,0 +1,44 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>ভিজিটর</title><link rel="icon" href="../favicon.ico">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f1ebff;color:#1c0b45;font:400 17px/1.6 "Anek Bangla","Noto Sans Bengali","Nirmala UI",sans-serif}
+main{max-width:820px;margin:auto;padding:24px 16px 60px}h1{margin:0 0 4px;font-size:30px}h2{margin:0 0 6px;font-size:20px}p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px}button,.go{min-height:44px;padding:4px 18px;border:2px solid #5f22dd;border-radius:12px;background:#fff;color:#5f22dd;font:600 17px/1.2 inherit;font-family:inherit;cursor:pointer}
+button.on{background:#5f22dd;color:#fff}.go{display:inline-flex;align-items:center;text-decoration:none;margin-top:10px}:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.now{display:flex;align-items:center;gap:18px;margin-top:20px;padding:18px 22px;border-radius:18px;background:#5f22dd;color:#fff;font-size:20px}.now b{font-size:52px;line-height:1.1}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}.sum div,section{background:#fff;border-radius:18px;padding:16px 18px}.sum b{display:block;font-size:32px;line-height:1.25}
+#more{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #e6dcfb}dd{margin:0;font-weight:600}
+.note{margin-top:18px;color:#5d4f80;font-size:15px}
+</style></head><body><main><h1>ভিজিটর</h1><p id="msg">খুলছে…</p>
+<div id="all" hidden><div class="now"><b id="now"></b><span>জন এই মুহূর্তে ওয়েবসাইটে আছে</span></div><div class="sum" id="sum"></div><nav id="tabs"></nav><div id="more"></div>
+<p class="note">একজন মানুষ একই মোবাইল বা কম্পিউটার থেকে দিনে একবারই গোনা হয়, পরদিন এলে আবার গোনা হয়। ডাউনলোডের সংখ্যা মানে কতজন ডাউনলোড বাটনে চাপ দিয়েছে। পাতাটা নিজে থেকেই আপডেট হয়।</p></div>
+<a class="go" href="reviews.html">রিভিউ কন্ট্রোল</a></main>
+<script>
+{
+const $ = (s) => document.querySelector(s), bn = (n) => Number(n).toLocaleString("bn-BD");
+const make = (tag, text, ...kids) => { const e = document.createElement(tag); if (text) e.textContent = text; e.append(...kids); return e; };
+// the same code as for the reviews; it stands behind the #, a part of an address that is never sent to a server
+let code = location.hash.slice(1), tab = 1, data;
+try { if (code) localStorage.setItem("sx-reviews", code); else code = localStorage.getItem("sx-reviews") || ""; } catch {}
+history.replaceState(null, "", location.pathname);
+const TABS = [[1, "আজ"], [7, "৭ দিন"], [30, "৩০ দিন"], [0, "মোট"]];
+const PARTS = [["কী দিয়ে দেখেছে", { mobile: "মোবাইল", pc: "কম্পিউটার" }], ["কোথা থেকে এসেছে", { facebook: "Facebook / Messenger", youtube: "YouTube", google: "Google", other: "অন্য ওয়েবসাইট", direct: "সরাসরি বা অজানা" }], ["কতজন ডাউনলোড চেপেছে", { win: "Windows", mac: "Mac", android: "Android", phone: "ফোনের অ্যাপ খুলেছে" }]];
+const ago = (n) => new Date(Date.parse(data.today) - n * 864e5).toISOString().slice(0, 10);
+const sum = (n, k, to = "9") => Object.entries(data.days).reduce((s, [d, v]) => s + ((!n || d > ago(n)) && d < to ? v[k] || 0 : 0), 0);
+async function call() {
+  try {
+    const r = await fetch("visits.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ do: "owner", code }) });
+    if (r.status === 403) { clearInterval(again); $("#all").hidden = true; $("#msg").textContent = "এই পাতা শুধু মালিকের জন্য। SX Pro Owner ফোল্ডারের “Website visitors” লিংক দিয়ে খুলুন।"; return; }
+    const d = await r.json(); if (!d.ok) throw 0;
+    data = d; draw();
+  } catch { $("#msg").textContent = "নতুন সংখ্যা আনা যায়নি। ইন্টারনেট দেখুন।"; }
+}
+function draw() {
+  $("#msg").textContent = `শেষ আপডেট ${new Date().toLocaleTimeString("bn-BD")}`; $("#all").hidden = false; $("#now").textContent = bn(data.now);
+  $("#sum").replaceChildren(...[["আজ", sum(1, "all")], ["গতকাল", sum(2, "all", data.today)], ["৭ দিনে", sum(7, "all")], ["৩০ দিনে", sum(30, "all")], ["মোট", sum(0, "all")]].map(([t, n]) => make("div", "", make("b", bn(n)), t)));
+  $("#tabs").replaceChildren(...TABS.map(([n, t]) => { const b = make("button", t); b.type = "button"; b.className = n === tab ? "on" : ""; b.onclick = () => { tab = n; draw(); }; return b; }));
+  $("#more").replaceChildren(...PARTS.map(([t, l]) => make("section", "", make("h2", t), make("dl", "", ...Object.entries(l).map(([k, name]) => make("div", "", make("dt", name), make("dd", bn(sum(tab, k)))))))));
+}
+const again = setInterval(() => { if (!document.hidden) call(); }, 15000); document.addEventListener("visibilitychange", () => { if (!document.hidden) call(); });
+call();
+}
+</script></body></html>
