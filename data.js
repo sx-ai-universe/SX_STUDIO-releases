@@ -26,7 +26,7 @@ const SOFTWARE = [
       { os: "Android", icon: "android", need: "Android 8 বা নতুন (64-bit)", size: "58 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/android-1/SX.Studio.apk" },
       { os: "iPhone", icon: "iphone", need: "iOS 16.4 বা নতুন", size: "", open: true, note: "iPhone-এ ডাউনলোড লাগে না। Safari-তে খুলে Share চাপুন, তারপর “Add to Home Screen”।",
-        link: "app/" },
+        link: "app/#open" },
     ],
     install: [{
       os: "win", title: "Windows-এ ইনস্টলের নিয়ম", lead: "সেটআপ নামতে থাকুক, এই ফাঁকে নিচের ধাপগুলো দেখে নিন।",

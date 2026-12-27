@@ -203,6 +203,9 @@ if ($("#sky")) {
     for (const el of document.querySelectorAll("[data-count]")) seen.observe(el);
   }
   $("#os").innerHTML = osCards(s);
+  // the QR code brings phones here: the big button is the right one for this phone, always the newest version
+  { const b = $("#phone-go"), ua = navigator.userAgent, d = s.downloads.find((x) => x.icon === (/Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/.test(ua) ? "iphone" : ""));
+    if (b && d) { b.href = d.link; b.textContent = d.open ? `${d.os}-এ খুলুন` : `${d.os} অ্যাপ নামান (${d.size})`; if (!d.open) b.dataset.os = d.icon; } }
   $("#os").insertAdjacentHTML("afterend", install(s));
   $("#plans").innerHTML = plans(s);
   $("#steps").innerHTML = `<li><b>PC code নিন</b>SX Studio খুলে “Upgrade to Lifetime” (লাইফটাইম আপগ্রেড) চাপুন, ৮ অক্ষরের একটা কোড দেখাবে।</li>
