@@ -75,7 +75,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .looks span{padding:.300cqw 0;text-align:center;color:#fff;font:700 5cqw/1.35 "Hind Siliguri","Anek Bangla"}.looks span:nth-child(1){-webkit-text-stroke:.900cqw #0b0420;paint-order:stroke fill}.looks span:nth-child(2){background:linear-gradient(#ff5fa2,#ff5fa2) center/62% 74% no-repeat #ffffff14}.looks span:nth-child(3){text-shadow:0 0 1.200cqw #35d6f2,0 0 2cqw #35d6f2}
 .studio[data-look="0"] .looks span:nth-child(1),.studio[data-look="1"] .looks span:nth-child(2),.studio[data-look="2"] .looks span:nth-child(3){background-color:#ffffff2b;color:#fff;box-shadow:inset 0 0 0 .600cqw var(--c)}
 /* the sound buttons */
-.pic:has(.pads,.bot,.mg,.sc,.mx,.cg,.cr,.ty){padding:0;container-type:inline-size}
+.pic:has(.pads,.bot,.mg,.sc,.mx,.cg,.cr,.ty,.tb){padding:0;container-type:inline-size}
 .pads{width:100%;height:100%;padding:4cqw;display:grid;grid-template-rows:minmax(0,1fr) 13cqw;gap:2.400cqw}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:2.400cqw}.keys span{display:grid;place-content:center;justify-items:center;gap:.600cqw;border-radius:3cqw;background:#1c0b45;color:#fff;font:600 4.200cqw/1.2 "Anek Bangla",sans-serif;transition:background .16s,transform .16s,color .16s}
 .keys svg{width:8.500cqw;height:8.500cqw;fill:none;stroke:var(--p);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.keys svg path,.keys svg circle{stroke:inherit}
@@ -335,3 +335,7 @@ body{zoom:var(--z)}
 @media(max-width:940px){.me .in{grid-template-columns:minmax(0,1fr)}.me .face{order:-1;width:min(100%,440px);justify-self:center}}
 @media(min-width:941px) and (max-width:1060px){header .in{gap:12px}header nav{gap:11px;font-size:15px}header .logo{font-size:16px;gap:6px}header .logo svg{width:42px;height:42px}}
 @media(min-width:3000px) and (min-aspect-ratio:3/1){.me .in{max-width:1400px}}
+/* YouTube Thumbnail: a small thumbnail that is being changed */
+.tb{display:grid;place-items:center}.tb svg{width:86%;border-radius:3cqw;box-shadow:0 2cqw 5cqw #0005;overflow:hidden}.tb-bg{fill:#e3232e;animation:tb-bg 7.5s infinite}.tb-hot{fill:#ffe01b;animation:tb-hot 7.5s infinite}.tb-pick{transform:translate(12px,20px);animation:tb-pick 7.5s infinite}
+@keyframes tb-bg{0%,30%{fill:#e3232e}36%,63%{fill:#0b55d9}69%,94%{fill:#0a8a4a}}@keyframes tb-hot{0%,30%{fill:#ffe01b}36%,63%{fill:#3df5e2}69%,94%{fill:#ffb21b}}
+@keyframes tb-pick{0%,45%{transform:translate(12px,20px)}52%,93%{transform:translate(154px,30px)}}@media(prefers-reduced-motion:reduce){.tb *{animation:none!important}}
