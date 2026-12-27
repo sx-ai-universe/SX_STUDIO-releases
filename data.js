@@ -75,7 +75,7 @@ const SOFTWARE = [
     needs: [["Windows", "Windows 10 বা 11 (64-bit)"], ["Mac", "M1 বা তার পরের চিপ, macOS 13 বা নতুন"], ["মেমরি", "কমপক্ষে 8 GB, 16 GB হলে ভালো"], ["জায়গা", "অ্যাপ 1.6 GB, AI মডেল 5–20 GB"], ["গ্রাফিক্স কার্ড", "না থাকলেও চলে। Windows-এ NVIDIA থাকলে অনেক দ্রুত"], ["ইন্টারনেট", "AI মডেল নামাতে আর Pro চালু করতে"]],
     tools: [
       { id: "caption", name: "Auto Subtitle", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি সাবটাইটেল তৈরি করুন। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
-      { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে ১০০টা ডিজাইনে থাম্বনেইল বানিয়ে দেয়, Pro-তে আরও ১০০টা সিনেমেটিক আর প্রফেশনাল ডিজাইন। তারপর লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। এখন Windows-এ, Mac-এ আসছে।" },
+      { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে ১০০টা ডিজাইনে থাম্বনেইল বানিয়ে দেয়, Pro-তে আরও ১০০টা সিনেমেটিক আর প্রফেশনাল ডিজাইন। তারপর লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। Windows আর Mac, দুটোতেই।" },
       { id: "motion", name: "Motion Graphics", cat: "motion", art: "motion", text: "৯,৫০০ তৈরি ডিজাইন। লেখা আর রঙ বদলে ভিডিওতে বসিয়ে দিন।" },
       { id: "cut", name: "Silence & Auto Cut", cat: "video", art: "silence", text: "চুপ থাকা আর ভুল করে দুবার বলা অংশ খুঁজে দেয়। আপনি দেখে নিলে তবেই কাটে। শুধু Pro-তে।" },
       { id: "sfx", name: "Sound Effects", cat: "sound", art: "pads", text: "৩,৫০০ সাউন্ড, ৬০টা বিষয়ে সাজানো। হাসি, দরজা, হুশ, গাড়ি, সবই আছে।" },
