@@ -23,7 +23,7 @@ const SOFTWARE = [
         also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
       { os: "Mac", icon: "mac", need: "M1 বা তার পরের চিপ, macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip" },
-      { os: "Android", icon: "android", need: "Android 8 বা নতুন", size: "20 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
+      { os: "Android", icon: "android", need: "Android 8 বা নতুন (64-bit)", size: "58 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/android-1/SX.Studio.apk" },
       { os: "iPhone", icon: "iphone", need: "iOS 16.4 বা নতুন", size: "", open: true, note: "iPhone-এ ডাউনলোড লাগে না। Safari-তে খুলে Share চাপুন, তারপর “Add to Home Screen”।",
         link: "app/" },
@@ -56,7 +56,7 @@ const SOFTWARE = [
       part: ["এবার ফোনে", "Android আর iPhone, দুটোতেই ফ্রি। পাসওয়ার্ড লাগে না।"],
       os: "android", title: "Android-এ ইনস্টলের নিয়ম",
       steps: [
-        ["অ্যাপটা নামান", "ফোন থেকে “Android-এর জন্য ডাউনলোড” বোতামে চাপ দিন (19 MB)। পাসওয়ার্ড লাগে না।"],
+        ["অ্যাপটা নামান", "ফোন থেকে “Android-এর জন্য ডাউনলোড” বোতামে চাপ দিন (58 MB)। পাসওয়ার্ড লাগে না।"],
         ["ফাইলটা খুলুন", "নামা শেষ হলে “SX.Studio.apk” ফাইলে চাপ দিন।"],
         ["অনুমতি দিন", "ফোন আটকালে Settings-এ গিয়ে “Install unknown apps” চালু করুন। Samsung-এ “Auto Blocker” লেখা এলে Settings ▸ Security and privacy ▸ Auto Blocker বন্ধ করুন, ইনস্টলের পর আবার চালু করে দিন।"],
         ["ইনস্টল করুন", "“Install” চাপুন, তারপর “Open”।"],
