@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>SX Studio Mobile</title>
 <meta name="description" content="ফোনেই ভিডিও কাটুন, বাংলা টাইটেল, মোশন গ্রাফিক্স আর সাউন্ড বসান।">
 <meta name="theme-color" content="#0a0a1f">
+<script>try{if(localStorage.getItem("sx-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="ui/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="ui/apple-touch-icon.png?v=2">
@@ -13,8 +14,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SX Studio">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script type="module" crossorigin src="./a/index-BeGdsJX2.js"></script>
-  <link rel="stylesheet" crossorigin href="./a/index-TrBE_xiF.css">
+  <script type="module" crossorigin src="./a/index-DYmJzA_E.js"></script>
+  <link rel="stylesheet" crossorigin href="./a/index-D8jl1ChR.css">
 </head>
 <body><div id="root"></div>
 <!-- The QR code leads here. An Android phone gets the button for the real app (the same file as on the website); iPhones, the home screen app and the Android app itself never see this. -->
@@ -26,5 +27,6 @@
 <button id="get-web" style="width:100%;padding:13px;border-radius:18px;border:1px solid #4a4880;background:none;color:#fff;font:inherit">ব্রাউজারেই চালান · Use in the browser</button></div></div>
 <script>(function(){var g=document.getElementById("get"),k="sx-in-browser",w=null;try{w=localStorage.getItem(k)}catch(e){}
 if(!/Android/i.test(navigator.userAgent)||window.SXPhone||w||matchMedia("(display-mode: standalone)").matches)return;g.hidden=false;
-document.getElementById("get-web").onclick=function(){g.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}}})()</script><script>setTimeout(function(){var r=document.getElementById("root");if(!r.firstChild)r.innerHTML='<p style="padding:30vh 28px 0;color:#fff;font:17px/1.7 sans-serif;text-align:center">'+(window.SXPhone?'এই ফোনের <b>Android System WebView</b> পুরোনো। Play Store থেকে সেটা আর Chrome আপডেট দিয়ে আবার খুলুন।<br>Please update <b>Android System WebView</b> and Chrome in the Play Store.':'এই ব্রাউজারটা পুরোনো। আপডেট দিয়ে আবার খুলুন।<br>This browser is too old, please update it.')+'</p>'},7000)</script></body>
+document.getElementById("get-web").onclick=function(){g.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}}})()</script>
+<script>setTimeout(function(){var r=document.getElementById("root");if(!r.firstChild)r.innerHTML='<p style="padding:30vh 28px 0;color:#8b5cf6;font:17px/1.7 sans-serif;text-align:center">'+(window.SXPhone?'এই ফোনের <b>Android System WebView</b> পুরোনো। Play Store থেকে সেটা আর Chrome আপডেট দিয়ে আবার খুলুন।<br>Please update <b>Android System WebView</b> and Chrome in the Play Store.':'এই ব্রাউজারটা পুরোনো। আপডেট দিয়ে আবার খুলুন।<br>This browser is too old, please update it.')+'</p>'},7000)</script></body>
 </html>
