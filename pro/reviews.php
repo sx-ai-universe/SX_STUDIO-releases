@@ -1,9 +1,10 @@
 <?php
 // Reviews that visitors write on the website. A new one waits until the owner allows it (pro/reviews.html); only allowed ones are shown.
 // "Verified" is given by this file alone, when the writer's real SX Pro key is checked with the public key: nobody can switch it on by hand.
+// "known" is the owner's own tick for people they know (another colour, only the word "Verified"). It never says that somebody bought, and it is kept apart from "verified".
 // The words the owner changes are marked as changed, and what the visitor wrote is kept beside them. Everything lies outside the website's folder.
 const OWNER = 'c7afda453646fa5e6c9cded3155366f7fc39935823a21a6d8fb521d511f535ca';     // SHA-256 of the owner's long random code; the code itself is only in the owner's folder
-const FIELDS = ['id', 'name', 'job', 'stars', 'text', 'at', 'verified', 'photo', 'edited'];
+const FIELDS = ['id', 'name', 'job', 'stars', 'text', 'at', 'verified', 'known', 'photo', 'edited'];
 $dir = dirname(rtrim($_SERVER['DOCUMENT_ROOT'], '/')) . '/sx-pro/review-photos';
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $f = preg_match('/^[a-f0-9]{16}$/', (string) ($_GET['photo'] ?? '')) ? "$dir/{$_GET['photo']}.jpg" : '';
@@ -53,7 +54,7 @@ if ($text('do') === 'add') {
     store(function (array $all) use ($id, $name, $job, $say, $stars, $kid, $jpg, &$why) {
         if ($kid !== '' && array_filter($all, fn($r) => $r['key'] === $kid)) { $why = 'used'; return $all; }
         if (count(array_filter($all, fn($r) => $r['state'] === 'new')) >= 500) { $why = 'many'; return $all; }
-        $all[$id] = ['id' => $id, 'name' => $name, 'job' => $job, 'stars' => $stars, 'text' => $say, 'at' => time(), 'verified' => $kid !== '', 'photo' => $jpg !== '', 'edited' => false, 'key' => $kid, 'state' => 'new'];
+        $all[$id] = ['id' => $id, 'name' => $name, 'job' => $job, 'stars' => $stars, 'text' => $say, 'at' => time(), 'verified' => $kid !== '', 'known' => false, 'photo' => $jpg !== '', 'edited' => false, 'key' => $kid, 'state' => 'new'];
         return $all;
     }, 'reviews');
     if ($why) { @unlink("$dir/$id.jpg"); $no($why); }
@@ -66,6 +67,7 @@ if ($text('do') === 'owner') {
         if (!isset($all[$id])) return $all;
         if ($act === 'show') $all[$id]['state'] = 'shown';
         if ($act === 'hide') $all[$id]['state'] = 'hidden';
+        if ($act === 'known') $all[$id]['known'] = !$all[$id]['verified'] && empty($all[$id]['known']);
         if ($act === 'photo') { @unlink("$dir/$id.jpg"); $all[$id]['photo'] = false; }
         if ($act === 'edit') {
             $new = ['name' => $line($text('name'), 40), 'job' => $line($text('job'), 40), 'text' => $words($text('text'))];

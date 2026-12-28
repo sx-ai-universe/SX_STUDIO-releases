@@ -3,14 +3,15 @@
 const $ = (s) => document.querySelector(s), API = "pro/reviews.php", box = $("#reviews"), form = $("#rv-form");
 const bn = (n) => Number(n).toLocaleString("bn-BD");
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3b9bff" d="m12 1 3 2.300 3.700-.3 1 3.600 3.100 2.100-1.400 3.500 1.400 3.500-3.100 2.100-1 3.600-3.700-.3-3 2.300-3-2.300-3.700.3-1-3.600L1.200 15.700l1.400-3.500-1.400-3.500 3.100-2.100 1-3.600 3.700.3z"/><path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="m7.500 12.200 3.100 3.100 6-6.300"/></svg>';
+const TICK = (c) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${c}" d="m12 1 3 2.300 3.700-.3 1 3.600 3.100 2.100-1.400 3.500 1.400 3.500-3.100 2.100-1 3.600-3.700-.3-3 2.300-3-2.300-3.700.3-1-3.600L1.200 15.700l1.400-3.500-1.400-3.500 3.100-2.100 1-3.600 3.700.3z"/><path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="m7.500 12.200 3.100 3.100 6-6.300"/></svg>`;
 function card(r) {
   const c = make("article", "rv-card"), top = make("div", "rv-top"), who = make("div");
   let face;
   if (r.src) { face = make("img", "rv-face"); face.src = r.src; face.alt = ""; face.loading = "lazy"; } else face = make("span", "rv-face", [...(r.name || "?")][0]);
-  const name = make("h3", "", r.name); if (r.verified) name.insertAdjacentHTML("beforeend", TICK);
+  const name = make("h3", "", r.name); if (r.verified || r.known) name.insertAdjacentHTML("beforeend", TICK(r.verified ? "#3b9bff" : "#16a34a"));
   who.append(name);
   if (r.verified) who.append(make("span", "rv-ok", "Verified Customer"));
+  else if (r.known) who.append(make("span", "rv-ok known", "Verified"));      // the owner knows this person; it does not say that they bought
   if (r.job) who.append(make("small", "", r.job));
   const st = make("div", "rv-stars"); st.setAttribute("role", "img"); st.setAttribute("aria-label", `৫-এ ${bn(r.stars)} স্টার`);
   for (let i = 1; i <= 5; i++) st.append(make("i", i <= r.stars ? "on" : "", "★"));
@@ -28,7 +29,7 @@ post({ do: "list" }).then((d) => {
   box.hidden = false; $("#rv-nav").hidden = false;
   if (location.hash === "#reviews") goTo(box);
   if (!d.count) return;
-  $("#rv-title").textContent = "ব্যবহারকারীরা যা বলছেন"; $("#rv-sub").textContent = `${bn(d.count)}টি রিভিউ। আপনারটাও লিখুন।`;
+  $("#rv-title").textContent = "ব্যবহারকারীরা যা বলছেন"; $("#rv-sub").textContent = `${bn(d.count)}টি রিভিউ। আপনারটাও লিখুন।${d.list.some((r) => r.known && !r.verified) ? " নীল টিক মানে Pro কিনেছেন, সবুজ টিক মানে আমাদের পরিচিত।" : ""}`;
   const all = d.list.map((r) => card({ ...r, src: r.photo ? `${API}?photo=${r.id}` : "" })), list = $("#rv-list"), more = $("#rv-more");
   list.append(...all.slice(0, 8)); list.hidden = false;
   if (all.length > 8) { more.hidden = false; more.onclick = () => { list.append(...all.slice(8)); more.hidden = true; }; }
