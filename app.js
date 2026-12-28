@@ -53,7 +53,17 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 const face = (t) => `<div class="pic ${t.cat}">${t.art ? ART[t.art] : pic(t.img)}</div>`;
 const term = (s) => s.days ? `${bn(s.days)} দিন` : "লাইফটাইম";
-const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro <b>৳${bn(s.price)}</b> / ${term(s)}</div>`;
+// the offer: until its last second the price now, beside it the price that comes; afterwards that price by itself
+for (const s of SOFTWARE) if (s.offer && Date.now() >= Date.parse(s.offer.ends)) { s.price = s.offer.next; s.offer = null; }
+const less = (s) => `${bn(Math.floor((1 - s.price / s.offer.next) * 100))}% ছাড়`;
+const until = (s) => new Date(s.offer.ends).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" });
+const offer = (s) => s.offer ? `<div class="deal"><p><b>এই বছরের সেরা অফার</b><mark>${less(s)}</mark></p><p class="deal-p"><s>৳${bn(s.offer.next)}</s><strong>৳${bn(s.price)}</strong><b>${s.days ? term(s) : "একবার দিলেই লাইফটাইম"}</b></p><p>${until(s)} থেকে দাম ৳${bn(s.offer.next)}</p><div class="left" data-ends="${s.offer.ends}" role="timer" aria-label="অফার শেষ হতে বাকি"><em>অফার বাকি আর মাত্র</em>${["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((n) => `<span><b></b>${n}</span>`).join("")}</div></div>` : "";
+const tick = () => { for (const el of document.querySelectorAll("[data-ends]")) {
+  const n = Math.ceil((Date.parse(el.dataset.ends) - Date.now()) / 1000); if (n <= 0) { location.reload(); return; }
+  const v = [Math.floor(n / 86400), Math.floor(n / 3600) % 24, Math.floor(n / 60) % 60, n % 60]; el.querySelectorAll("b").forEach((b, i) => { const t = bn(v[i]); if (b.textContent !== t) b.textContent = t; });
+} };
+setInterval(tick, 1000); addEventListener("DOMContentLoaded", tick);
+const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro <b>৳${bn(s.price)}</b> / ${term(s)}${s.offer ? `<small class="cut"><mark>${less(s)}</mark> ${until(s)} থেকে ৳${bn(s.offer.next)}</small>` : ""}</div>`;
 const ICON = {
   win: `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 5h18v18H5zM25 5h18v18H25zM5 25h18v18H5zM25 25h18v18H25z"/></svg>`,
   mac: `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M17 17h14v14H17zM17 17h-5a5.500 5.500 0 1 1 5-5zM31 17v-5a5.500 5.500 0 1 1 5 5zM31 31h5a5.500 5.500 0 1 1-5 5zM17 31v5a5.500 5.500 0 1 1-5-5z"/></svg>`,
@@ -118,7 +128,7 @@ const downloads = (s) => `<div class="dl">${s.downloads.map((d) => d.link
   ? `<a class="btn sun" href="${esc(d.link)}"${d.open ? "" : ` data-os="${d.icon}"`}><span>${d.open ? "খুলুন" : "ডাউনলোড"}</span><span>${d.os}</span></a>${also(d)}${d.note ? `<small>${d.note}</small>` : ""}`
   : `<span class="btn" aria-disabled="true"><span>${d.os}</span><span>শীঘ্রই আসছে</span></span>`).join("")}</div>`;
 const plans = (s) => `<div class="plan"><h3>ফ্রি</h3><div class="cost"><b>৳০</b></div><ul>${s.free.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn" href="index.html#download">ডাউনলোড</a></div>
-  <div class="plan pro"><h3>Pro</h3><div class="cost"><b>৳${bn(s.price)}</b> / ${term(s)}</div><ul>${s.pro.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn sun" href="index.html#buy">Pro কিনুন</a></div>`;
+  <div class="plan pro"><h3>Pro</h3>${offer(s) || `<div class="cost"><b>৳${bn(s.price)}</b> / ${term(s)}</div>`}<ul>${s.pro.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn sun" href="index.html#buy">Pro কিনুন</a></div>`;
 
 const WA = `<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 const waLink = (text) => `https://wa.me/88${SHOP.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
@@ -215,6 +225,7 @@ if ($("#sky")) {
     if (b && d) { b.href = d.link; b.textContent = d.open ? `${d.os}-এ খুলুন` : `${d.os} অ্যাপ নামান (${d.size})`; if (!d.open) b.dataset.os = d.icon; } }
   $("#os").insertAdjacentHTML("afterend", install(s));
   $("#plans").innerHTML = plans(s);
+  $("#steps").insertAdjacentHTML("beforebegin", offer(s));
   $("#steps").innerHTML = `<li><b>PC code নিন</b>SX Studio খুলে “Upgrade to Lifetime” (লাইফটাইম আপগ্রেড) চাপুন, ৮ অক্ষরের একটা কোড দেখাবে।</li>
     <li><b>৳${bn(s.price)} Send Money করুন</b><span class="num">${SHOP.bkash}</span><button class="copy" type="button" id="cp">কপি</button><br>bKash অ্যাপে Send Money বেছে নিন, তারপর TrxID লিখে রাখুন।</li>
     <li><b>মেসেজ পাঠান</b>ফর্মে নাম, PC code আর TrxID দিন, মেসেজটা WhatsApp, ইমেইল বা <a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>-এ পাঠান।</li>
@@ -226,7 +237,7 @@ if ($("#sky")) {
   $("#order").onsubmit = (e) => { e.preventDefault(); window.open(waLink(text()), "_blank", "noopener"); $("#msg").textContent = "WhatsApp খুলছে। সেখানে “Send” চাপলেই মেসেজ চলে আসবে।"; };
   $("#copy").onclick = async () => { if ($("#order").reportValidity()) $("#msg").textContent = (await copy(text())) ? "কপি হয়েছে। এবার WhatsApp বা Facebook-এ পেস্ট করে পাঠান।" : "কপি হয়নি, “ইমেইলে পাঠান” চাপুন।"; };
   $("#mail").onclick = (e) => { e.preventDefault(); if ($("#order").reportValidity()) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(s.name + " Pro")}&body=${encodeURIComponent(text())}`; };
-  $("#faqs").innerHTML = FAQ.map(([q, a], i) => `<div class="qa${i ? "" : " on"}"><h3><button type="button" aria-expanded="${!i}" aria-controls="a${i}">${q}</button></h3><div class="ans" id="a${i}"><div><p>${a}</p></div></div></div>`).join("");
+  $("#faqs").innerHTML = FAQ.map(([q, a], i) => `<div class="qa${i ? "" : " on"}"><h3><button type="button" aria-expanded="${!i}" aria-controls="a${i}">${q}</button></h3><div class="ans" id="a${i}"><div><p>${a.replace("৳৪৯৯", `৳${bn(s.price)}`)}</p></div></div></div>`).join("");
   // one answer at a time: the one before it closes while the new one opens (the movement is in style.css)
   $("#faqs").onclick = (e) => { const b = e.target.closest("button"); if (b) for (const x of $("#faqs").querySelectorAll("button")) x.setAttribute("aria-expanded", x.closest(".qa").classList.toggle("on", x === b && !b.closest(".qa").classList.contains("on"))); };
 }
