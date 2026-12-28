@@ -63,6 +63,8 @@ const tick = () => { for (const el of document.querySelectorAll("[data-ends]")) 
   const n = Math.ceil((Date.parse(el.dataset.ends) - Date.now()) / 1000); if (n <= 0) { location.reload(); return; }
   const v = [Math.floor(n / 86400), Math.floor(n / 3600) % 24, Math.floor(n / 60) % 60, n % 60]; el.querySelectorAll("b").forEach((b, i) => { const t = bn(v[i]); if (b.textContent !== t) b.textContent = t; });
 } };
+// the yellow button of the menu says it too, on every page: how much less, and the last day
+for (const s of SOFTWARE.filter((x) => x.offer).slice(0, 1)) document.querySelector("header .btn").insertAdjacentHTML("beforeend", `<small><mark>${less(s)}</mark><span>${new Date(Date.parse(s.offer.ends) - 1000).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" })} পর্যন্ত</span></small>`);
 setInterval(tick, 1000); addEventListener("DOMContentLoaded", tick);
 const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro <b>৳${bn(s.price)}</b> / ${term(s)}${s.offer ? `<small class="cut"><mark>${less(s)}</mark> ${until(s)} থেকে ৳${bn(s.offer.next)}</small>${left(s)}` : ""}</div>`;
 const ICON = {

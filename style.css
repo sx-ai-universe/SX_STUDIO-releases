@@ -345,3 +345,6 @@ body{zoom:var(--z)}
 .left{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.left em{grid-column:1/-1;font-style:normal;font-weight:700;text-align:left}.left span{background:#ffffff1f;border-radius:14px;padding:8px 2px;font-size:15px}.left b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
 .cost .left{max-width:400px;margin-top:16px}.cost .left em{font-size:18px;color:var(--ink)}.cost .left span{background:var(--ink);color:#fff}.cost .left b{color:var(--sun)}.cut{display:block;margin-top:8px;font-size:16px;font-weight:600}.buy .deal{margin-top:26px}
 .plan ul{align-content:start}
+/* the offer in the yellow button of the menu */
+header .btn:has(small){flex-direction:column;gap:1px;line-height:1.2;padding-block:5px 6px;white-space:nowrap}header .btn small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}header .btn mark{background:#ff2e63;color:#fff;border-radius:99px;padding:1px 8px}
+@media(min-width:941px) and (max-width:1340px),(max-width:400px){header .btn small span{display:none}}header nav{white-space:nowrap}
