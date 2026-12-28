@@ -343,5 +343,5 @@ body{zoom:var(--z)}
 .deal{width:100%;max-width:520px;border-radius:22px;padding:20px 22px;background:var(--ink);color:#fff;display:grid;gap:10px}.deal p{margin:0}.deal p:first-child{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:21px}
 .deal mark,.cut mark{background:#ff2e63;color:#fff;border-radius:99px;padding:3px 14px;font-weight:700;white-space:nowrap}.deal-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.deal-p b{font-size:21px}.deal s{font-size:30px;opacity:.75;text-decoration-color:#ff2e63;text-decoration-thickness:3px}.deal strong{font-size:56px;line-height:1.1;color:var(--sun)}
 .left{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.left em{grid-column:1/-1;font-style:normal;font-weight:700;text-align:left}.left span{background:#ffffff1f;border-radius:14px;padding:8px 2px;font-size:15px}.left b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
-.cut{display:block;margin-top:8px;font-size:16px;font-weight:600}.buy .deal{margin-top:26px}
+.cost .left{max-width:400px;margin-top:16px}.cost .left em{font-size:18px;color:var(--ink)}.cost .left span{background:var(--ink);color:#fff}.cost .left b{color:var(--sun)}.cut{display:block;margin-top:8px;font-size:16px;font-weight:600}.buy .deal{margin-top:26px}
 .plan ul{align-content:start}

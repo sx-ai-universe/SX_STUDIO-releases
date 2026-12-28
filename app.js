@@ -57,13 +57,14 @@ const term = (s) => s.days ? `${bn(s.days)} দিন` : "লাইফটাই�
 for (const s of SOFTWARE) if (s.offer && Date.now() >= Date.parse(s.offer.ends)) { s.price = s.offer.next; s.offer = null; }
 const less = (s) => `${bn(Math.floor((1 - s.price / s.offer.next) * 100))}% ছাড়`;
 const until = (s) => new Date(s.offer.ends).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" });
-const offer = (s) => s.offer ? `<div class="deal"><p><b>এই বছরের সেরা অফার</b><mark>${less(s)}</mark></p><p class="deal-p"><s>৳${bn(s.offer.next)}</s><strong>৳${bn(s.price)}</strong><b>${s.days ? term(s) : "একবার দিলেই লাইফটাইম"}</b></p><p>${until(s)} থেকে দাম ৳${bn(s.offer.next)}</p><div class="left" data-ends="${s.offer.ends}" role="timer" aria-label="অফার শেষ হতে বাকি"><em>অফার বাকি আর মাত্র</em>${["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((n) => `<span><b></b>${n}</span>`).join("")}</div></div>` : "";
+const left = (s) => `<div class="left" data-ends="${s.offer.ends}" role="timer" aria-label="অফার শেষ হতে বাকি"><em>অফার বাকি আর মাত্র</em>${["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((n) => `<span><b></b>${n}</span>`).join("")}</div>`;
+const offer = (s) => s.offer ? `<div class="deal"><p><b>এই বছরের সেরা অফার</b><mark>${less(s)}</mark></p><p class="deal-p"><s>৳${bn(s.offer.next)}</s><strong>৳${bn(s.price)}</strong><b>${s.days ? term(s) : "একবার দিলেই লাইফটাইম"}</b></p><p>${until(s)} থেকে দাম ৳${bn(s.offer.next)}</p>${left(s)}</div>` : "";
 const tick = () => { for (const el of document.querySelectorAll("[data-ends]")) {
   const n = Math.ceil((Date.parse(el.dataset.ends) - Date.now()) / 1000); if (n <= 0) { location.reload(); return; }
   const v = [Math.floor(n / 86400), Math.floor(n / 3600) % 24, Math.floor(n / 60) % 60, n % 60]; el.querySelectorAll("b").forEach((b, i) => { const t = bn(v[i]); if (b.textContent !== t) b.textContent = t; });
 } };
 setInterval(tick, 1000); addEventListener("DOMContentLoaded", tick);
-const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro <b>৳${bn(s.price)}</b> / ${term(s)}${s.offer ? `<small class="cut"><mark>${less(s)}</mark> ${until(s)} থেকে ৳${bn(s.offer.next)}</small>` : ""}</div>`;
+const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro <b>৳${bn(s.price)}</b> / ${term(s)}${s.offer ? `<small class="cut"><mark>${less(s)}</mark> ${until(s)} থেকে ৳${bn(s.offer.next)}</small>${left(s)}` : ""}</div>`;
 const ICON = {
   win: `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 5h18v18H5zM25 5h18v18H25zM5 25h18v18H5zM25 25h18v18H25z"/></svg>`,
   mac: `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M17 17h14v14H17zM17 17h-5a5.500 5.500 0 1 1 5-5zM31 17v-5a5.500 5.500 0 1 1 5 5zM31 31h5a5.500 5.500 0 1 1-5 5zM17 31v5a5.500 5.500 0 1 1-5-5z"/></svg>`,
