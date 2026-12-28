@@ -29,7 +29,7 @@ post({ do: "list" }).then((d) => {
   box.hidden = false; $("#rv-nav").hidden = false;
   if (location.hash === "#reviews") goTo(box);
   if (!d.count) return;
-  $("#rv-title").textContent = "ব্যবহারকারীরা যা বলছেন"; $("#rv-sub").textContent = `${bn(d.count)}টি রিভিউ। আপনারটাও লিখুন।${d.list.some((r) => r.known && !r.verified) ? " নীল টিক মানে Pro কিনেছেন, সবুজ টিক মানে আমাদের পরিচিত।" : ""}`;
+  $("#rv-title").textContent = "ব্যবহারকারীরা যা বলছেন"; $("#rv-sub").textContent = `${bn(d.count)}টি রিভিউ। আপনারটাও লিখুন।`;
   const all = d.list.map((r) => card({ ...r, src: r.photo ? `${API}?photo=${r.id}` : "" })), list = $("#rv-list"), more = $("#rv-more");
   list.append(...all.slice(0, 8)); list.hidden = false;
   if (all.length > 8) { more.hidden = false; more.onclick = () => { list.append(...all.slice(8)); more.hidden = true; }; }
