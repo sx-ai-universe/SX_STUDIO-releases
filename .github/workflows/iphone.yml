@@ -1,0 +1,27 @@
+# Tries the speech engine that is online (app/ear2) and the one before (app/ear) in Safari on an iPhone Simulator.
+name: iPhone
+on: { push: { branches: [ear], paths: [try.txt] } }
+permissions: { contents: read }
+jobs:
+  iphone:
+    runs-on: ${{ matrix.on }}
+    strategy: { fail-fast: false, matrix: { on: [macos-15-intel, macos-26] } }
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site, sparse-checkout: app, filter: "blob:none" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: cp -r site/app/ear2 new
+      - name: Model, sound, phone
+        run: |
+          set -e
+          D=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          echo "D=$D" >> $GITHUB_ENV; xcrun simctl list devices available | grep "$D"; xcrun simctl boot $D &
+          for l in bn en; do n=$([ $l = bn ] && echo 13 || echo 4); for i in $(seq -f %02g 0 $n); do echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/speech/$l-$i.bin"; done; done > list
+          xargs -P 6 -n 1 curl -sSfO < list; cat bn-*.bin > bn.model; cat en-*.bin > en.model; rm *-??.bin; ls -l *.model
+          say -o t.aiff "Hello, this is a small test of the subtitles on a phone. Everything stays on the phone."; afconvert -f WAVE -d LEI16@16000 -c 1 t.aiff t.wav
+          wait; xcrun simctl bootstatus $D | tail -1
+      - name: Try
+        run: node try.mjs
