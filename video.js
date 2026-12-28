@@ -1,9 +1,9 @@
 // The film about SX Studio and its player. Nothing is loaded before the visitor comes near it; then the video comes in pieces of 4 seconds,
-// in the quality that the connection can carry (video/b/master.m3u8: 480, 720, 1080). iPhone and Safari play such a list themselves, the others with hls.js.
+// in the quality that the connection can carry (video/c/master.m3u8: 480, 720, 1080). iPhone and Safari play such a list themselves, the others with hls.js.
 {
   const box = document.querySelector("#film");
-  const FILM = "video/b/master.m3u8", V = "2", END = 631.78;
-  const PARTS = [[0, "এক নজরে"], [55.6, "ডাউনলোড ও ইনস্টল"], [92.5, "ড্যাশবোর্ড"], [130.1, "ক্যাপশন স্টুডিও"], [284, "ফাঁকা অংশ কাটা"], [326.7, "সাউন্ড ঠিক করা"], [355.9, "৩,৫০০ সাউন্ড ইফেক্ট"], [370.8, "৯,৫০০ মোশন গ্রাফিক্স"], [424.5, "কালার"], [439.3, "SX AI"], [517.3, "এক্সপোর্ট"], [531.6, "ফোনে চালানো"], [539.9, "ফ্রি আর Pro"]];
+  const FILM = "video/c/master.m3u8", V = "3", END = 738.43;
+  const PARTS = [[0, "এক নজরে"], [65.5, "ডাউনলোড ও ইনস্টল"], [102.5, "ড্যাশবোর্ড"], [140, "ক্যাপশন স্টুডিও"], [293.8, "YouTube Thumbnail"], [390.8, "ফাঁকা অংশ কাটা"], [433.4, "সাউন্ড ঠিক করা"], [462.5, "৩,৫০০ সাউন্ড ইফেক্ট"], [477.5, "৯,৫০০ মোশন গ্রাফিক্স"], [531.1, "কালার"], [546, "SX AI"], [623.9, "এক্সপোর্ট"], [638.2, "ফোনে চালানো"], [646.5, "ফ্রি আর Pro"]];
   const bn = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
   const time = (s) => bn(`${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`);
   const I = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -94,7 +94,7 @@
   P.addEventListener("pointermove", (e) => e.pointerType !== "touch" && wake()); P.addEventListener("focusin", wake);
   P.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch" && !v.paused && menu.hidden && !dragging) P.classList.remove("awake"); });
   const spot = (e) => { const r = $(".rail").getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
-  const look = (k) => { const n = Math.min(127, Math.floor(k * END / 5)), t = k * END; peek.style.setProperty("--p", k); peek.firstChild.style.backgroundImage = `url(video/peek.webp?v=${V})`; peek.firstChild.style.backgroundPosition = `${(n % 16) / 15 * 100}% ${Math.floor(n / 16) / 7 * 100}%`; peek.lastChild.textContent = `${time(t)} · ${PARTS[partAt(t)][1]}`; };
+  const look = (k) => { const n = Math.min(147, Math.floor(k * END / 5)), t = k * END; peek.style.setProperty("--p", k); peek.firstChild.style.backgroundImage = `url(video/peek.webp?v=${V})`; peek.firstChild.style.backgroundPosition = `${(n % 16) / 15 * 100}% ${Math.floor(n / 16) / 9 * 100}%`; peek.lastChild.textContent = `${time(t)} · ${PARTS[partAt(t)][1]}`; };
   seek.addEventListener("pointerdown", (e) => { if (e.button) return; dragging = true; seek.setPointerCapture(e.pointerId); seek.classList.add("drag"); const k = spot(e); seek.style.setProperty("--k", k); look(k); e.preventDefault(); seek.focus({ preventScroll: true }); });
   seek.addEventListener("pointermove", (e) => { const k = spot(e); look(k); if (dragging) seek.style.setProperty("--k", k); });
   const drop = (e) => { if (!dragging) return; dragging = false; seek.classList.remove("drag"); if (e.type === "pointerup") go(spot(e) * END); else draw(); wake(); };
