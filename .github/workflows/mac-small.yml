@@ -1,0 +1,53 @@
+# Makes the small setup for Apple chips from the public one for all Macs: the Intel parts are taken out, then it is installed and opened once.
+name: Mac small
+on:
+  push:
+    branches: [mac-small]
+    paths: [run.txt]
+permissions:
+  contents: write
+jobs:
+  small:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the Intel parts out
+        run: |
+          set -euo pipefail
+          df -h . | tail -1; mkdir big small out
+          gh release download mac-test-1 -p SX-Studio-for-Mac-Intel.new.zip -O big.zip
+          python3 -c "import zipfile; zipfile.ZipFile('big.zip').extractall('big')"; rm big.zip
+          hdiutil attach -quiet -nobrowse "big/SX Studio for Mac.dmg"
+          ditto --arch arm64 "/Volumes/SX Studio/SX Studio.app" "small/SX Studio.app"
+          hdiutil detach -quiet "/Volumes/SX Studio" || hdiutil detach -force "/Volumes/SX Studio"
+          A="small/SX Studio.app"
+          rm -rf "$A/Contents/Resources/engine-intel" "$A/Contents/Resources/ffmpeg-intel"
+          [ "$(lipo -archs "$A/Contents/MacOS/SX Studio")" = arm64 ]
+          codesign --force --deep --sign - "$A"; codesign --verify --strict "$A"
+          ln -s /Applications small/Applications; cp big/*.txt small/; mkdir z; cp big/*.txt z/; rm -rf big
+          hdiutil create -quiet -volname "SX Studio" -srcfolder small -fs HFS+ -format ULFO "z/SX Studio for Mac.dmg"
+          rm -rf small; ls -l z
+      - name: Install it and open it
+        run: |
+          set -euo pipefail
+          hdiutil attach -quiet -nobrowse "z/SX Studio for Mac.dmg"
+          ditto "/Volumes/SX Studio/SX Studio.app" "/Applications/SX Studio.app"
+          hdiutil detach -quiet "/Volumes/SX Studio" || true
+          codesign --verify --strict "/Applications/SX Studio.app" && echo "signature ok"
+          open -a "/Applications/SX Studio.app" --args --remote-debugging-port=9333
+          node try.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out, path: out, retention-days: 3 }
+      - name: Put it into the release
+        run: |
+          set -euo pipefail
+          python3 - <<'P'
+          import os, zipfile
+          with zipfile.ZipFile("SX-Studio-for-Mac.new.zip", "w", zipfile.ZIP_STORED) as o:
+              for f in sorted(os.listdir("z")): o.write("z/" + f, f)
+          z = zipfile.ZipFile("SX-Studio-for-Mac.new.zip"); assert z.testzip() is None; print([(i.filename, i.file_size) for i in z.infolist()])
+          P
+          shasum -a 256 SX-Studio-for-Mac.new.zip; gh release upload mac-test-1 SX-Studio-for-Mac.new.zip --clobber
