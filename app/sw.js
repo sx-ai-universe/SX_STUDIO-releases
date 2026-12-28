@@ -1,11 +1,11 @@
 /* Keeps the app on the phone, so it opens without internet. The app's own files are asked for anew each time there is a
    connection (a new version comes by itself); designs and sounds are kept once they were used. */
-const APP = "sx-app-84a63a2b", DATA = "sx-data-bacd16be";
-const FIRST = ["./","app.webmanifest","a/ear.worker-NWa7mIXz.js","a/index-Dik0BVy3.js","a/index-LlaIPrR4.css","a/__vite-browser-external-BIHI7g3E.js","ui/anek-bn.woff2","ui/anek-la.woff2","ui/apple-touch-icon.png","ui/icon-192.png","ui/icon-512.png","ui/icon-mask.png","ui/logo.webp","data/index.json","data/sx-logo.png","data/fonts/hind.woff2","data/fonts/noto.woff2","data/fonts/serif.woff2","data/fonts/galada.woff2","ear/ear.js","ear/ear.wasm","ear/vad.bin"];
+const APP = "sx-app-5d679220", DATA = "sx-data-bacd16be";
+const FIRST = ["./","app.webmanifest","a/ear.worker-X89mqwIP.js","a/index-DuV9lG3p.js","a/index-LlaIPrR4.css","a/__vite-browser-external-BIHI7g3E.js","ui/anek-bn.woff2","ui/anek-la.woff2","ui/apple-touch-icon.png","ui/icon-192.png","ui/icon-512.png","ui/icon-mask.png","ui/logo.webp","data/index.json","data/sx-logo.png","data/fonts/hind.woff2","data/fonts/noto.woff2","data/fonts/serif.woff2","data/fonts/galada.woff2","ear/ear.js","ear/ear.wasm","ear/vad.bin"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(APP).then((c) => c.addAll(FIRST.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("sx-") && k !== APP && k !== DATA).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 /* The speech engine (iPhone, ear.ts) needs threads, and browsers allow them only on a page with these two lines; so they are there on every server and offline too. */
-const seal = (r) => { if (!r || !r.status || r.type === "opaque") return r; const h = new Headers(r.headers); h.set("Cross-Origin-Opener-Policy", "same-origin"); h.set("Cross-Origin-Embedder-Policy", "require-corp"); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h }); };
+const seal = (r) => { if (!r || !r.status || r.type === "opaque" || r.headers.has("Cross-Origin-Embedder-Policy")) return r; const h = new Headers(r.headers); h.delete("Content-Encoding"); h.delete("Content-Length"); h.set("Cross-Origin-Opener-Policy", "same-origin"); h.set("Cross-Origin-Embedder-Policy", "require-corp"); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h }); };
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || !u.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
