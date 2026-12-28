@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           df -h . | tail -1; mkdir big small out
-          gh release download mac-test-1 -p SX-Studio-for-Mac-Intel.new.zip -O big.zip
+          gh release download mac-test-1 -p SX-Studio-for-Mac-Intel.zip -O big.zip
           python3 -c "import zipfile; zipfile.ZipFile('big.zip').extractall('big')"; rm big.zip
           hdiutil attach -quiet -nobrowse "big/SX Studio for Mac.dmg"
           ditto --arch arm64 "/Volumes/SX Studio/SX Studio.app" "small/SX Studio.app"
