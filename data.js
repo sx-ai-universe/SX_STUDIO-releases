@@ -22,7 +22,7 @@ const SOFTWARE = [
       { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
         also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
-      { os: "Mac", icon: "mac", need: "Apple চিপ (M1 বা তার পরের), macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
+      { os: "Mac", icon: "mac", need: "নতুন Mac (M1, M2, M3, M4 বা পরের), macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip",
         also: { text: "পুরোনো Mac (Intel চিপ)? এই ফাইলটা নামান (980 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac-Intel.zip" } },
       { os: "Android", icon: "android", need: "Android 8 বা নতুন (64-bit)", size: "58 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
@@ -74,7 +74,7 @@ const SOFTWARE = [
     }],
     free: ["Auto Subtitle, দিনে ৩টা ভিডিও", "YouTube Thumbnail, ১০০টা ডিজাইন, দিনে ২টা সেভ", "অডিও, কালার, 3D Carousel আর AI সহ বাকি সব টুল", "প্রতি ক্যাটাগরিতে ৫০টা, মোট ২,১৫০ মোশন প্রিসেট", "৫০০টা সাউন্ড ইফেক্ট, সব বিষয় থেকে"],
     pro: ["ফ্রি-র সবকিছু", "Auto Subtitle, যত খুশি ভিডিও", "YouTube Thumbnail, ২০০টা ডিজাইন, যত খুশি সেভ", "Silence & Cut আর Auto Cut System", "Video to SRT & JSON", "৪৩ ক্যাটাগরির সব ৯,৫০০ মোশন প্রিসেট", "সব ৩,৫০০ সাউন্ড ইফেক্ট, ক্লায়েন্টের কাজেও"],
-    needs: [["Windows", "Windows 10 বা 11 (64-bit)"], ["Mac", "Apple চিপ (M1 বা পরের) বা Intel, macOS 13 বা নতুন"], ["মেমরি", "কমপক্ষে 8 GB, 16 GB হলে ভালো"], ["জায়গা", "অ্যাপ 1.6 GB, AI মডেল 5–20 GB"], ["গ্রাফিক্স কার্ড", "না থাকলেও চলে। Windows-এ NVIDIA থাকলে অনেক দ্রুত"], ["ইন্টারনেট", "AI মডেল নামাতে আর Pro চালু করতে"]],
+    needs: [["Windows", "Windows 10 বা 11 (64-bit)"], ["Mac", "নতুন (M1 বা পরের) আর পুরোনো (Intel), macOS 13 বা নতুন"], ["মেমরি", "কমপক্ষে 8 GB, 16 GB হলে ভালো"], ["জায়গা", "অ্যাপ 1.6 GB, AI মডেল 5–20 GB"], ["গ্রাফিক্স কার্ড", "না থাকলেও চলে। Windows-এ NVIDIA থাকলে অনেক দ্রুত"], ["ইন্টারনেট", "AI মডেল নামাতে আর Pro চালু করতে"]],
     tools: [
       { id: "caption", name: "Auto Subtitle", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি সাবটাইটেল তৈরি করুন। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
       { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে ১০০টা ডিজাইনে থাম্বনেইল বানিয়ে দেয়, Pro-তে আরও ১০০টা সিনেমেটিক আর প্রফেশনাল ডিজাইন। তারপর লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। Windows আর Mac, দুটোতেই।" },
