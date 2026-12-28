@@ -8,11 +8,13 @@ permissions:
   contents: write
 jobs:
   small:
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 45
     env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - name: Take the Intel parts out
         run: |
           set -euo pipefail
