@@ -19,9 +19,9 @@ const SOFTWARE = [
     price: 499, days: 0, // days 0 = একবার কিনলে লাইফটাইম
     offer: { next: 1999, ends: "2027-01-01T00:00:00+06:00" }, // এই সময় পর্যন্ত অফার; তারপর দাম নিজেই next হয়ে যায় আর অফারের লেখা চলে যায়
     downloads: [
-      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 658 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
+      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
-        also: { text: "অথবা পুরোটা ZIP ফাইলে (707 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
+        also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
       { os: "Mac", icon: "mac", need: "নতুন Mac (M1, M2, M3, M4 বা পরের), macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip",
         also: { text: "পুরোনো Mac (Intel চিপ)? এই ফাইলটা নামান (980 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac-Intel.zip" } },
@@ -37,7 +37,7 @@ const SOFTWARE = [
         ["ওয়াইফাই অফ করুন", "নামানো শেষ হলে ওয়াইফাই অফ করুন।"],
         ["সেটআপ খুলুন", "ডাবল ক্লিক করুন। Windows জিজ্ঞেস করলে “Run” চাপুন।"],
         ["ইনস্টল করুন", "“Install” চাপুন।"],
-        ["ওয়াইফাই অন করুন", "বাকিটা (658 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
+        ["ওয়াইফাই অন করুন", "বাকিটা (612 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
         ["“Retry” লেখা এলে", "ওয়াইফাই অন আছে কি না দেখে “Retry” চাপুন।"],
         ["ফোল্ডার বেছে দিন", "প্রথমবার SX Studio খুললে “Choose folder” চাপুন। পছন্দের ড্রাইভে (C: বাদে) একটা ফোল্ডার করে সেটা বেছে দিন। AI মডেল, এক্সপোর্ট, সব ওখানেই জমা হবে।"],
         ["AI মডেল নামান", "Download Library-তে যান। যে ঘরে “This PC” লেখা, তার নিচে “Install this set” চাপুন। নামা শেষ হলে AI ফিচারগুলো পাবেন।"],
@@ -72,12 +72,12 @@ const SOFTWARE = [
         ["অ্যাপ খুলুন", "এখন থেকে হোম স্ক্রিনের SX Studio আইকন থেকে খুলুন।"],
       ],
     }],
-    free: ["Auto Subtitle, দিনে ৩টা ভিডিও", "YouTube Thumbnail, ৪৩০টা ডিজাইন (Windows), দিনে ২টা সেভ", "YouTube Cover Design, ৫০টা ডিজাইন (Windows), দিনে ২টা সেভ", "অডিও, কালার, 3D Carousel আর AI সহ বাকি সব টুল", "প্রতি ক্যাটাগরিতে ৫০টা, মোট ২,১৫০ মোশন প্রিসেট", "৫০০টা সাউন্ড ইফেক্ট, সব বিষয় থেকে"],
-    pro: ["ফ্রি-র সবকিছু", "Auto Subtitle, যত খুশি ভিডিও", "YouTube Thumbnail, সব ১,৪০০ ডিজাইন (Windows), যত খুশি সেভ", "YouTube Cover Design, ১০০টা ডিজাইন (Windows), যত খুশি সেভ", "Silence & Cut আর Auto Cut System", "Video to SRT & JSON", "৪৩ ক্যাটাগরির সব ৯,৫০০ মোশন প্রিসেট", "সব ৩,৫০০ সাউন্ড ইফেক্ট, ক্লায়েন্টের কাজেও"],
+    free: ["Auto Subtitle, দিনে ৩টা ভিডিও", "YouTube Thumbnail, ১০০টা ডিজাইন, দিনে ২টা সেভ", "অডিও, কালার, 3D Carousel আর AI সহ বাকি সব টুল", "প্রতি ক্যাটাগরিতে ৫০টা, মোট ২,১৫০ মোশন প্রিসেট", "৫০০টা সাউন্ড ইফেক্ট, সব বিষয় থেকে"],
+    pro: ["ফ্রি-র সবকিছু", "Auto Subtitle, যত খুশি ভিডিও", "YouTube Thumbnail, ২০০টা ডিজাইন, যত খুশি সেভ", "Silence & Cut আর Auto Cut System", "Video to SRT & JSON", "৪৩ ক্যাটাগরির সব ৯,৫০০ মোশন প্রিসেট", "সব ৩,৫০০ সাউন্ড ইফেক্ট, ক্লায়েন্টের কাজেও"],
     needs: [["Windows", "Windows 10 বা 11 (64-bit)"], ["Mac", "নতুন (M1 বা পরের) আর পুরোনো (Intel), macOS 13 বা নতুন"], ["মেমরি", "কমপক্ষে 8 GB, 16 GB হলে ভালো"], ["জায়গা", "অ্যাপ 1.6 GB, AI মডেল 5–20 GB"], ["গ্রাফিক্স কার্ড", "না থাকলেও চলে। Windows-এ NVIDIA থাকলে অনেক দ্রুত"], ["ইন্টারনেট", "AI মডেল নামাতে আর Pro চালু করতে"]],
     tools: [
       { id: "caption", name: "Auto Subtitle", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি সাবটাইটেল তৈরি করুন। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
-      { id: "thumbnail", name: "YouTube Thumbnail ও Cover", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে থাম্বনেইল বানিয়ে দেয়। নতুন ১,১০০ ডিজাইন যোগ হয়েছে: এখন ৪৩০টা ফ্রি, Pro-তে আরও ৯৭০টা। চ্যানেলের কভারের জন্যও ১০০টা ডিজাইন, ফোন, কম্পিউটার আর টিভিতে ঠিকমতো দেখায়। লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। নতুন ডিজাইন আর কভার আপাতত Windows-এ।" },
+      { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে ১০০টা ডিজাইনে থাম্বনেইল বানিয়ে দেয়, Pro-তে আরও ১০০টা সিনেমেটিক আর প্রফেশনাল ডিজাইন। তারপর লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। Windows আর Mac, দুটোতেই।" },
       { id: "motion", name: "Motion Graphics", cat: "motion", art: "motion", text: "৯,৫০০ তৈরি ডিজাইন। লেখা আর রঙ বদলে ভিডিওতে বসিয়ে দিন।" },
       { id: "cut", name: "Silence & Auto Cut", cat: "video", art: "silence", text: "চুপ থাকা আর ভুল করে দুবার বলা অংশ খুঁজে দেয়। আপনি দেখে নিলে তবেই কাটে। শুধু Pro-তে।" },
       { id: "sfx", name: "Sound Effects", cat: "sound", art: "pads", text: "৩,৫০০ সাউন্ড, ৬০টা বিষয়ে সাজানো। হাসি, দরজা, হুশ, গাড়ি, সবই আছে।" },
