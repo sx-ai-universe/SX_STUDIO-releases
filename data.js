@@ -19,9 +19,9 @@ const SOFTWARE = [
     price: 499, days: 0, // days 0 = একবার কিনলে লাইফটাইম
     offer: { next: 1999, ends: "2027-01-01T00:00:00+06:00" }, // এই সময় পর্যন্ত অফার; তারপর দাম নিজেই next হয়ে যায় আর অফারের লেখা চলে যায়
     downloads: [
-      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
+      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 658 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
-        also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
+        also: { text: "অথবা পুরোটা ZIP ফাইলে (707 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
       { os: "Mac", icon: "mac", need: "নতুন Mac (M1, M2, M3, M4 বা পরের), macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip",
         also: { text: "পুরোনো Mac (Intel চিপ)? এই ফাইলটা নামান (980 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac-Intel.zip" } },
@@ -37,7 +37,7 @@ const SOFTWARE = [
         ["ওয়াইফাই অফ করুন", "নামানো শেষ হলে ওয়াইফাই অফ করুন।"],
         ["সেটআপ খুলুন", "ডাবল ক্লিক করুন। Windows জিজ্ঞেস করলে “Run” চাপুন।"],
         ["ইনস্টল করুন", "“Install” চাপুন।"],
-        ["ওয়াইফাই অন করুন", "বাকিটা (612 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
+        ["ওয়াইফাই অন করুন", "বাকিটা (658 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
         ["“Retry” লেখা এলে", "ওয়াইফাই অন আছে কি না দেখে “Retry” চাপুন।"],
         ["ফোল্ডার বেছে দিন", "প্রথমবার SX Studio খুললে “Choose folder” চাপুন। পছন্দের ড্রাইভে (C: বাদে) একটা ফোল্ডার করে সেটা বেছে দিন। AI মডেল, এক্সপোর্ট, সব ওখানেই জমা হবে।"],
         ["AI মডেল নামান", "Download Library-তে যান। যে ঘরে “This PC” লেখা, তার নিচে “Install this set” চাপুন। নামা শেষ হলে AI ফিচারগুলো পাবেন।"],
