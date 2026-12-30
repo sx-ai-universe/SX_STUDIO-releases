@@ -13,6 +13,10 @@ Whisper speech models (MIT), Copyright (c) 2022 OpenAI, https://github.com/opena
 Silero VAD (MIT), Copyright (c) 2020-present Silero Team, https://github.com/snakers4/silero-vad
 Bangla speech model: Whisper medium trained for Bangla by Bengali.AI (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0); changed: made smaller (ggml, q5_0).
 
+== Removing the background of a photo
+MODNet (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0), Copyright (c) Zhanghan Ke and others, https://github.com/ZHKKKe/MODNet   (ONNX: huggingface.co/Xenova/modnet, unchanged)
+ONNX Runtime Web (MIT), Copyright (c) Microsoft Corporation, https://github.com/microsoft/onnxruntime
+
 == Anek Bangla (SIL Open Font License 1.1), Copyright The Anek Project Authors, https://github.com/EkType/Anek
 
 == hindsiliguri
