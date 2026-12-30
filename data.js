@@ -80,6 +80,7 @@ const SOFTWARE = [
     tools: [
       { id: "caption", name: "Auto Subtitle", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি সাবটাইটেল তৈরি করুন। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
       { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে ১০০টা ডিজাইনে থাম্বনেইল বানিয়ে দেয়, Pro-তে আরও ১০০টা সিনেমেটিক আর প্রফেশনাল ডিজাইন। তারপর লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। Windows আর Mac, দুটোতেই।" },
+      { id: "cover", name: "YouTube Cover Design", cat: "color", art: "cover", text: "চ্যানেলের ব্যানার বানান কয়েক মিনিটে। একটা ডিজাইন বেছে নিজের নাম আর ছবি দিন, লেখা আর রঙ বদলান। টিভি, কম্পিউটার আর ফোনে কেমন দেখাবে, আগেই দেখে নিন। এখন Windows-এ।" },
       { id: "motion", name: "Motion Graphics", cat: "motion", art: "motion", text: "৯,৫০০ তৈরি ডিজাইন। লেখা আর রঙ বদলে ভিডিওতে বসিয়ে দিন।" },
       { id: "cut", name: "Silence & Auto Cut", cat: "video", art: "silence", text: "চুপ থাকা আর ভুল করে দুবার বলা অংশ খুঁজে দেয়। আপনি দেখে নিলে তবেই কাটে। শুধু Pro-তে।" },
       { id: "sfx", name: "Sound Effects", cat: "sound", art: "pads", text: "৩,৫০০ সাউন্ড, ৬০টা বিষয়ে সাজানো। হাসি, দরজা, হুশ, গাড়ি, সবই আছে।" },

@@ -75,7 +75,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .looks span{padding:.300cqw 0;text-align:center;color:#fff;font:700 5cqw/1.35 "Hind Siliguri","Anek Bangla"}.looks span:nth-child(1){-webkit-text-stroke:.900cqw #0b0420;paint-order:stroke fill}.looks span:nth-child(2){background:linear-gradient(#ff5fa2,#ff5fa2) center/62% 74% no-repeat #ffffff14}.looks span:nth-child(3){text-shadow:0 0 1.200cqw #35d6f2,0 0 2cqw #35d6f2}
 .studio[data-look="0"] .looks span:nth-child(1),.studio[data-look="1"] .looks span:nth-child(2),.studio[data-look="2"] .looks span:nth-child(3){background-color:#ffffff2b;color:#fff;box-shadow:inset 0 0 0 .600cqw var(--c)}
 /* the sound buttons */
-.pic:has(.pads,.bot,.mg,.sc,.mx,.cg,.cr,.ty,.tb){padding:0;container-type:inline-size}
+.pic:has(.pads,.bot,.mg,.sc,.mx,.cg,.cr,.ty,.tb,.cv){padding:0;container-type:inline-size}
 .pads{width:100%;height:100%;padding:4cqw;display:grid;grid-template-rows:minmax(0,1fr) 13cqw;gap:2.400cqw}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:2.400cqw}.keys span{display:grid;place-content:center;justify-items:center;gap:.600cqw;border-radius:3cqw;background:#1c0b45;color:#fff;font:600 4.200cqw/1.2 "Anek Bangla",sans-serif;transition:background .16s,transform .16s,color .16s}
 .keys svg{width:8.500cqw;height:8.500cqw;fill:none;stroke:var(--p);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.keys svg path,.keys svg circle{stroke:inherit}
@@ -339,6 +339,15 @@ body{zoom:var(--z)}
 .tb{display:grid;place-items:center}.tb svg{width:86%;border-radius:3cqw;box-shadow:0 2cqw 5cqw #0005;overflow:hidden}.tb-bg{fill:#e3232e;animation:tb-bg 7.5s infinite}.tb-hot{fill:#ffe01b;animation:tb-hot 7.5s infinite}.tb-pick{transform:translate(12px,20px);animation:tb-pick 7.5s infinite}
 @keyframes tb-bg{0%,30%{fill:#e3232e}36%,63%{fill:#0b55d9}69%,94%{fill:#0a8a4a}}@keyframes tb-hot{0%,30%{fill:#ffe01b}36%,63%{fill:#3df5e2}69%,94%{fill:#ffb21b}}
 @keyframes tb-pick{0%,45%{transform:translate(12px,20px)}52%,93%{transform:translate(154px,30px)}}@media(prefers-reduced-motion:reduce){.tb *{animation:none!important}}
+/* YouTube cover: one cover on the TV, the computer and the phone */
+.cv{display:grid;place-items:center;position:relative;overflow:hidden}.cv>svg{width:71%;height:auto;margin-right:23%;overflow:visible}.cv-s{opacity:0;transform-box:view-box;transform-origin:50% 60%;animation:cv-s 9s infinite both}.cv-s:nth-of-type(2){animation-delay:-6s}.cv-s:nth-of-type(3){animation-delay:-3s}
+@keyframes cv-s{0%{opacity:0;transform:translateY(46px) scale(.86);animation-timing-function:cubic-bezier(.16,1,.3,1)}8%,29%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.4)}33%,100%{opacity:0;transform:translateY(-34px) scale(.94)}}
+.cv-a{fill:#5f22dd;animation:cv-a 9s infinite}.cv-b{fill:#1c0b45;opacity:.55}.cv-c{fill:#ffd02e;animation:cv-c 9s infinite}.cv-t{fill:#ffd02e;animation:cv-c 9s infinite}
+@keyframes cv-a{0%,31%{fill:#5f22dd}37%,64%{fill:#d81f3a}70%,97%{fill:#0b5bd3}}@keyframes cv-c{0%,31%{fill:#ffd02e}37%,64%{fill:#ffe9d6}70%,97%{fill:#3df5e2}}
+.cv-sub{transform-box:fill-box;transform-origin:50% 50%;animation:cv-sub 3s infinite}@keyframes cv-sub{0%,46%,62%,100%{transform:none}54%{transform:scale(1.14)}}
+.tool .cv p,.cv p{position:absolute;right:3cqw;top:0;bottom:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw;font-size:3.900cqw;line-height:1.5;text-align:center}.cv p span{padding:.7cqw 2.400cqw;border-radius:99px;font-weight:700;background:#ffffffb3;color:#1c0b45;animation:cv-p 9s infinite both}.cv p span:nth-child(2){animation-delay:-6s}.cv p span:nth-child(3){animation-delay:-3s}
+@keyframes cv-p{0%,31%{background:#1c0b45;color:#fff}35%,96%{background:#ffffffb3;color:#1c0b45}}
+@media(prefers-reduced-motion:reduce){.cv *{animation:none!important}.cv-s:first-of-type{opacity:1}.cv p span:first-child{background:#1c0b45;color:#fff}}
 /* the offer (data.js: offer): how much less, the price that comes, the time left */
 .deal{width:100%;max-width:520px;border-radius:22px;padding:20px 22px;background:var(--ink);color:#fff;display:grid;gap:10px}.deal p{margin:0}.deal p:first-child{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:21px}
 .deal mark,.cut mark{background:#ff2e63;color:#fff;border-radius:99px;padding:3px 14px;font-weight:700;white-space:nowrap}.deal-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.deal-p b{font-size:21px}.deal s{font-size:30px;opacity:.75;text-decoration-color:#ff2e63;text-decoration-thickness:3px}.deal strong{font-size:56px;line-height:1.1;color:var(--sun)}
