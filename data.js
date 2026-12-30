@@ -2,8 +2,8 @@
 const SHOP = {
   email: "sxai.universe@gmail.com",
   facebook: "https://facebook.com/sxstudiouniverse",
-  whatsapp: "01770017818",
-  bkash: "01770017818",
+  whatsapp: "01719456169",
+  bkash: "01719456169",
 };
 
 const CATEGORIES = [
