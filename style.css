@@ -348,3 +348,6 @@ body{zoom:var(--z)}
 /* the offer in the yellow button of the menu */
 header .btn:has(small){flex-direction:column;gap:1px;line-height:1.2;padding-block:5px 6px;white-space:nowrap}header .btn small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}header .btn mark{background:#ff2e63;color:#fff;border-radius:99px;padding:1px 8px}
 @media(min-width:941px) and (max-width:1340px),(max-width:400px){header .btn small span{display:none}}header nav{white-space:nowrap}
+.coming{margin-top:32px;border-radius:28px;padding:clamp(22px,2.4vw,34px) clamp(22px,3vw,44px);background:var(--sun);color:var(--ink);display:grid;gap:10px;justify-items:start}.coming mark{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:5px 18px;font-size:18px;font-weight:700}.coming mark::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun)}.coming b{font-size:clamp(25px,2.6vw,36px);line-height:1.3}.coming p{margin:0;font-size:18px}
+.phead .coming{width:100%;max-width:460px;margin:0;padding:20px 22px;border-radius:22px}.phead .coming b{font-size:23px}.phead .coming mark{font-size:16px}.phead .coming p{font-size:17px}
+@media(prefers-reduced-motion:no-preference){.coming mark::before{animation:soon 1.4s ease-in-out infinite}}@keyframes soon{50%{opacity:.25;scale:.7}}

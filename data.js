@@ -18,6 +18,8 @@ const SOFTWARE = [
     short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
     price: 499, days: 0, // days 0 = একবার কিনলে লাইফটাইম
     offer: { next: 1999, ends: "2027-01-01T00:00:00+06:00" }, // এই সময় পর্যন্ত অফার; তারপর দাম নিজেই next হয়ে যায় আর অফারের লেখা চলে যায়
+    // ডাউনলোডের ওপরে ঘোষণা; আপডেট এসে গেলে এই লাইনটা মুছে দিন
+    coming: { tag: "নতুন আপডেট আসছে", title: "দারুণ কিছু নিয়ে আসছি, একটু অপেক্ষা করুন", text: "SX Studio-তে অনেক নতুন ফিচার যোগ হচ্ছে। কাজ শেষ হলেই এখানে পেয়ে যাবেন।" },
     downloads: [
       { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",

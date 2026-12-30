@@ -127,7 +127,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => { const a = e.target.closest("a[data-os]"), to = a && document.getElementById(`install-${a.dataset.os}`); if (to) setTimeout(() => to.scrollIntoView(), 300); });
 const osCards = (s) => s.downloads.map((d) => `<div class="oscard">${ICON[d.icon]}<div><h3>${d.os}</h3><p>${d.need}${d.size ? `, ${d.size}` : ""}</p></div>${d.link
   ? `<a class="btn sun" href="${esc(d.link)}"${d.open ? "" : ` data-os="${d.icon}"`}>${d.open ? `${d.os}-এ খুলুন` : `${d.os}-এর জন্য ডাউনলোড`}</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${also(d)}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
-const downloads = (s) => `<div class="dl">${s.downloads.map((d) => d.link
+const coming = (s) => s.coming ? `<div class="coming"><mark>${s.coming.tag}</mark><b>${s.coming.title}</b><p>${s.coming.text}</p></div>` : "";
+const downloads = (s) => `${coming(s)}<div class="dl">${s.downloads.map((d) => d.link
   ? `<a class="btn sun" href="${esc(d.link)}"${d.open ? "" : ` data-os="${d.icon}"`}><span>${d.open ? "খুলুন" : "ডাউনলোড"}</span><span>${d.os}</span></a>${also(d)}${d.note ? `<small>${d.note}</small>` : ""}`
   : `<span class="btn" aria-disabled="true"><span>${d.os}</span><span>শীঘ্রই আসছে</span></span>`).join("")}</div>`;
 const plans = (s) => `<div class="plan"><h3>ফ্রি</h3><div class="cost"><b>৳০</b></div><ul>${s.free.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn" href="index.html#download">ডাউনলোড</a></div>
@@ -223,6 +224,7 @@ if ($("#sky")) {
     for (const el of document.querySelectorAll("[data-count]")) seen.observe(el);
   }
   $("#os").innerHTML = osCards(s);
+  $("#os").insertAdjacentHTML("beforebegin", coming(s));
   // the QR code brings phones here: the big button is the right one for this phone, always the newest version
   { const b = $("#phone-go"), ua = navigator.userAgent, d = s.downloads.find((x) => x.icon === (/Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/.test(ua) ? "iphone" : ""));
     if (b && d) { b.href = d.link; b.textContent = d.open ? `${d.os}-এ খুলুন` : `${d.os} অ্যাপ নামান (${d.size})`; if (!d.open) b.dataset.os = d.icon; } }
