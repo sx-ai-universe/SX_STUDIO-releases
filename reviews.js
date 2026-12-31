@@ -15,12 +15,15 @@ function card(r) {
   if (r.job) who.append(make("small", "", r.job));
   const st = make("div", "rv-stars"); st.setAttribute("role", "img"); st.setAttribute("aria-label", `৫-এ ${bn(r.stars)} স্টার`);
   for (let i = 1; i <= 5; i++) st.append(make("i", i <= r.stars ? "on" : "", "★"));
-  who.append(st); top.append(face, who); c.append(top, make("p", "", r.text));
+  top.append(face, who); c.append(top, st, make("p", "", r.text));
   if (r.edited) c.append(make("em", "", "সম্পাদিত"));
   // the light on the card's border; it goes on where it was when the example card is made again while somebody writes
   for (const k of ["rv-glow", "rv-light"]) { const l = make("i", k); l.style.setProperty("--at", `-${Math.round(performance.now() % 6000)}ms`); c.append(l); }
   return c;
 }
+// a long one shows four lines and opens with a press, so that many stand beside each other in order
+const fold = (list) => { for (const c of list) { const p = c.querySelector("p"); p.classList.add("short"); if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("short"); continue; }
+  const b = make("button", "rv-all", "পুরোটা পড়ুন"); b.type = "button"; b.onclick = () => { b.textContent = p.classList.toggle("short") ? "পুরোটা পড়ুন" : "ছোট করুন"; }; p.after(b); } };
 const post = async (d) => { const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }); return r.json(); };
 
 // what is allowed is shown; where the server part is missing (GitHub's copy of the page) the whole section stays away
@@ -31,8 +34,8 @@ post({ do: "list" }).then((d) => {
   if (!d.count) return;
   $("#rv-title").textContent = "ব্যবহারকারীরা যা বলছেন"; $("#rv-sub").textContent = `${bn(d.count)}টি রিভিউ। আপনারটাও লিখুন।`;
   const all = d.list.map((r) => card({ ...r, src: r.photo ? `${API}?photo=${r.id}` : "" })), list = $("#rv-list"), more = $("#rv-more");
-  list.append(...all.slice(0, 8)); list.hidden = false;
-  if (all.length > 8) { more.hidden = false; more.onclick = () => { list.append(...all.slice(8)); more.hidden = true; }; }
+  let n = 0; const next = (k) => { const l = all.slice(n, n + k); n += l.length; list.append(...l); list.hidden = false; fold(l); more.hidden = n >= all.length; }, wide = matchMedia("(min-width:941px)").matches;
+  next(wide ? 8 : 5); more.onclick = () => next(wide ? 12 : 8);
 }).catch(() => {});
 
 let photo = "";
