@@ -4,6 +4,7 @@ const SHOP = {
   facebook: "https://facebook.com/sxstudiouniverse",
   whatsapp: "01719456169",
   bkash: "01719456169",
+  nagad: "01719456169",
   binance: "556098924", // Binance Pay ID; QR: img/binance-qr.webp (মালিকের নিজের, Binance অ্যাপ থেকে)
 };
 

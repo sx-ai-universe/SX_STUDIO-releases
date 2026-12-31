@@ -68,11 +68,13 @@ const face = (t) => `<div class="pic ${t.cat}">${t.art ? ART[t.art] : pic(t.img)
 const term = (s) => s.days ? `${bn(s.days)} দিন` : "লাইফটাইম";
 // the offer: until its last second the price now, beside it the price that comes; afterwards that price by itself
 for (const s of SOFTWARE) if (s.offer && Date.now() >= Date.parse(s.offer.ends)) { s.price = s.offer.next; s.usdt = s.offer.usdt; s.offer = null; }
-// the two ways to pay in "কেনার নিয়ম"; the form asks for the number that belongs to the chosen one
+// the ways to pay on the order card: a press shows where the money goes, and the form asks for the number that belongs to it
+const mobile = (id, name, color, to, proof) => ({ id, name, color, to, proof, short: proof.split(" ")[1], unit: (s) => `${s.price} Tk`, sum: (s) => `৳${bn(s.price)}`, where: `${name} নম্বর (Personal)`, how: `${name} অ্যাপে <b>Send Money</b> বেছে এই নম্বরে টাকা পাঠান।`, hint: "টাকা পাঠানোর পর যেটা পাবেন" });
 const WAYS = [
-  { id: "bkash", name: "bKash", color: "#e2136e", to: SHOP.bkash, proof: "bKash TrxID", show: (s) => `<strong class="sum">৳${bn(s.price)}</strong><span class="num">${SHOP.bkash}</span><button class="copy" type="button" id="cp">কপি</button><br>bKash অ্যাপে Send Money বেছে নিন, তারপর TrxID লিখে রাখুন।` },
-  { id: "binance", name: "Binance", color: "#f0b90b", to: SHOP.binance, proof: "Binance Order ID", show: (s) => `<div class="qr"><img src="img/binance-qr.webp" width="150" height="150" alt="Binance QR কোড"><div><strong class="sum">${s.usdt} USDT</strong><small>Binance ID</small><span class="num">${SHOP.binance}</span><button class="copy" type="button" id="cp">কপি</button></div></div>Binance অ্যাপে QR স্ক্যান করুন, অথবা Pay ▸ Send-এ গিয়ে এই ID-তে পাঠান। তারপর Order ID লিখে রাখুন।` },
+  mobile("bkash", "bKash", "#e2136e", SHOP.bkash, "bKash TrxID"), mobile("nagad", "Nagad", "#e8590c", SHOP.nagad, "Nagad TxnID"),
+  { id: "binance", name: "Binance", color: "#b77900", to: SHOP.binance, proof: "Binance Order ID", short: "Order ID", unit: (s) => `${s.usdt} USDT`, sum: (s) => `${s.usdt} USDT`, where: "Binance ID", qr: "img/binance-qr.webp", how: "Binance অ্যাপে QR স্ক্যান করুন, অথবা <b>Pay</b> থেকে <b>Send</b>-এ গিয়ে এই ID-তে পাঠান।", hint: "টাকা পাঠানোর পর যেটা পাবেন" },
 ];
+const MARK = { bkash: `<b>b</b>`, nagad: `<b>N</b>`, binance: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 5 5-2 2-3-3-3 3-2-2zM5 10l2 2-2 2-2-2zm14 0 2 2-2 2-2-2zm-7 0 2 2-2 2-2-2zm-3 4 3 3 3-3 2 2-5 5-5-5z"/></svg>` };
 const less = (s) => `${bn(Math.floor((1 - s.price / s.was) * 100))}% ছাড়`;
 const until = (s) => new Date(s.offer.ends).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" });
 const left = (s) => `<div class="left" data-ends="${s.offer.ends}" role="timer" aria-label="অফার শেষ হতে বাকি"><em>অফার বাকি আর মাত্র</em>${["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((n) => `<span><b></b>${n}</span>`).join("")}</div>`;
@@ -250,17 +252,20 @@ if ($("#sky")) {
   $("#plans").innerHTML = plans(s);
   $("#steps").insertAdjacentHTML("beforebegin", offer(s));
   $("#steps").innerHTML = `<li><b>PC code নিন</b>SX Studio খুলে “Upgrade to Lifetime” (লাইফটাইম আপগ্রেড) চাপুন, ৮ অক্ষরের একটা কোড দেখাবে।</li>
-    <li><b>টাকা পাঠান</b><div class="ways" role="group" aria-label="কীভাবে টাকা পাঠাবেন">${WAYS.map((w) => `<button type="button" data-way="${w.id}" style="--w:${w.color}">${w.name}</button>`).join("")}</div><div id="way"></div></li>
-    <li><b>মেসেজ পাঠান</b>ফর্মে নাম, PC code আর <span data-proof></span> দিন, মেসেজটা WhatsApp, ইমেইল বা <a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>-এ পাঠান।</li>
+    <li><b>টাকা পাঠান</b>অর্ডার কার্ডে bKash, Nagad বা Binance বেছে নিন। কোথায় কত পাঠাবেন, সেখানেই দেখাবে।</li>
+    <li><b>মেসেজ পাঠান</b>কার্ডের ঘরগুলো পূরণ করে মেসেজটা WhatsApp, ইমেইল বা <a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>-এ পাঠান।</li>
     <li><b>Pro key বসান</b>টাকা হাতে মিলিয়ে দেখা হয়, তারপর আপনার key পাঠানো হয়। ${s.days ? `অ্যাপে বসালেই ${bn(s.days)} দিন চালু।` : "অ্যাপে বসালেই লাইফটাইম চালু।"}</li>`;
   const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+  $("#ways").innerHTML = WAYS.map((w) => `<button type="button" data-way="${w.id}" style="--w:${w.color}"><i>${MARK[w.id]}</i>${w.name}</button>`).join("");
   let way; const choose = (id) => {
     way = WAYS.find((w) => w.id === id); for (const b of document.querySelectorAll("[data-way]")) b.setAttribute("aria-pressed", b.dataset.way === id);
-    $("#way").innerHTML = way.show(s); for (const e of document.querySelectorAll("[data-proof]")) e.textContent = way.proof;
+    $("#way").style.setProperty("--w", way.color);
+    $("#way").innerHTML = `${way.qr ? `<img src="${way.qr}" width="132" height="132" alt="Binance QR কোড">` : ""}<div class="to"><p><span>পাঠাবেন</span><strong>${way.sum(s)}</strong></p><p><span>${way.where}</span><strong class="no">${way.to}<button class="copy" type="button" id="cp">কপি</button></strong></p></div><p class="how">${way.how}</p>`;
+    $("#proof").textContent = way.proof; $("#trx").placeholder = way.hint;
     $("#cp").onclick = async (e) => { e.target.textContent = (await copy(way.to)) ? "কপি হয়েছে" : "নিজে লিখে নিন"; };
   };
   for (const b of document.querySelectorAll("[data-way]")) b.onclick = () => { if (b.dataset.way !== way.id) { $("#trx").value = ""; choose(b.dataset.way); } }; choose("bkash");
-  const text = () => `${s.name} Pro\nনাম: ${$("#name").value.trim()}\nPC code: ${$("#pc").value.trim().toUpperCase()}\nPaid with: ${way.name}\n${way.id === "bkash" ? "TrxID" : "Order ID"}: ${$("#trx").value.trim().toUpperCase()}\n${way.id === "bkash" ? `${s.price} Tk` : `${s.usdt} USDT`}, ${s.days ? s.days + " days" : "Lifetime"}`;
+  const text = () => `${s.name} Pro\nনাম: ${$("#name").value.trim()}\nPC code: ${$("#pc").value.trim().toUpperCase()}\nPaid with: ${way.name}\n${way.short}: ${$("#trx").value.trim().toUpperCase()}\n${way.unit(s)}, ${s.days ? s.days + " days" : "Lifetime"}`;
   $("#send").insertAdjacentHTML("afterbegin", WA);
   $("#order").onsubmit = (e) => { e.preventDefault(); window.open(waLink(text()), "_blank", "noopener"); $("#msg").textContent = "WhatsApp খুলছে। সেখানে “Send” চাপলেই মেসেজ চলে আসবে।"; };
   $("#copy").onclick = async () => { if ($("#order").reportValidity()) $("#msg").textContent = (await copy(text())) ? "কপি হয়েছে। এবার WhatsApp বা Facebook-এ পেস্ট করে পাঠান।" : "কপি হয়নি, “ইমেইলে পাঠান” চাপুন।"; };
