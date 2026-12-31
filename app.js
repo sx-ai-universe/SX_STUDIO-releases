@@ -67,7 +67,12 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const face = (t) => `<div class="pic ${t.cat}">${t.art ? ART[t.art] : pic(t.img)}</div>`;
 const term = (s) => s.days ? `${bn(s.days)} দিন` : "লাইফটাইম";
 // the offer: until its last second the price now, beside it the price that comes; afterwards that price by itself
-for (const s of SOFTWARE) if (s.offer && Date.now() >= Date.parse(s.offer.ends)) { s.price = s.offer.next; s.offer = null; }
+for (const s of SOFTWARE) if (s.offer && Date.now() >= Date.parse(s.offer.ends)) { s.price = s.offer.next; s.usdt = s.offer.usdt; s.offer = null; }
+// the two ways to pay in "কেনার নিয়ম"; the form asks for the number that belongs to the chosen one
+const WAYS = [
+  { id: "bkash", name: "bKash", color: "#e2136e", to: SHOP.bkash, proof: "bKash TrxID", show: (s) => `<strong class="sum">৳${bn(s.price)}</strong><span class="num">${SHOP.bkash}</span><button class="copy" type="button" id="cp">কপি</button><br>bKash অ্যাপে Send Money বেছে নিন, তারপর TrxID লিখে রাখুন।` },
+  { id: "binance", name: "Binance", color: "#f0b90b", to: SHOP.binance, proof: "Binance Order ID", show: (s) => `<div class="qr"><img src="img/binance-qr.webp" width="150" height="150" alt="Binance QR কোড"><div><strong class="sum">${s.usdt} USDT</strong><small>Binance ID</small><span class="num">${SHOP.binance}</span><button class="copy" type="button" id="cp">কপি</button></div></div>Binance অ্যাপে QR স্ক্যান করুন, অথবা Pay ▸ Send-এ গিয়ে এই ID-তে পাঠান। তারপর Order ID লিখে রাখুন।` },
+];
 const less = (s) => `${bn(Math.floor((1 - s.price / s.was) * 100))}% ছাড়`;
 const until = (s) => new Date(s.offer.ends).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" });
 const left = (s) => `<div class="left" data-ends="${s.offer.ends}" role="timer" aria-label="অফার শেষ হতে বাকি"><em>অফার বাকি আর মাত্র</em>${["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((n) => `<span><b></b>${n}</span>`).join("")}</div>`;
@@ -88,11 +93,11 @@ ICON.iphone = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" str
 ICON.android = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 32a16 16 0 0 1 32 0zM13.500 9.500l2.600-1.500 4 7-2.600 1.500zM34.500 9.500l-2.600-1.500-4 7 2.600 1.500z"/><circle cx="17.500" cy="25.500" r="2" fill="#5f22dd"/><circle cx="30.500" cy="25.500" r="2" fill="#5f22dd"/></svg>`;
 const also = (d) => d.also ? `<a class="also" href="${esc(d.also.link)}">${d.also.text}</a>` : "";
 // the picture between the computer's steps and the phone's: the same video goes from the laptop to both phones
-const PART = `<svg viewBox="0 0 640 300" aria-hidden="true"><defs><clipPath id="pc"><rect x="52" y="86" width="256" height="150" rx="6"/></clipPath><clipPath id="p1"><rect x="438" y="82" width="82" height="260" rx="13"/></clipPath><clipPath id="p2"><rect x="542" y="126" width="82" height="230" rx="13"/></clipPath></defs>
+const PART = `<svg viewBox="0 0 640 300" aria-hidden="true"><defs><clipPath id="pc-clip"><rect x="52" y="86" width="256" height="150" rx="6"/></clipPath><clipPath id="p1"><rect x="438" y="82" width="82" height="260" rx="13"/></clipPath><clipPath id="p2"><rect x="542" y="126" width="82" height="230" rx="13"/></clipPath></defs>
   <g fill="none" stroke="#1c0b45" stroke-opacity=".16" stroke-width="2"><circle cx="330" cy="330" r="150"/><circle cx="330" cy="330" r="235"/><circle cx="330" cy="330" r="330"/></g>
   <rect x="40" y="74" width="280" height="174" rx="16" fill="#1c0b45"/><rect x="52" y="86" width="256" height="150" rx="6" fill="#5f22dd"/>
-  <image href="img/tp-travel-o1-1.webp" x="52" y="86" width="256" height="104" clip-path="url(#pc)" preserveAspectRatio="xMidYMid meet"/>
-  <g clip-path="url(#pc)"><path d="M52 196h256v40H52z" fill="#2a0c6b"/><rect x="60" y="202" width="66" height="12" rx="3" fill="#8b5cf6"/><rect x="130" y="202" width="104" height="12" rx="3" fill="#ffd02e"/><rect x="238" y="202" width="62" height="12" rx="3" fill="#8b5cf6"/><rect x="60" y="218" width="176" height="12" rx="3" fill="#17a34a"/><path d="M176 196v40" stroke="#ff5a4f" stroke-width="2.500"/></g>
+  <image href="img/tp-travel-o1-1.webp" x="52" y="86" width="256" height="104" clip-path="url(#pc-clip)" preserveAspectRatio="xMidYMid meet"/>
+  <g clip-path="url(#pc-clip)"><path d="M52 196h256v40H52z" fill="#2a0c6b"/><rect x="60" y="202" width="66" height="12" rx="3" fill="#8b5cf6"/><rect x="130" y="202" width="104" height="12" rx="3" fill="#ffd02e"/><rect x="238" y="202" width="62" height="12" rx="3" fill="#8b5cf6"/><rect x="60" y="218" width="176" height="12" rx="3" fill="#17a34a"/><path d="M176 196v40" stroke="#ff5a4f" stroke-width="2.500"/></g>
   <path d="M14 248h332l-13 20a10 10 0 0 1-8 4H35a10 10 0 0 1-8-4z" fill="#2a0c6b"/><path d="M150 248h60a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z" fill="#5f22dd"/>
   <path class="arc" d="M200 60C262 6 396 4 474 62" fill="none" stroke="#1c0b45" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
   <rect x="430" y="74" width="98" height="280" rx="20" fill="#1c0b45"/><rect x="438" y="82" width="82" height="280" rx="13" fill="#5f22dd"/><image href="img/tp-travel-o1-1.webp" x="440" y="130" width="78" height="78" clip-path="url(#p1)" preserveAspectRatio="xMidYMid meet"/><rect x="464" y="88" width="30" height="8" rx="4" fill="#1c0b45"/><rect x="448" y="232" width="62" height="9" rx="3" fill="#ffd02e"/><rect x="448" y="246" width="42" height="9" rx="3" fill="#8b5cf6"/>
@@ -245,12 +250,17 @@ if ($("#sky")) {
   $("#plans").innerHTML = plans(s);
   $("#steps").insertAdjacentHTML("beforebegin", offer(s));
   $("#steps").innerHTML = `<li><b>PC code নিন</b>SX Studio খুলে “Upgrade to Lifetime” (লাইফটাইম আপগ্রেড) চাপুন, ৮ অক্ষরের একটা কোড দেখাবে।</li>
-    <li><b>৳${bn(s.price)} Send Money করুন</b><span class="num">${SHOP.bkash}</span><button class="copy" type="button" id="cp">কপি</button><br>bKash অ্যাপে Send Money বেছে নিন, তারপর TrxID লিখে রাখুন।</li>
-    <li><b>মেসেজ পাঠান</b>ফর্মে নাম, PC code আর TrxID দিন, মেসেজটা WhatsApp, ইমেইল বা <a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>-এ পাঠান।</li>
+    <li><b>টাকা পাঠান</b><div class="ways" role="group" aria-label="কীভাবে টাকা পাঠাবেন">${WAYS.map((w) => `<button type="button" data-way="${w.id}" style="--w:${w.color}">${w.name}</button>`).join("")}</div><div id="way"></div></li>
+    <li><b>মেসেজ পাঠান</b>ফর্মে নাম, PC code আর <span data-proof></span> দিন, মেসেজটা WhatsApp, ইমেইল বা <a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>-এ পাঠান।</li>
     <li><b>Pro key বসান</b>টাকা হাতে মিলিয়ে দেখা হয়, তারপর আপনার key পাঠানো হয়। ${s.days ? `অ্যাপে বসালেই ${bn(s.days)} দিন চালু।` : "অ্যাপে বসালেই লাইফটাইম চালু।"}</li>`;
   const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
-  $("#cp").onclick = async (e) => { e.target.textContent = (await copy(SHOP.bkash)) ? "কপি হয়েছে" : "নিজে লিখে নিন"; };
-  const text = () => `${s.name} Pro\nনাম: ${$("#name").value.trim()}\nPC code: ${$("#pc").value.trim().toUpperCase()}\nTrxID: ${$("#trx").value.trim().toUpperCase()}\n${s.price} Tk, ${s.days ? s.days + " days" : "Lifetime"}`;
+  let way; const choose = (id) => {
+    way = WAYS.find((w) => w.id === id); for (const b of document.querySelectorAll("[data-way]")) b.setAttribute("aria-pressed", b.dataset.way === id);
+    $("#way").innerHTML = way.show(s); for (const e of document.querySelectorAll("[data-proof]")) e.textContent = way.proof;
+    $("#cp").onclick = async (e) => { e.target.textContent = (await copy(way.to)) ? "কপি হয়েছে" : "নিজে লিখে নিন"; };
+  };
+  for (const b of document.querySelectorAll("[data-way]")) b.onclick = () => { if (b.dataset.way !== way.id) { $("#trx").value = ""; choose(b.dataset.way); } }; choose("bkash");
+  const text = () => `${s.name} Pro\nনাম: ${$("#name").value.trim()}\nPC code: ${$("#pc").value.trim().toUpperCase()}\nPaid with: ${way.name}\n${way.id === "bkash" ? "TrxID" : "Order ID"}: ${$("#trx").value.trim().toUpperCase()}\n${way.id === "bkash" ? `${s.price} Tk` : `${s.usdt} USDT`}, ${s.days ? s.days + " days" : "Lifetime"}`;
   $("#send").insertAdjacentHTML("afterbegin", WA);
   $("#order").onsubmit = (e) => { e.preventDefault(); window.open(waLink(text()), "_blank", "noopener"); $("#msg").textContent = "WhatsApp খুলছে। সেখানে “Send” চাপলেই মেসেজ চলে আসবে।"; };
   $("#copy").onclick = async () => { if ($("#order").reportValidity()) $("#msg").textContent = (await copy(text())) ? "কপি হয়েছে। এবার WhatsApp বা Facebook-এ পেস্ট করে পাঠান।" : "কপি হয়নি, “ইমেইলে পাঠান” চাপুন।"; };

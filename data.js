@@ -4,6 +4,7 @@ const SHOP = {
   facebook: "https://facebook.com/sxstudiouniverse",
   whatsapp: "01719456169",
   bkash: "01719456169",
+  binance: "556098924", // Binance Pay ID; QR: img/binance-qr.webp (মালিকের নিজের, Binance অ্যাপ থেকে)
 };
 
 const CATEGORIES = [
@@ -16,8 +17,8 @@ const SOFTWARE = [
   {
     id: "sx-studio", name: "SX Studio", logo: "img/sx-studio.webp", category: ["video", "caption", "motion", "sound", "color", "ai", "font"],
     short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
-    price: 499, was: 4199, days: 0, // days 0 = একবার কিনলে লাইফটাইম; was = নিয়মিত দাম, কাটা দাগ দিয়ে দেখায়
-    offer: { next: 1999, ends: "2027-01-01T00:00:00+06:00" }, // এই সময় পর্যন্ত অফার; তারপর দাম নিজেই next হয়ে যায় আর দিন গোনা চলে যায়, was থেকে ছাড় থাকে
+    price: 499, usdt: 4, was: 4199, days: 0, // days 0 = একবার কিনলে লাইফটাইম; was = নিয়মিত দাম, কাটা দাগ দিয়ে দেখায়
+    offer: { next: 1999, usdt: 16, ends: "2027-01-01T00:00:00+06:00" }, // এই সময় পর্যন্ত অফার; তারপর দাম নিজেই next হয়ে যায় আর দিন গোনা চলে যায়, was থেকে ছাড় থাকে
     // ডাউনলোডের ওপরে ঘোষণা; আপডেট এসে গেলে এই লাইনটা মুছে দিন
     coming: { tag: "নতুন আপডেট আসছে", title: "দারুণ কিছু নিয়ে আসছি, একটু অপেক্ষা করুন", text: "SX Studio-তে অনেক নতুন ফিচার যোগ হচ্ছে। কাজ শেষ হলেই এখানে পেয়ে যাবেন।" },
     downloads: [
