@@ -31,3 +31,11 @@
     new IntersectionObserver((all) => { seen = all[all.length - 1].isIntersecting; update(); }, { threshold: 0.15 }).observe(video);
   }
 }
+
+// the menu line: dark like the hero at the top, and the page's violet by the time the hero is gone
+{ const h = document.querySelector("header"), hero = document.querySelector(".hero"), meta = document.querySelector('meta[name="theme-color"]');
+  if (h && hero) {
+    const top = [21, 7, 49], low = [95, 34, 221]; let last = "", due = 0;
+    const paint = () => { due = 0; const p = Math.min(1, Math.max(0, (scrollY / hero.offsetHeight - .1) / .6)), s = `rgb(${top.map((v, i) => Math.round(v + (low[i] - v) * p))})`; if (s !== last) { last = s; h.style.background = s; if (meta) meta.content = s; } };
+    const ask = () => { due ||= requestAnimationFrame(paint); }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); paint();
+  } }
