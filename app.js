@@ -74,7 +74,7 @@ const WAYS = [
   mobile("bkash", "bKash", "#e2136e", SHOP.bkash, "bKash TrxID"), mobile("nagad", "Nagad", "#e8590c", SHOP.nagad, "Nagad TxnID"),
   { id: "binance", name: "Binance", color: "#b77900", to: SHOP.binance, proof: "Binance Order ID", short: "Order ID", unit: (s) => `${s.usdt} USDT`, sum: (s) => `${s.usdt} USDT`, where: "Binance ID", qr: "img/binance-qr.webp", how: "Binance অ্যাপে QR স্ক্যান করুন, অথবা <b>Pay</b> থেকে <b>Send</b>-এ গিয়ে এই ID-তে পাঠান।", hint: "টাকা পাঠানোর পর যেটা পাবেন" },
 ];
-const MARK = { bkash: `<b>b</b>`, nagad: `<b>N</b>`, binance: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 5 5-2 2-3-3-3 3-2-2zM5 10l2 2-2 2-2-2zm14 0 2 2-2 2-2-2zm-7 0 2 2-2 2-2-2zm-3 4 3 3 3-3 2 2-5 5-5-5z"/></svg>` };
+const MARK = { bkash: `<img src="img/bkash.webp" width="38" height="38" alt="">`, nagad: `<img src="img/nagad.webp" width="38" height="38" alt="">`, binance: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 5 5-2 2-3-3-3 3-2-2zM5 10l2 2-2 2-2-2zm14 0 2 2-2 2-2-2zm-7 0 2 2-2 2-2-2zm-3 4 3 3 3-3 2 2-5 5-5-5z"/></svg>` };
 const less = (s) => `${bn(Math.floor((1 - s.price / s.was) * 100))}% ছাড়`;
 const until = (s) => new Date(s.offer.ends).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" });
 const left = (s) => `<div class="left" data-ends="${s.offer.ends}" role="timer" aria-label="অফার শেষ হতে বাকি"><em>অফার বাকি আর মাত্র</em>${["দিন", "ঘণ্টা", "মিনিট", "সেকেন্ড"].map((n) => `<span><b></b>${n}</span>`).join("")}</div>`;
