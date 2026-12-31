@@ -173,7 +173,7 @@ dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:9em 1fr;gap:1
 @media(min-width:3000px) and (min-aspect-ratio:3/1) and (max-height:1100px){:root{--z:1.36}}
 body{zoom:var(--z)}
 /* the 3D film (hero-3d): its ground is the page's own violet and it fades out at the edges, so that nobody sees where it ends */
-.show{padding:0;perspective:none}.show video{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 7%,#000 90%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 7%,#000 90%,#0000);mask-composite:intersect}.show .hear{right:6%;bottom:2%}
+.show{padding:0;perspective:none}.show video{display:block;width:100%;height:auto;aspect-ratio:9/5;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 7%,#000 90%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 7%,#000 90%,#0000);mask-composite:intersect}.show .hear{right:6%;bottom:2%}
 @media(max-width:940px){.hero .show{max-width:none;margin:6px -18px 0;width:auto}}
 @media(min-width:941px){.show video{aspect-ratio:20/9}.hero .in{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:0;text-align:center;padding:22px 0 0;max-width:none}
 .hero h1{font-size:clamp(40px,4.4vw,62px)}.hero p{margin:12px auto 20px;max-width:none}.hero .row{justify-content:center;align-items:center}.hero .row .btn{min-height:54px;padding:8px 34px;font-size:20px}.more{justify-content:center;margin-top:8px}

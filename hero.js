@@ -1,10 +1,10 @@
 // The front page's film: a curved monitor in a violet 3D room; the parts of SX Studio rise out of it, one tool after the other, three seconds each. Picture and sound are one file
-// (img/studio-3d.mp4, for phones the narrower studio-3d-phone.mp4), so every pop stays with its movement. The page is silent; only the button turns the sound on and off.
+// (img/studio-3d.mp4, for phones studio-3d-phone.mp4, the same monitor a little closer), so every pop stays with its movement. The page is silent; only the button turns the sound on and off.
 {
   const show = document.querySelector("#sky"), video = show.querySelector("video"), button = show.querySelector(".hear");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, movie = () => document.querySelector("#film video");
   const Ctx = window.AudioContext || window.webkitAudioContext, ctx = Ctx ? (window.heroCtx ||= new Ctx()) : null; // also for the counting numbers further down (app.js)
-  const big = matchMedia("(min-width:941px)"), film = () => { const s = `img/studio-3d${big.matches ? "" : "-phone"}.mp4?v=7`; if (video.getAttribute("src") !== s) { video.src = s; update(); } };
+  const big = matchMedia("(min-width:941px)"), film = () => { const s = `img/studio-3d${big.matches ? ".mp4?v=7" : "-phone.mp4?v=8"}`; if (video.getAttribute("src") !== s) { video.src = s; update(); } };
   let want = false, seen = true; window.heroQuiet = true;   // silent until the visitor presses the button (the owner's wish)
 
   const label = () => {
