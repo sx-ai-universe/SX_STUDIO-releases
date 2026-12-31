@@ -66,8 +66,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 const face = (t) => `<div class="pic ${t.cat}">${t.art ? ART[t.art] : pic(t.img)}</div>`;
 const term = (s) => s.days ? `${bn(s.days)} দিন` : "লাইফটাইম";
-// the offer: until its last second the price now, beside it the price that comes; afterwards that price by itself
-for (const s of SOFTWARE) if (s.offer && Date.now() >= Date.parse(s.offer.ends)) { s.price = s.offer.next; s.usdt = s.offer.usdt; s.offer = null; }
 // the ways to pay on the order card: a press shows where the money goes, and the form asks for the number that belongs to it
 const mobile = (id, name, color, to, proof) => ({ id, name, color, to, proof, short: proof.split(" ")[1], unit: (s) => `${s.price} Tk`, sum: (s) => `৳${bn(s.price)}`, where: `${name} নম্বর (Personal)`, how: `${name} অ্যাপে <b>Send Money</b> বেছে এই নম্বরে টাকা পাঠান।`, hint: "টাকা পাঠানোর পর যেটা পাবেন" });
 const WAYS = [
@@ -83,8 +81,6 @@ const tick = () => { for (const el of document.querySelectorAll("[data-ends]")) 
   const n = Math.ceil((Date.parse(el.dataset.ends) - Date.now()) / 1000); if (n <= 0) { location.reload(); return; }
   const v = [Math.floor(n / 86400), Math.floor(n / 3600) % 24, Math.floor(n / 60) % 60, n % 60]; el.querySelectorAll("b").forEach((b, i) => { const t = bn(v[i]); if (b.textContent !== t) b.textContent = t; });
 } };
-// the yellow button of the menu says it too, on every page: how much less, and the last day
-for (const s of SOFTWARE.filter((x) => x.offer).slice(0, 1)) document.querySelector("header .btn").insertAdjacentHTML("beforeend", `<small><mark>${less(s)}</mark><span>${new Date(Date.parse(s.offer.ends) - 1000).toLocaleDateString("bn-BD", { day: "numeric", month: "long", timeZone: "Asia/Dhaka" })} পর্যন্ত</span></small>`);
 setInterval(tick, 1000); addEventListener("DOMContentLoaded", tick);
 const cost = (s) => `<div class="cost">ফ্রি-তে শুরু, Pro ${s.was ? `<s>৳${bn(s.was)}</s> ` : ""}<b>৳${bn(s.price)}</b> / ${term(s)}${s.was ? `<small class="cut"><mark>${less(s)}</mark>${s.offer ? ` ${until(s)} থেকে ৳${bn(s.offer.next)}` : ""}</small>` : ""}${s.offer ? left(s) : ""}</div>`;
 const ICON = {
