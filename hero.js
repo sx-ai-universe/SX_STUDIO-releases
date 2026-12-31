@@ -4,7 +4,7 @@
   const show = document.querySelector("#sky"), video = show.querySelector("video"), button = show.querySelector(".hear");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, movie = () => document.querySelector("#film video");
   const Ctx = window.AudioContext || window.webkitAudioContext, ctx = Ctx ? (window.heroCtx ||= new Ctx()) : null; // also for the counting numbers further down (app.js)
-  const big = matchMedia("(min-width:941px)"), film = () => { const k = big.matches ? "" : "-phone", s = `img/studio-3d${k}.mp4?v=9`; if (video.getAttribute("src") !== s) { video.poster = `img/studio-3d${k}.webp?v=9`; video.src = s; } update(); };
+  const big = matchMedia("(min-width:941px)"), film = () => { const k = big.matches ? "" : "-phone", s = `img/studio-3d${k}.mp4?v=10`; if (video.getAttribute("src") !== s) { video.poster = `img/studio-3d${k}.webp?v=10`; video.src = s; } update(); };
   let want = false, seen = true; window.heroQuiet = true;   // silent until the visitor presses the button (the owner's wish)
 
   const label = () => {

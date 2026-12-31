@@ -82,7 +82,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .looks span{padding:.300cqw 0;text-align:center;color:#fff;font:700 5cqw/1.35 "Hind Siliguri","Anek Bangla"}.looks span:nth-child(1){-webkit-text-stroke:.900cqw #0b0420;paint-order:stroke fill}.looks span:nth-child(2){background:linear-gradient(#ff5fa2,#ff5fa2) center/62% 74% no-repeat #ffffff14}.looks span:nth-child(3){text-shadow:0 0 1.200cqw #35d6f2,0 0 2cqw #35d6f2}
 .studio[data-look="0"] .looks span:nth-child(1),.studio[data-look="1"] .looks span:nth-child(2),.studio[data-look="2"] .looks span:nth-child(3){background-color:#ffffff2b;color:#fff;box-shadow:inset 0 0 0 .600cqw var(--c)}
 /* the sound buttons */
-.pic:has(.pads,.bot,.mg,.sc,.mx,.cg,.cr,.ty,.tb,.cv){padding:0;container-type:inline-size}
+.pic:has(.pads,.bot,.mg,.sc,.mx,.cg,.cr,.ty,.tb,.cv,.m3){padding:0;container-type:inline-size}
 .pads{width:100%;height:100%;padding:4cqw;display:grid;grid-template-rows:minmax(0,1fr) 13cqw;gap:2.400cqw}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:2.400cqw}.keys span{display:grid;place-content:center;justify-items:center;gap:.600cqw;border-radius:3cqw;background:#1c0b45;color:#fff;font:600 4.200cqw/1.2 "Anek Bangla",sans-serif;transition:background .16s,transform .16s,color .16s}
 .keys svg{width:8.500cqw;height:8.500cqw;fill:none;stroke:var(--p);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.keys svg path,.keys svg circle{stroke:inherit}
@@ -366,6 +366,14 @@ body{zoom:var(--z)}
 .tool .cv p,.cv p{position:absolute;right:3cqw;top:0;bottom:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw;font-size:3.900cqw;line-height:1.5;text-align:center}.cv p span{padding:.7cqw 2.400cqw;border-radius:99px;font-weight:700;background:#ffffffb3;color:#1c0b45;animation:cv-p 9s infinite both}.cv p span:nth-child(2){animation-delay:-6s}.cv p span:nth-child(3){animation-delay:-3s}
 @keyframes cv-p{0%,31%{background:#1c0b45;color:#fff}35%,96%{background:#ffffffb3;color:#1c0b45}}
 @media(prefers-reduced-motion:reduce){.cv *{animation:none!important}.cv-s:first-of-type{opacity:1}.cv p span:first-child{background:#1c0b45;color:#fff}}
+/* 3D Motion Video: picture, voice and JSON go into the screen */
+.m3{position:relative;perspective:120cqw}.m3 p,.tool .m3 p{position:absolute;left:5cqw;top:0;bottom:0;margin:0;display:flex;flex-direction:column;justify-content:center;gap:3.600cqw;font-size:3.900cqw;line-height:1.3}.m3 span{display:flex;align-items:center;gap:1.600cqw;padding:1.800cqw 2.800cqw;border-radius:3cqw;background:#fff;color:#1c0b45;font-weight:700;box-shadow:0 1.500cqw 3cqw #0004}.m3 svg{width:5cqw;height:5cqw;fill:none;stroke:#7a2ff0;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.m3 picture{position:absolute;right:4.500cqw;top:50%;width:63cqw;transform:translateY(-50%) rotateY(-13deg) rotateX(3deg);transform-style:preserve-3d;animation:m3 6s ease-in-out infinite}.m3 img,.card:hover .m3 img{display:block;width:100%;height:auto;max-height:none;transform:none;border-radius:2.600cqw;border:1.100cqw solid #1c0b45;box-shadow:-1.600cqw 2.400cqw 5cqw #0006;background:#1c0b45}
+@keyframes m3{50%{transform:translateY(-53%) rotateY(-5deg) rotateX(-1deg)}}
+.m3 i{position:absolute;left:25cqw;top:50%;width:2.200cqw;height:2.200cqw;border-radius:99px;background:#ffd02e;opacity:0;animation:m3-go 1.800s infinite}.m3 i:nth-of-type(1){--y:-12cqw}.m3 i:nth-of-type(2){--y:0cqw;animation-delay:-1.200s}.m3 i:nth-of-type(3){--y:12cqw;animation-delay:-.600s}
+@keyframes m3-go{0%{opacity:0;transform:translate(0,calc(var(--y) - 50%))}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(9cqw,-50%)}}@media(prefers-reduced-motion:reduce){.m3 *{animation:none!important}}
+.pic:has(.m3){background:radial-gradient(90% 110% at 78% 12%,#fff0f7,#e6d3ff 48%,#c3a6ff)}.m3 span{box-shadow:0 1.200cqw 3cqw #5a22b83d}.m3 i{background:#c42fe6}
+.pic .mg-s:first-child{background:radial-gradient(85% 120% at 50% 45%,#d63be0,#8a22d8 52%,#4a0f9a)}
 /* the offer (data.js: offer): how much less, the price that comes, the time left */
 .deal{width:100%;max-width:520px;border-radius:22px;padding:20px 22px;background:var(--ink);color:#fff;display:grid;gap:10px}.deal p{margin:0}.deal p:first-child{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:21px}
 .deal mark,.cut mark{background:#ff2e63;color:#fff;border-radius:99px;padding:3px 14px;font-weight:700;white-space:nowrap}.deal-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.deal-p b{font-size:21px}.deal s{font-size:30px;opacity:.75;text-decoration-color:#ff2e63;text-decoration-thickness:3px}.deal strong{font-size:56px;line-height:1.1;color:var(--sun)}
