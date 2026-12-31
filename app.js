@@ -194,8 +194,8 @@ if ($("#sky")) {
   // 1,000 different designs (all in one picture, 32 in a row, 72x54 each) on a spiral, pulled from the outside into the logo
   {
     const box = $("#tiles"), N = 1000, TURN = 48.37, STEP = 0.00213, SECONDS = 26;
-    box.innerHTML = `<canvas role="img" aria-label="১,০০০ মোশন গ্রাফিক্স বাইরে থেকে SX Studio-র ভেতরে ঢুকছে"></canvas><img src="${s.logo}" alt="">`;
-    const c = box.firstChild, g = c.getContext("2d"), all = new Image(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.innerHTML = `<canvas role="img" aria-label="মোশন গ্রাফিক্স, থাম্বনেইল আর 3D ভিডিও বাইরে থেকে SX Studio-র ভেতরে ঢুকছে"></canvas><img src="${s.logo}" alt="">`;
+    const c = box.firstChild, g = c.getContext("2d"), all = new Image(), more = new Image(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let on = false, going = false, time = 0, last = 0, size = 0;
     const draw = () => {
       const px = Math.round(box.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2));
@@ -205,6 +205,8 @@ if ($("#sky")) {
       for (let i = 0; i < N; i++) {
         const u = (i + move) % N, r = R * Math.exp(-STEP * u), a = (i / TURN) * 2 * Math.PI + time * 0.05 + u * 0.0006, w = r * w0, h = w * 0.75;
         g.globalAlpha = Math.min(1, u / 70, (N - u) / 60);
+        // every fourth one is a thumbnail or a 3D video (88 of them, 8 in a row, 144x81)
+        if (i % 4 === 2 && more.naturalWidth) { const k = (i >> 2) * 37 % 88, W = w * 1.12, H = W * 0.5625; g.drawImage(more, (k % 8) * 144, (k >> 3) * 81, 144, 81, px / 2 + r * Math.cos(a) - W / 2, px / 2 + r * Math.sin(a) - H / 2, W, H); continue; }
         g.drawImage(all, (i % 32) * 72, Math.floor(i / 32) * 54, 72, 54, px / 2 + r * Math.cos(a) - w / 2, px / 2 + r * Math.sin(a) - h / 2, w, h);
       }
     };
@@ -217,7 +219,7 @@ if ($("#sky")) {
     };
     const go = () => { if (on && !going && all.naturalWidth) { going = true; last = performance.now(); requestAnimationFrame(run); } };
     all.onload = go;
-    new IntersectionObserver((e) => { on = e[e.length - 1].isIntersecting; if (on && !all.src) all.src = "img/thousand.webp"; go(); }, { rootMargin: "300px" }).observe(box);
+    new IntersectionObserver((e) => { on = e[e.length - 1].isIntersecting; if (on && !all.src) { all.src = "img/thousand.webp"; more.src = "img/thumbs-small.webp"; } go(); }, { rootMargin: "300px" }).observe(box);
   }
   $("#burst").setAttribute("d", `M${Array.from({ length: 48 }, (_, k) => { const r = k % 2 ? 86 : 98, a = (k * Math.PI) / 24; return `${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join("L")}z`);
   $("#wave").innerHTML = Array.from({ length: 34 }, (_, k) => `<i style="height:${Math.round(18 + 82 * Math.abs(Math.sin(k * 0.55) * Math.cos(k * 0.21)))}%;animation-delay:${-(k * 0.13).toFixed(2)}s"></i>`).join("");
