@@ -5,7 +5,8 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, movie = () => document.querySelector("#film video");
   const Ctx = window.AudioContext || window.webkitAudioContext, ctx = Ctx ? (window.heroCtx ||= new Ctx()) : null; // also for the counting numbers further down (app.js)
   const big = matchMedia("(min-width:941px)"), film = () => { const k = big.matches ? "" : "-phone", s = `img/studio-3d${k}.mp4?v=10`; if (video.getAttribute("src") !== s) { video.poster = `img/studio-3d${k}.webp?v=10`; video.src = s; } update(); };
-  let want = false, seen = true; window.heroQuiet = true;   // silent until the visitor presses the button (the owner's wish)
+  let want = false, seen = true; window.heroQuiet = false;   // the film is silent until the visitor presses the button; the counting numbers further down sound after the first click anywhere (browsers allow none before), unless the button turned the sound off (both the owner's wish)
+  for (const how of ["pointerup", "keydown"]) addEventListener(how, () => { if (ctx?.state === "suspended") ctx.resume(); }, { capture: true, passive: true });
 
   const label = () => {
     const on = want;

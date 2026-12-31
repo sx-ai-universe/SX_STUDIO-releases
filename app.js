@@ -244,7 +244,7 @@ if ($("#sky")) {
     const hush = (el) => { try { el.noise?.stop(); } catch {} el.noise = null; };
     const sing = async (el, from) => {
       const ctx = window.heroCtx, n = el.dataset.count;
-      if (!ctx || ctx.state !== "running" || window.heroQuiet) return;
+      const film = document.querySelector("#film video"); if (!ctx || ctx.state !== "running" || window.heroQuiet || film && !film.paused) return;   // (never two sounds at once)
       const bytes = await noise[n];
       if (!bytes) return;
       const sound = (el.sound ||= await ctx.decodeAudioData(bytes.slice(0))), late = (performance.now() - from) / 1000;
