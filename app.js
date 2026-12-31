@@ -121,9 +121,22 @@ const GUIDE = {
 const install = (s) => (s.install || []).map((x) => `${x.part ? `<div class="part"><div><h2>${x.part[0]}</h2><p>${x.part[1]}</p></div>${PART}</div>` : ""}<div class="install" id="install-${x.os}">${GUIDE[x.os] ? `<div class="part ${x.os}"><div><h2>${x.title}</h2><p>${x.lead}</p></div>${GUIDE[x.os]}</div>` : `<h2>${x.title}</h2>`}<ol class="steps" style="--r:${Math.ceil(x.steps.length / 2)}">${x.steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol></div>`).join("");
 // a download starts and the page goes to the steps for it
 // pictures and reviews above the place that was asked for arrive while the page is still moving and push it down: follow it until it stands still
-let goal = null, goalEnd = 0;
-const toGoal = () => { if (goal) goal.scrollIntoView(); };
-const goTo = (el) => { if (!el) return; goal = el; clearTimeout(goalEnd); goalEnd = setTimeout(() => { goal = null; }, 5000); toGoal(); };
+// one movement of our own: the browser's smooth scrolling began anew with every change of the page's height, and that looked like shaking
+let goal = null, goalEnd = 0, going = 0;
+const away = () => goal.getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) - (parseFloat(getComputedStyle(goal).scrollMarginTop) || 0);
+const move = (y) => { if (Math.abs(y) >= .5) scrollBy({ top: y, behavior: "instant" }); };
+const toGoal = () => { if (goal && !going) move(away()); };
+const goTo = (el) => {
+  if (!el) return; goal = el; clearTimeout(goalEnd); goalEnd = setTimeout(() => { goal = null; }, 5000); cancelAnimationFrame(going); going = 0;
+  if (document.hidden || matchMedia("(prefers-reduced-motion:reduce)").matches) return toGoal();
+  const D = Math.min(1100, 450 + Math.abs(away()) * .12), left = (t) => t < .5 ? 1 - 4 * t ** 3 : 4 * (1 - t) ** 3; let from = 0, before = 1;
+  const step = (now) => {
+    if (!goal) { going = 0; return; }
+    from ||= now; const t = Math.min(1, (now - from) / D), rest = left(t);   // (each step takes its share of the way that is left now, so a page that grows meanwhile does not matter)
+    move(away() * (1 - rest / before)); before = rest; going = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  going = requestAnimationFrame(step);
+};
 const me = document.querySelector("#about");
 if (me) { me.classList.add("wait"); new IntersectionObserver(([e]) => { if (e.isIntersecting) me.classList.remove("wait"); me.classList.toggle("go", e.isIntersecting); }, { threshold: .35 }).observe(me.querySelector(".face")); }
 // the running light of the review cards (style.css) also on every "Pro কিনুন" button and on the two boxes with the Pro price; made again when the search draws them anew
@@ -142,7 +155,7 @@ document.addEventListener("click", (e) => {
   const el = document.getElementById(a.hash.slice(1)); if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, "", a.hash); goTo(el);
 });
-document.addEventListener("click", (e) => { const a = e.target.closest("a[data-os]"), to = a && document.getElementById(`install-${a.dataset.os}`); if (to) setTimeout(() => to.scrollIntoView(), 300); });
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-os]"), to = a && document.getElementById(`install-${a.dataset.os}`); if (to) setTimeout(() => goTo(to), 300); });
 const osCards = (s) => s.downloads.map((d) => `<div class="oscard">${ICON[d.icon]}<div><h3>${d.os}</h3><p>${d.need}${d.size ? `, ${d.size}` : ""}</p></div>${d.link
   ? `<a class="btn sun" href="${esc(d.link)}"${d.open ? "" : ` data-os="${d.icon}"`}>${d.open ? `${d.os}-এ খুলুন` : `${d.os}-এর জন্য ডাউনলোড`}</a>` : `<span class="btn" aria-disabled="true">শীঘ্রই আসছে</span>`}${also(d)}${d.note ? `<p class="note">${d.note}</p>` : ""}</div>`).join("");
 const coming = (s) => s.coming ? `<div class="coming"><mark>${s.coming.tag}</mark><b>${s.coming.title}</b><p>${s.coming.text}</p></div>` : "";
@@ -253,6 +266,13 @@ if ($("#sky")) {
       }
     } }, { threshold: [0, 0.95], rootMargin: "-76px 0px 0px" });
     for (const el of document.querySelectorAll("[data-count]")) seen.observe(el);
+    // the number beside a text keeps the place of its widest digits while it counts: otherwise that text breaks into one line, two lines, one line and the whole page shakes
+    const room = () => { for (const el of document.querySelectorAll(".sounds [data-count]")) {
+      const was = el.textContent, end = (+el.dataset.count).toLocaleString("bn-BD"); el.style.removeProperty("--room"); let w = 0;
+      for (const d of "০১২৩৪৫৬৭৮৯") { el.textContent = end.replace(/[০-৯]/g, d); w = Math.max(w, el.offsetWidth); }
+      el.textContent = was; el.style.setProperty("--room", `${(w / parseFloat(getComputedStyle(el).fontSize)).toFixed(3)}em`);
+    } };
+    room(); document.fonts?.ready.then(room);
   }
   $("#os").innerHTML = osCards(s);
   $("#os").insertAdjacentHTML("beforebegin", coming(s));
