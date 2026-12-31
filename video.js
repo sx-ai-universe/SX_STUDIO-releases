@@ -2,8 +2,8 @@
 // in the quality that the connection can carry (master.m3u8: 480, 720, 1080). iPhone and Safari play such a list themselves, the others with hls.js.
 {
   const box = document.querySelector("#film");
-  // until the end of 2026 the film with the offer (video/d), from 1 January 2027 the one without a price (video/e); the date is the same as in data.js
-  const OFFER = Date.now() < Date.parse("2027-01-01T00:00:00+06:00"), DIR = OFFER ? "video/d" : "video/e";
+  // the film without a price (video/e); video/d says 499 Tk, an offer that is over since 31 Dec 2026
+  const OFFER = false, DIR = OFFER ? "video/d" : "video/e";
   const FILM = `${DIR}/master.m3u8`, V = "4", END = OFFER ? 756.41 : 728.11;
   const PARTS = OFFER ? [[0, "এক নজরে"], [65.5, "ডাউনলোড ও ইনস্টল"], [102.5, "ড্যাশবোর্ড"], [140, "ক্যাপশন স্টুডিও"], [293.8, "YouTube Thumbnail"], [386.2, "ফাঁকা অংশ কাটা"], [428.8, "সাউন্ড ঠিক করা"], [457.9, "৩,৫০০ সাউন্ড ইফেক্ট"], [472.9, "৯,৫০০ মোশন গ্রাফিক্স"], [526.6, "কালার"], [541.5, "SX AI"], [619.4, "এক্সপোর্ট"], [633.7, "ফোনে চালানো"], [642, "ফ্রি আর Pro"], [684, "এই বছরের অফার"]]
     : [[0, "এক নজরে"], [65.5, "ডাউনলোড ও ইনস্টল"], [102.5, "ড্যাশবোর্ড"], [140, "ক্যাপশন স্টুডিও"], [293.8, "YouTube Thumbnail"], [382.6, "ফাঁকা অংশ কাটা"], [425.1, "সাউন্ড ঠিক করা"], [454.2, "৩,৫০০ সাউন্ড ইফেক্ট"], [469.2, "৯,৫০০ মোশন গ্রাফিক্স"], [522.9, "কালার"], [537.8, "SX AI"], [615.6, "এক্সপোর্ট"], [630, "ফোনে চালানো"], [638.2, "ফ্রি আর Pro"]];
