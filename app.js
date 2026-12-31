@@ -298,4 +298,21 @@ if ($("#product")) {
     <section class="band" style="padding-top:0"><div class="in needs"><h2>আপনার কম্পিউটারে চলবে?</h2><dl>${s.needs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>`;
   if (location.hash) goTo(document.getElementById(location.hash.slice(1)));
 }
+
+/* the thumbnails in the card: rows that pass slowly, one to the left, the next to the right; only what is seen is drawn */
+{ const box = $(".reel-t"); if (box) {
+  const c = box.firstElementChild, g = c.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, strips = [new Image(), new Image()];
+  let on = false, id = 0, at = 0, last = 0;
+  const draw = () => {
+    const W = c.width, H = c.height, gap = 14 / 188, n = Math.max(2, Math.round(H / W * 5.2)), h = H / (n + (n - 1) * gap), step = h * 350 / 188;
+    g.clearRect(0, 0, W, H);
+    for (let r = 0; r < n; r++) { const s = strips[r % 2]; if (!s.naturalWidth) continue;
+      const way = r % 2 ? -at : at, from = (((way + r * 3.4) % 11) + 11) % 11, y = r * h * (1 + gap);
+      for (let k = Math.floor(from); (k - from) * step < W; k++) g.drawImage(s, (k % 11) * 350, 0, 336, 188, (k - from) * step, y, h * 336 / 188, h); }
+  };
+  const size = () => { const r = box.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * k), h = Math.round(r.height * k); if (w && h && (w !== c.width || h !== c.height)) { c.width = w; c.height = h; } draw(); };
+  const tick = (t) => { at += Math.min(50, t - last) * 0.00014; last = t; draw(); id = on ? requestAnimationFrame(tick) : 0; };
+  strips.forEach((s) => { s.onload = draw; }); new ResizeObserver(size).observe(box);
+  new IntersectionObserver((e) => { on = e[e.length - 1].isIntersecting && !calm; if (e[e.length - 1].isIntersecting && !strips[0].src) strips.forEach((s, i) => { s.src = `img/thumbs-${i + 1}.webp`; }); if (on && !id) { last = performance.now(); id = requestAnimationFrame(tick); } }, { rootMargin: "200px" }).observe(box);
+} }
 }
