@@ -441,3 +441,5 @@ header .btn:has(small){flex-direction:column;gap:1px;line-height:1.2;padding-blo
 .hero .in>div:not(.show),.hero .hear{position:relative;z-index:2}.hero .hear{position:absolute}.hero .show{z-index:auto}body:has(.hero) header{background:#150731;box-shadow:0 1px 0 #ffffff17}
 @media(max-width:940px){.hero::before{background:linear-gradient(#120629f2,#120629d9 40%,#12062900 72%)}}
 @media(min-width:3000px) and (min-aspect-ratio:3/1){.hero::before{background:radial-gradient(46% 95% at 61% 56%,#12062900 52%,#120629b8 82%,#120629f2 100%)}}
+/* terms.html */
+.terms .in{max-width:820px}.terms h1{font-size:clamp(36px,5vw,60px)}.terms .in>p{margin-top:16px;font-size:19px}.terms ol{list-style:none;counter-reset:t;margin:36px 0;padding:0;display:grid;gap:16px}.terms li{counter-increment:t;background:var(--soft);border-radius:22px;padding:22px 26px}.terms li h2{font-size:22px}.terms li h2::before{content:counter(t,bengali) ". "}.terms li p{margin-top:8px}.terms small{display:block;margin-top:14px;font-size:15px;color:var(--muted)}

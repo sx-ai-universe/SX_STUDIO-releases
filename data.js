@@ -1,6 +1,6 @@
 /* এই ফাইলটাই পুরো দোকান। নতুন সফটওয়্যার, দাম বা ডাউনলোড লিংক বদলাতে শুধু এখানে লিখুন। */
 const SHOP = {
-  email: "sxai.universe@gmail.com",
+  email: "sxstudiouniverse@gmail.com",
   facebook: "https://facebook.com/sxstudiouniverse",
   whatsapp: "01719456169",
   bkash: "01719456169",
@@ -20,12 +20,10 @@ const SOFTWARE = [
     short: "বাংলা ক্যাপশন, মোশন গ্রাফিক্স, সাউন্ড আর কালার, সব এক অ্যাপে। ইন্টারনেট ছাড়াও চলে।",
     price: 1999, usdt: 16, was: 4999, days: 0, // days 0 = একবার কিনলে লাইফটাইম; was = নিয়মিত দাম, কাটা দাগ দিয়ে দেখায়
     offer: { next: 4999, usdt: 40, ends: "2027-01-11T00:00:00+06:00" }, // ১০ জানুয়ারি রাত ১২টা পর্যন্ত অফার; তারপর দাম নিজেই next হয়ে যায় (was-এর সমান বলে তখন আর ছাড় লেখা থাকে না)
-    // ডাউনলোডের ওপরে ঘোষণা; আপডেট এসে গেলে এই লাইনটা মুছে দিন
-    coming: { tag: "নতুন আপডেট আসছে", title: "দারুণ কিছু নিয়ে আসছি, একটু অপেক্ষা করুন", text: "SX Studio-তে অনেক নতুন ফিচার যোগ হচ্ছে। কাজ শেষ হলেই এখানে পেয়ে যাবেন।" },
     downloads: [
-      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 612 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
+      { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 662 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
-        also: { text: "অথবা পুরোটা ZIP ফাইলে (660 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
+        also: { text: "অথবা পুরোটা ZIP ফাইলে (711 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
       { os: "Mac", icon: "mac", need: "নতুন Mac (M1, M2, M3, M4 বা পরের), macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip",
         also: { text: "পুরোনো Mac (Intel চিপ)? এই ফাইলটা নামান (980 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac-Intel.zip" } },
@@ -41,7 +39,7 @@ const SOFTWARE = [
         ["ওয়াইফাই অফ করুন", "নামানো শেষ হলে ওয়াইফাই অফ করুন।"],
         ["সেটআপ খুলুন", "ডাবল ক্লিক করুন। Windows জিজ্ঞেস করলে “Run” চাপুন।"],
         ["ইনস্টল করুন", "“Install” চাপুন।"],
-        ["ওয়াইফাই অন করুন", "বাকিটা (612 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
+        ["ওয়াইফাই অন করুন", "বাকিটা (662 MB) নিজেই নেমে বসে যাবে। শেষ না হওয়া পর্যন্ত ওয়াইফাই অন রাখুন।"],
         ["“Retry” লেখা এলে", "ওয়াইফাই অন আছে কি না দেখে “Retry” চাপুন।"],
         ["ফোল্ডার বেছে দিন", "প্রথমবার SX Studio খুললে “Choose folder” চাপুন। পছন্দের ড্রাইভে (C: বাদে) একটা ফোল্ডার করে সেটা বেছে দিন। AI মডেল, এক্সপোর্ট, সব ওখানেই জমা হবে।"],
         ["AI মডেল নামান", "Download Library-তে যান। যে ঘরে “This PC” লেখা, তার নিচে “Install this set” চাপুন। নামা শেষ হলে AI ফিচারগুলো পাবেন।"],
@@ -49,7 +47,7 @@ const SOFTWARE = [
     }, {
       os: "mac", title: "Mac-এ ইনস্টলের নিয়ম", lead: "ZIP নামতে থাকুক, এই ফাঁকে নিচের ধাপগুলো দেখে নিন।",
       steps: [
-        ["ZIP ফাইল নামান", "“Mac-এর জন্য ডাউনলোড” বোতামে চাপ দিন (700 MB)। পুরোনো Intel Mac হলে বোতামের নিচের লিংকটা নিন (980 MB)। কোন চিপ, জানতে Apple মেনু ▸ About This Mac দেখুন।"],
+        ["ZIP ফাইল নামান", "“Mac-এর জন্য ডাউনলোড” বোতামে চাপ দিন (700 MB)। পুরোনো Intel Mac হলে বোতামের নিচের লিংকটা নিন (980 MB)। কোন চিপ, জানতে Apple মেনু ▸ About This Mac দেখুন।"],
         ["ZIP খুলুন", "ZIP ফাইলে ডাবল ক্লিক করুন।"],
         ["DMG খুলুন", "ভিতরের “SX Studio for Mac.dmg” ফাইলে ডাবল ক্লিক করুন।"],
         ["Applications-এ রাখুন", "SX Studio-কে টেনে Applications ফোল্ডারের উপর ছেড়ে দিন।"],
@@ -77,7 +75,6 @@ const SOFTWARE = [
       ],
     }],
     // ফ্রি আর Pro পাশাপাশি: [চিহ্ন, নাম, ফ্রি-তে, Pro-তে]; true = আছে, false = নেই
-    compareNote: "3D Motion Video, 3D আর এলিমেন্ট নতুন আপডেটে আসছে, আলাদা টাকা লাগবে না। Banner এখন Windows-এ।", // নতুন সেটআপ অনলাইনে গেলে এই লাইনটা মুছে দিন
     compare: [
       ["cc", "Auto Subtitle ভিডিও", "দিনে ২ মিনিট", "আনলিমিটেড"],
       ["film3d", "3D Motion Video", false, "আনলিমিটেড"],
@@ -92,7 +89,7 @@ const SOFTWARE = [
       ["size", "ডাউনলোড কোয়ালিটি", "1080p", "2K, 4K, 8K"],
       ["cut", "Silence & Cut", false, true],
       ["bolt", "Auto Cut System", false, true],
-      ["file", "Video to SRT & JSON", false, true],
+      ["file", "Transcript Studio (SRT, JSON)", "MP3, TXT", "সব ফাইল"],
       ["more", "অডিও, কালার, AI, বাকি সব টুল", true, true],
     ],
     needs: [["Windows", "Windows 10 বা 11 (64-bit)"], ["Mac", "নতুন (M1 বা পরের) আর পুরোনো (Intel), macOS 13 বা নতুন"], ["মেমরি", "কমপক্ষে 8 GB, 16 GB হলে ভালো"], ["জায়গা", "অ্যাপ 1.6 GB, AI মডেল 5–20 GB"], ["গ্রাফিক্স কার্ড", "না থাকলেও চলে। Windows-এ NVIDIA থাকলে অনেক দ্রুত"], ["ইন্টারনেট", "AI মডেল নামাতে আর Pro চালু করতে"]],
@@ -100,7 +97,7 @@ const SOFTWARE = [
       { id: "caption", name: "Auto Subtitle", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি সাবটাইটেল তৈরি করুন। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
       { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে থাম্বনেইল বানিয়ে দেয়। লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। Pro-তে আনলিমিটেড থাম্বনেইল। Windows আর Mac, দুটোতেই।" },
       { id: "cover", name: "YouTube Cover Design", cat: "color", art: "cover", text: "চ্যানেলের ব্যানার বানান কয়েক মিনিটে। একটা ডিজাইন বেছে নিজের নাম আর ছবি দিন, লেখা আর রঙ বদলান। টিভি, কম্পিউটার আর ফোনে কেমন দেখাবে, আগেই দেখে নিন। এখন Windows-এ।" },
-      { id: "motion3d", name: "3D Motion Video", cat: "motion", art: "motion3d", text: "ছবি বা ভিডিও আর ভয়েস দিন, সেকেন্ডেই তৈরি 3D ভিডিও। লেখা, দৃশ্য, সাউন্ড, সব নিজের মতো বদলানো যায়। এক্সপোর্ট শুধু Pro-তে। নতুন আপডেটে আসছে।" },
+      { id: "motion3d", name: "3D Motion Video", cat: "motion", art: "motion3d", text: "ছবি বা ভিডিও আর ভয়েস দিন, সেকেন্ডেই তৈরি 3D ভিডিও। লেখা, দৃশ্য, সাউন্ড, সব নিজের মতো বদলানো যায়। এক্সপোর্ট শুধু Pro-তে।" },
       { id: "motion", name: "Motion Graphics", cat: "motion", art: "motion", text: "তৈরি ডিজাইন বেছে নিন, লেখা আর রঙ বদলে ভিডিওতে বসিয়ে দিন। Pro-তে আনলিমিটেড মোশন গ্রাফিক্স।" },
       { id: "cut", name: "Silence & Auto Cut", cat: "video", art: "silence", text: "চুপ থাকা আর ভুল করে দুবার বলা অংশ খুঁজে দেয়। আপনি দেখে নিলে তবেই কাটে। শুধু Pro-তে।" },
       { id: "sfx", name: "Sound Effects", cat: "sound", art: "pads", text: "৩,৫০০ সাউন্ড, ৬০টা বিষয়ে সাজানো। হাসি, দরজা, হুশ, গাড়ি, সবই আছে।" },
@@ -114,8 +111,8 @@ const SOFTWARE = [
 ];
 
 const FAQ = [
-  ["টাকা ছাড়া কি ব্যবহার করা যায়?", "হ্যাঁ। বেশিরভাগ টুল ফ্রি। Auto Subtitle দিয়ে দিনে ২ মিনিটের ভিডিও ফ্রি, Pro নিলে যত খুশি। 3D Motion Video, Silence & Cut, Auto Cut System আর Video to SRT & JSON শুধু Pro-তে। Pro নিলে বাকি মোশন প্রিসেট আর সাউন্ড ইফেক্টগুলোও খুলে যায়।"],
-  ["ফোনে চলে?", "হ্যাঁ, iPhone আর Android দুটোতেই। Android-এর আলাদা অ্যাপ আছে, iPhone-এ Safari থেকে চলে। ফোনে ফ্রি প্রিসেট আর সাউন্ডগুলো আছে, সাবটাইটেলও বসানো যায়। কথা শুনে নিজে থেকে ক্যাপশন লেখা, চুপ থাকা অংশ কাটা আর Pro প্রিসেট শুধু কম্পিউটারে।"],
+  ["টাকা ছাড়া কি ব্যবহার করা যায়?", "হ্যাঁ। বেশিরভাগ টুল ফ্রি। Auto Subtitle দিয়ে দিনে ২ মিনিটের ভিডিও ফ্রি, Pro নিলে যত খুশি। 3D Motion Video, Silence & Cut আর Auto Cut System চালিয়ে দেখতে পারবেন, এক্সপোর্ট শুধু Pro-তে। Transcript Studio-তে MP3 আর TXT ফ্রি, বাকি ফাইল Pro-তে। Pro নিলে বাকি মোশন প্রিসেট আর সাউন্ড ইফেক্টগুলোও খুলে যায়।"],
+  ["ফোনে চলে?", "হ্যাঁ, iPhone আর Android দুটোতেই। Android-এর আলাদা অ্যাপ আছে, iPhone-এ Safari থেকে চলে। ফোনে ফ্রি প্রিসেট আর সাউন্ডগুলো আছে, কথা শুনে নিজে থেকে সাবটাইটেলও লেখে (প্রথমবার একটা ফাইল নামে, বাংলার জন্য 540 MB)। চুপ থাকা অংশ কাটা আর Pro প্রিসেট শুধু কম্পিউটারে।"],
   ["প্রতি মাসে টাকা দিতে হয়?", "না। ৳১,৯৯৯ একবার দিলেই Pro লাইফটাইম খোলা। পরে আর কোনো টাকা লাগে না।"],
   ["একটা Pro key কয়টা কম্পিউটারে চলে?", "একটায়। প্রতিটা key একটা কম্পিউটারের PC code দিয়ে বানানো হয়। key চালু করলে সেই কম্পিউটারের code আর নাম আমাদের কাছে আসে, যাতে এক key অন্য কোথাও না চলে। অন্যকে key দিলে আমরা সেটা বন্ধ করতে পারি।"],
   ["আমার ভিডিও কি ইন্টারনেটে যায়?", "না। ক্যাপশন, কাট, এক্সপোর্ট সব আপনার কম্পিউটারেই হয়। আসল ভিডিওটাও কখনো বদলায় না।"],
