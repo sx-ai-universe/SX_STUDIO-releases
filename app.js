@@ -125,7 +125,7 @@ const goTo = (el) => { if (!el) return; goal = el; clearTimeout(goalEnd); goalEn
 const me = document.querySelector("#about");
 if (me) { me.classList.add("wait"); new IntersectionObserver(([e]) => { if (e.isIntersecting) me.classList.remove("wait"); me.classList.toggle("go", e.isIntersecting); }, { threshold: .35 }).observe(me.querySelector(".face")); }
 // the running light of the review cards (style.css) also on every "Pro কিনুন" button and on the two boxes with the Pro price; made again when the search draws them anew
-const light = () => { for (const el of document.querySelectorAll(".btn[href$='#buy'], .flag, .plan.pro")) if (!el.querySelector(":scope > .rv-light")) {
+const light = () => { for (const el of document.querySelectorAll("header .btn, .btn[href$='#buy'], .flag, .plan.pro")) if (!el.querySelector(":scope > .rv-light")) {
   el.classList.add("lit");
   for (const k of el.matches(".plan") ? ["rv-glow", "rv-light"] : ["rv-light"]) { const l = document.createElement("i"); l.className = k; l.ariaHidden = "true"; l.style.setProperty("--at", `-${Math.round(performance.now() % 6000)}ms`); el.append(l); }
 } };
@@ -147,8 +147,16 @@ const coming = (s) => s.coming ? `<div class="coming"><mark>${s.coming.tag}</mar
 const downloads = (s) => `${coming(s)}<div class="dl">${s.downloads.map((d) => d.link
   ? `<a class="btn sun" href="${esc(d.link)}"${d.open ? "" : ` data-os="${d.icon}"`}><span>${d.open ? "খুলুন" : "ডাউনলোড"}</span><span>${d.os}</span></a>${also(d)}${d.note ? `<small>${d.note}</small>` : ""}`
   : `<span class="btn" aria-disabled="true"><span>${d.os}</span><span>শীঘ্রই আসছে</span></span>`).join("")}</div>`;
-const plans = (s) => `<div class="plan"><h3>ফ্রি</h3><div class="cost"><b>৳০</b></div><ul>${s.free.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn" href="index.html#download">ডাউনলোড</a></div>
-  <div class="plan pro"><h3>Pro</h3>${offer(s) || `<div class="cost"><b>৳${bn(s.price)}</b> / ${term(s)}</div>`}<ul>${s.pro.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn sun" href="index.html#buy">Pro কিনুন</a></div>`;
+// free and Pro side by side, in the look of the software's own Pro card; the yellow button of the menu leads here first, then on to the order card
+const SIGN = { cc: `<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 10.500a2 2 0 1 0 0 3M17 10.500a2 2 0 1 0 0 3"/>`, image: `<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 17 5-4 3 2.500 4-4 5 4.500"/>`, save: `<path d="M12 4v10m-4-4 4 4 4-4M5 19h14"/>`,
+  motion: `<path d="m12 3 9 5-9 5-9-5zM4 12.500l8 4.500 8-4.500M4 16.500 12 21l8-4.500"/>`, sound: `<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>`, cut: `<circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500 20 17M8 15.500 20 7"/>`, bolt: `<path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/>`,
+  file: `<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>`, more: `<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><path d="M16.750 13.500v6.500M13.500 16.750H20"/>` };
+const CROWN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.500 7.500 11 12 4.500 16.500 11 21 7.500 19.200 17H4.800zM5 18.500h14v2H5z"/></svg>`;
+const has = (v) => v === true ? `<svg class="yes" viewBox="0 0 24 24" role="img" aria-label="আছে"><circle cx="12" cy="12" r="11"/><path d="m7 12.500 3.300 3.300L17 9"/></svg>` : v === false ? `<svg class="no" viewBox="0 0 24 24" role="img" aria-label="নেই"><path d="m8 8 8 8M16 8l-8 8"/></svg>` : v;
+const plans = (s) => `<div class="plan pro"><div class="pro-l"><h3><i>${CROWN}</i>${s.name.split(" ")[0]} Pro<b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 8.500c-5 0-5 7 0 7 4 0 5-7 9-7 5 0 5 7 0 7-4 0-5-7-9-7z"/></svg>আনলিমিটেড</b></h3>${offer(s) || `<div class="cost"><b>৳${bn(s.price)}</b> / ${term(s)}</div>`}
+    <a class="btn sun" href="index.html#buy">Pro কিনুন</a><small>${s.days ? "" : "একবার কিনলে আর কোনো টাকা লাগে না। "}একটা key একটা কম্পিউটারে চলে।</small></div>
+  <table class="pro-r"><thead><tr><th scope="col">যা যা পাবেন</th><th scope="col">ফ্রি</th><th scope="col"><span>${CROWN}Pro</span></th></tr></thead>
+    <tbody>${s.compare.map(([k, n, a, b]) => `<tr><th scope="row"><div><i><svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[k]}</svg></i><span>${n}</span></div></th><td>${has(a)}</td><td${b === "আনলিমিটেড" ? ` class="un"` : ""}>${has(b)}</td></tr>`).join("")}</tbody></table></div>`;
 
 const WA = `<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 const waLink = (text) => `https://wa.me/88${SHOP.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
@@ -246,7 +254,6 @@ if ($("#sky")) {
     if (b && d) { b.href = d.link; b.textContent = d.open ? `${d.os}-এ খুলুন` : `${d.os} অ্যাপ নামান (${d.size})`; if (!d.open) b.dataset.os = d.icon; } }
   $("#os").insertAdjacentHTML("afterend", install(s));
   $("#plans").innerHTML = plans(s);
-  $("#steps").insertAdjacentHTML("beforebegin", offer(s));
   $("#steps").innerHTML = `<li><b>PC code নিন</b>SX Studio খুলে “Upgrade to Lifetime” (লাইফটাইম আপগ্রেড) চাপুন, ৮ অক্ষরের একটা কোড দেখাবে।</li>
     <li><b>টাকা পাঠান</b>অর্ডার কার্ডে bKash, Nagad বা Binance বেছে নিন। কোথায় কত পাঠাবেন, সেখানেই দেখাবে।</li>
     <li><b>মেসেজ পাঠান</b>কার্ডের ঘরগুলো পূরণ করে মেসেজটা WhatsApp, ইমেইল বা <a href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>-এ পাঠান।</li>
@@ -277,7 +284,7 @@ if ($("#product")) {
   $("#product").innerHTML = `<section class="band phead"><div class="in"><div><div class="n"><img src="${s.logo}" alt=""><h1>${s.name}</h1></div><p>${s.short}</p>${downloads(s)}</div><div>${s.shot ? `<img class="shot" src="${s.shot}" alt="${s.name}-র স্ক্রিন">` : pic("tp-video-o1-1")}</div></div></section>
     ${s.install ? `<section class="band" style="padding-bottom:0"><div class="in">${install(s)}</div></section>` : ""}
     <section class="band"><div class="in"><h2>ভিতরে যা আছে</h2>${(s.tools || []).map((t) => `<article class="tool" id="${t.id}">${face(t)}<div><h3>${t.name}</h3><p>${t.text}</p></div></article>`).join("")}</div></section>
-    <section class="band" style="padding-top:0"><div class="in"><h2>দাম</h2><div class="plans">${plans(s).replace(/<a class="btn" [^]*?<\/a>/, "")}</div></div></section>
+    <section class="band prices"><div class="in"><h2>Pro কিনলে যা যা পাবেন</h2><div class="plans">${plans(s)}</div></div></section>
     <section class="band" style="padding-top:0"><div class="in needs"><h2>আপনার কম্পিউটারে চলবে?</h2><dl>${s.needs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>`;
   if (location.hash) goTo(document.getElementById(location.hash.slice(1)));
 }

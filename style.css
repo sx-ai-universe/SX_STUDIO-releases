@@ -125,11 +125,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:17px}
 .oscard svg{width:72px;height:72px;color:var(--sun)}.oscard h3{font-size:34px}.oscard .btn,.oscard .note,.oscard .also{grid-column:1/-1}.also{color:inherit;font-weight:600;text-underline-offset:4px}.oscard{align-content:start}
 .phone{background:var(--v);color:#fff;border-radius:28px;padding:clamp(26px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}.phone p{font-size:19px;margin:16px 0 24px;max-width:34em}.phone dl{margin-top:20px}.phone dl div{border-color:#fff3;grid-template-columns:6em 1fr}.phone dl div:last-child{border:0;padding-bottom:0}
 .phone figure{margin:0;display:grid;gap:12px;justify-items:center;font-weight:500}.phone figure img{border-radius:20px;background:#fff}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
-.plan{border-radius:28px;padding:clamp(26px,3.4vw,44px);background:var(--soft);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.plan.pro{background:var(--v);color:#fff}.plan .cost b{font-size:54px;line-height:1}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;flex:1}.plan li{padding-left:32px;position:relative}
-.plan li::before{content:"";position:absolute;left:4px;top:.45em;width:14px;height:7px;border:solid currentColor;border-width:0 0 3px 3px;rotate:-45deg}
+.plans{margin-top:36px}.plan{border-radius:28px}.plan .cost b{font-size:54px;line-height:1}
 
 .buy{background:var(--sun)}.buy .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,72px);align-items:start}
 .steps{margin:30px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}
@@ -159,7 +155,7 @@ dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:9em 1fr;gap:1
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:44px}.tool:nth-child(odd) .pic{order:2}.tool .pic{border-radius:28px}.tool p{font-size:19px;margin-top:12px}.tool h3{font-size:32px}
 
 @media(max-width:940px){.phone{grid-template-columns:minmax(0,1fr)}.phone figure{justify-self:center}header nav{display:none}.hero .in,.flag,.wall .in,.buy .in,.faq .in,.phead .in,.needs{grid-template-columns:minmax(0,1fr)}.hero .in{padding-top:36px}.show{margin-top:14px;max-width:720px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{max-width:520px}.sounds{grid-template-columns:minmax(0,1fr)}.wave{justify-content:flex-start}}
-@media(max-width:620px){.hear{font-size:14px;gap:5px;min-height:38px;padding:2px 12px 2px 8px;right:22%}.hear svg{width:18px;height:18px}.scr{border-radius:10px}.scr img{border-radius:5px}.pc i{height:24px}.ph{border-radius:14px}.ph img{border-radius:11px}.phone figure{display:none}.wafab{padding:0;width:58px;height:58px;justify-content:center;right:14px;bottom:14px}.wafab span{display:none}footer{padding-bottom:96px}body{font-size:16px}.grid,.plans,.os,.tool{grid-template-columns:minmax(0,1fr)}.tool:nth-child(odd) .pic{order:0}.big{font-size:min(26vw,140px)}.sounds .big{font-size:min(23vw,120px)}.logo{font-size:17px;gap:7px}.logo svg{width:42px;height:42px;margin:-2px 0}header .in{gap:12px}header .btn{padding:6px 14px}.find{flex:1 1 100%}.hero .btn{flex:1 1 100%}dl div{grid-template-columns:7em 1fr}}
+@media(max-width:620px){.hear{font-size:14px;gap:5px;min-height:38px;padding:2px 12px 2px 8px;right:22%}.hear svg{width:18px;height:18px}.scr{border-radius:10px}.scr img{border-radius:5px}.pc i{height:24px}.ph{border-radius:14px}.ph img{border-radius:11px}.phone figure{display:none}.wafab{padding:0;width:58px;height:58px;justify-content:center;right:14px;bottom:14px}.wafab span{display:none}footer{padding-bottom:96px}body{font-size:16px}.grid,.os,.tool{grid-template-columns:minmax(0,1fr)}.tool:nth-child(odd) .pic{order:0}.big{font-size:min(26vw,140px)}.sounds .big{font-size:min(23vw,120px)}.logo{font-size:17px;gap:7px}.logo svg{width:42px;height:42px;margin:-2px 0}header .in{gap:12px}header .btn{padding:6px 14px}.find{flex:1 1 100%}.hero .btn{flex:1 1 100%}dl div{grid-template-columns:7em 1fr}}
 /* big monitors: everything grows with the screen, so nothing sits small in the middle */
 @media(min-width:1600px){:root{--z:1.18}}
 @media(min-width:1850px){:root{--z:1.36}}
@@ -375,7 +371,7 @@ body{zoom:var(--z)}
 .deal mark,.cut mark{background:#ff2e63;color:#fff;border-radius:99px;padding:3px 14px;font-weight:700;white-space:nowrap}.deal-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.deal-p b{font-size:21px}.deal s{font-size:30px;opacity:.75;text-decoration-color:#ff2e63;text-decoration-thickness:3px}.deal strong{font-size:56px;line-height:1.1;color:var(--sun)}
 .left{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.left em{grid-column:1/-1;font-style:normal;font-weight:700;text-align:left}.left span{background:#ffffff1f;border-radius:14px;padding:8px 2px;font-size:15px}.left b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
 .cost s{opacity:.6;text-decoration-color:#ff2e63;text-decoration-thickness:3px}.cost .left{max-width:400px;margin-top:16px}.cost .left em{font-size:18px;color:var(--ink)}.cost .left span{background:var(--ink);color:#fff}.cost .left b{color:var(--sun)}.cut{display:block;margin-top:8px;font-size:16px;font-weight:600}.buy .deal{margin-top:26px}
-.plan ul{align-content:start}
+
 /* the offer in the yellow button of the menu */
 header .btn:has(small){flex-direction:column;gap:1px;line-height:1.2;padding-block:5px 6px;white-space:nowrap}header .btn small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}header .btn mark{background:#ff2e63;color:#fff;border-radius:99px;padding:1px 8px}
 @media(min-width:941px) and (max-width:1340px),(max-width:400px){header .btn small span{display:none}}header nav{white-space:nowrap}
@@ -405,3 +401,22 @@ header .btn:has(small){flex-direction:column;gap:1px;line-height:1.2;padding-blo
 @media(max-width:560px){.two:has(label){grid-template-columns:minmax(0,1fr)}.way{padding:14px}.way .to .no{font-size:clamp(18px,5.6vw,22px)}.way .copy{margin-left:8px;padding:2px 11px}#order .btn.line{font-size:15px}}
 
 .wafab:empty{display:none}
+
+/* what Pro opens: the look of the software's own Pro card. Left the price, right free and Pro side by side, the Pro column lit */
+.prices{background:radial-gradient(60% 70% at 78% 0,#43189e 0,#0000 70%),radial-gradient(50% 60% at 8% 100%,#3a1290 0,#0000 70%),#120629;color:#fff}
+.plan.pro{display:grid;grid-template-columns:minmax(330px,5fr) minmax(0,9fr);background:#1b0d3b;color:#fff;box-shadow:0 40px 90px -40px #000}
+.pro-l{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding:clamp(22px,2.6vw,36px);border-radius:27px 0 0 27px;background:linear-gradient(165deg,#6a2bf0,#3d12a0 55%,#260a68)}
+.pro-l h3{display:flex;align-items:center;gap:13px;font-size:29px;line-height:1.2}.pro-l h3 i{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(140deg,#ffe27a,#ffb300);color:#2a1300;box-shadow:0 10px 26px -8px #ffb300}.pro-l h3 svg{width:29px;height:29px}
+.pro-l .deal{background:none;padding:0;border-radius:0;max-width:none}.pro-l .btn{min-height:60px;font-size:21px;margin-top:auto}.pro-l small{font-size:15px;line-height:1.55;color:#ddd0ff}.pro-l .left span{background:#0d032c73}
+.pro-r{width:calc(100% - 2*clamp(14px,2vw,30px));margin:clamp(14px,1.8vw,24px) clamp(14px,2vw,30px);border-collapse:separate;border-spacing:0;text-align:center;font-size:17px;line-height:1.35}
+.pro-r th,.pro-r td{padding:0 10px;height:58px;border-bottom:1px solid #ffffff17;font-weight:400}.pro-r tbody tr:last-child>*{border-bottom:0}
+.pro-r tr>:first-child{text-align:left;padding-left:4px}.pro-r tr>:nth-child(2){width:23%;color:#b9a9de}.pro-r tr>:nth-child(3){width:27%;background:linear-gradient(#7a35e84d,#7a35e84d);border-inline:1.500px solid #a46bff80;font-weight:700;color:#fff}
+.pro-r thead th{height:56px;font-size:17px;color:#cdbcf7}.pro-r thead tr>:nth-child(3){border-top:1.500px solid #a46bff80;border-radius:18px 18px 0 0}.pro-r tbody tr:last-child>:nth-child(3){border-bottom:1.500px solid #a46bff80;border-radius:0 0 18px 18px}
+.pro-r thead span{display:inline-flex;align-items:center;gap:7px;padding:5px 16px 5px 12px;border-radius:99px;background:linear-gradient(120deg,#ffe27a,#ffb300);color:#2a1300;font-weight:700}.pro-r thead svg{width:19px;height:19px}
+.pro-r tbody th{font-weight:500}.pro-r tbody th div{display:flex;align-items:center;gap:13px}.plan.pro .pro-r .un{color:var(--sun)}.pro-r tbody i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#ffffff12;color:#c9a9ff}.pro-r tbody i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.pro-r .yes,.pro-r .no{display:block;width:26px;height:26px;margin:auto;fill:none;stroke:#fff;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}.pro-r .yes circle{fill:#22b565;stroke:none}.pro-r .no{stroke:#8d7bb8}.pro-r tr>:nth-child(2) .yes circle{fill:#ffffff24}
+@media(max-width:1020px){.plan.pro{grid-template-columns:minmax(0,1fr)}.pro-l{border-radius:27px 27px 0 0}}
+@media(max-width:620px){.pro-r{font-size:15px}.pro-r th,.pro-r td{padding:0 5px}.pro-r tbody th div{gap:9px;line-height:1.3}.pro-r tbody i{width:30px;height:30px;border-radius:9px}.pro-r tbody i svg{width:18px;height:18px}.pro-r tr>:nth-child(2){width:22%}.pro-r tr>:nth-child(3){width:29%}.pro-r thead th{font-size:15px}}
+.pro-l h3{flex-wrap:wrap}.pro-l h3 b{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 10px;border:1px solid #ffd02e80;border-radius:99px;background:#ffd02e24;color:var(--sun);font-size:16px;font-weight:600}.pro-l h3 b svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.200}
+.pro-l .deal:not(:has(.left)) strong{font-size:74px}.pro-l .deal:not(:has(.left)){gap:18px;margin-top:10px}
+@media(max-width:620px){.pro-l h3{font-size:23px;gap:10px}.pro-l h3 i{width:42px;height:42px}.pro-l h3 b{font-size:14px;padding:4px 11px 4px 8px;gap:5px}.pro-l .deal p:first-child{font-size:18px}}
