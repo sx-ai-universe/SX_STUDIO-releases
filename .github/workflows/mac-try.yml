@@ -1,0 +1,32 @@
+# Only installs the small setup that is already in the release (trial name) and opens it once.
+name: Mac try
+on:
+  push:
+    branches: [mac-small]
+    paths: [try.txt]
+permissions:
+  contents: read
+jobs:
+  open:
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { on: [macos-14, macos-15, macos-26] } }
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          mkdir out; gh release download mac-test-1 -p SX-Studio-for-Mac.new.zip -O z.zip; python3 -c "import zipfile; zipfile.ZipFile('z.zip').extractall('z')"; rm z.zip; ls -l z
+      - name: Install it and open it
+        run: |
+          set -euo pipefail
+          hdiutil attach -quiet -nobrowse "z/SX Studio for Mac.dmg"
+          ditto "/Volumes/SX Studio/SX Studio.app" "/Applications/SX Studio.app"
+          hdiutil detach -quiet "/Volumes/SX Studio" || true
+          codesign --verify --strict "/Applications/SX Studio.app" && echo "signature ok"
+          open -a "/Applications/SX Studio.app" --args --remote-debugging-port=9333
+          node try.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'out-${{ matrix.on }}', path: out, retention-days: 3 }
