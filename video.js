@@ -2,11 +2,9 @@
 // in the quality that the connection can carry (master.m3u8: 480, 720, 1080). iPhone and Safari play such a list themselves, the others with hls.js.
 {
   const box = document.querySelector("#film");
-  // the film without a price (video/e); video/d says 499 Tk, an offer that is over since 31 Dec 2026
-  const OFFER = false, DIR = OFFER ? "video/d" : "video/e";
-  const FILM = `${DIR}/master.m3u8`, V = "4", END = OFFER ? 756.41 : 728.11;
-  const PARTS = OFFER ? [[0, "এক নজরে"], [65.5, "ডাউনলোড ও ইনস্টল"], [102.5, "ড্যাশবোর্ড"], [140, "ক্যাপশন স্টুডিও"], [293.8, "YouTube Thumbnail"], [386.2, "ফাঁকা অংশ কাটা"], [428.8, "সাউন্ড ঠিক করা"], [457.9, "৩,৫০০ সাউন্ড ইফেক্ট"], [472.9, "৯,৫০০ মোশন গ্রাফিক্স"], [526.6, "কালার"], [541.5, "SX AI"], [619.4, "এক্সপোর্ট"], [633.7, "ফোনে চালানো"], [642, "ফ্রি আর Pro"], [684, "এই বছরের অফার"]]
-    : [[0, "এক নজরে"], [65.5, "ডাউনলোড ও ইনস্টল"], [102.5, "ড্যাশবোর্ড"], [140, "ক্যাপশন স্টুডিও"], [293.8, "YouTube Thumbnail"], [382.6, "ফাঁকা অংশ কাটা"], [425.1, "সাউন্ড ঠিক করা"], [454.2, "৩,৫০০ সাউন্ড ইফেক্ট"], [469.2, "৯,৫০০ মোশন গ্রাফিক্স"], [522.9, "কালার"], [537.8, "SX AI"], [615.6, "এক্সপোর্ট"], [630, "ফোনে চালানো"], [638.2, "ফ্রি আর Pro"]];
+  // the film of 1 Jan 2027 (video/f), no price in it; before: video/e
+  const DIR = "video/f", FILM = `${DIR}/master.m3u8`, V = "5", END = 516.17;
+  const PARTS = [[0, "এক নজরে"], [36, "অটো সাবটাইটেল"], [82.5, "স্টাইলিশ সাবটাইটেল"], [105.4, "Transcript Studio"], [117.1, "3D Motion Video"], [162.1, "থাম্বনেইল আর কভার"], [207.6, "মোশন গ্রাফিক্স"], [247, "৩,৫০০ সাউন্ড ইফেক্ট"], [264.6, "ফাঁকা অংশ কাটা"], [307.5, "সাউন্ড আর ভয়েস"], [330.6, "কালার"], [341.6, "এক্সপোর্ট"], [355.4, "SX AI"], [392.3, "ফোনে চালানো"], [398.7, "ফ্রি আর Pro"], [463.1, "ডাউনলোড ও ইনস্টল"]];
   const bn = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
   const time = (s) => bn(`${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`);
   const I = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
