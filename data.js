@@ -24,9 +24,9 @@ const SOFTWARE = [
       { os: "Windows", icon: "win", need: "Windows 10 বা 11 (64-bit)", size: "3 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। বাকি 662 MB সেটআপ নিজেই নামায়। Edge আটকালে “Keep”, আর Windows জিজ্ঞেস করলে “Run” চাপুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.exe",
         also: { text: "অথবা পুরোটা ZIP ফাইলে (711 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/windows-test-1/SX-Studio-Setup.zip" } },
-      { os: "Mac", icon: "mac", need: "নতুন Mac (M1, M2, M3, M4 বা পরের), macOS 13+", size: "700 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
+      { os: "Mac", icon: "mac", need: "নতুন Mac (M1, M2, M3, M4 বা পরের), macOS 13+", size: "756 MB", note: "টেস্ট কপি, পাসওয়ার্ড লাগে না। নামানোর পর ZIP ফাইলটা খুলুন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac.zip",
-        also: { text: "পুরোনো Mac (Intel চিপ)? এই ফাইলটা নামান (980 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac-Intel.zip" } },
+        also: { text: "পুরোনো Mac (Intel চিপ)? এই ফাইলটা নামান (1030 MB)", link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/mac-test-1/SX-Studio-for-Mac-Intel.zip" } },
       { os: "Android", icon: "android", need: "Android 8 বা নতুন (64-bit)", size: "110 MB", note: "ফোনের জন্য ছোট অ্যাপ, ফ্রি, পাসওয়ার্ড লাগে না। নামানোর পর ফাইলটা খুলুন। ফোন অনুমতি চাইলে “Install unknown apps” চালু করে দিন।",
         link: "https://github.com/sx-ai-universe/SX_STUDIO-releases/releases/download/android-1/SX.Studio.apk" },
       { os: "iPhone", icon: "iphone", need: "iOS 16.4 বা নতুন", size: "", open: true, note: "iPhone-এ ডাউনলোড লাগে না। Safari-তে খুলে Share চাপুন, তারপর “Add to Home Screen”।",
@@ -47,7 +47,7 @@ const SOFTWARE = [
     }, {
       os: "mac", title: "Mac-এ ইনস্টলের নিয়ম", lead: "ZIP নামতে থাকুক, এই ফাঁকে নিচের ধাপগুলো দেখে নিন।",
       steps: [
-        ["ZIP ফাইল নামান", "“Mac-এর জন্য ডাউনলোড” বোতামে চাপ দিন (700 MB)। পুরোনো Intel Mac হলে বোতামের নিচের লিংকটা নিন (980 MB)। কোন চিপ, জানতে Apple মেনু ▸ About This Mac দেখুন।"],
+        ["ZIP ফাইল নামান", "“Mac-এর জন্য ডাউনলোড” বোতামে চাপ দিন (756 MB)। পুরোনো Intel Mac হলে বোতামের নিচের লিংকটা নিন (1030 MB)। কোন চিপ, জানতে Apple মেনু ▸ About This Mac দেখুন।"],
         ["ZIP খুলুন", "ZIP ফাইলে ডাবল ক্লিক করুন।"],
         ["DMG খুলুন", "ভিতরের “SX Studio for Mac.dmg” ফাইলে ডাবল ক্লিক করুন।"],
         ["Applications-এ রাখুন", "SX Studio-কে টেনে Applications ফোল্ডারের উপর ছেড়ে দিন।"],
@@ -96,7 +96,7 @@ const SOFTWARE = [
     tools: [
       { id: "caption", name: "Auto Subtitle", cat: "caption", art: "caption", text: "ভিডিওর কথা শুনে বাংলা আর ইংরেজি সাবটাইটেল তৈরি করুন। যুক্তাক্ষর ঠিক থাকে, শব্দ ধরে ধরে রঙ বদলায়।" },
       { id: "thumbnail", name: "YouTube Thumbnail", cat: "color", art: "thumb", text: "একটা ছবি দিন, AI মানুষটাকে আলাদা করে থাম্বনেইল বানিয়ে দেয়। লেখা, রঙ, ছবি, প্রতিটা অংশ ধরে বদলান। Pro-তে আনলিমিটেড থাম্বনেইল। Windows আর Mac, দুটোতেই।" },
-      { id: "cover", name: "YouTube Cover Design", cat: "color", art: "cover", text: "চ্যানেলের ব্যানার বানান কয়েক মিনিটে। একটা ডিজাইন বেছে নিজের নাম আর ছবি দিন, লেখা আর রঙ বদলান। টিভি, কম্পিউটার আর ফোনে কেমন দেখাবে, আগেই দেখে নিন। এখন Windows-এ।" },
+      { id: "cover", name: "YouTube Cover Design", cat: "color", art: "cover", text: "চ্যানেলের ব্যানার বানান কয়েক মিনিটে। একটা ডিজাইন বেছে নিজের নাম আর ছবি দিন, লেখা আর রঙ বদলান। টিভি, কম্পিউটার আর ফোনে কেমন দেখাবে, আগেই দেখে নিন। এখন Windows আর Mac-এ।" },
       { id: "motion3d", name: "3D Motion Video", cat: "motion", art: "motion3d", text: "ছবি বা ভিডিও আর ভয়েস দিন, সেকেন্ডেই তৈরি 3D ভিডিও। লেখা, দৃশ্য, সাউন্ড, সব নিজের মতো বদলানো যায়। এক্সপোর্ট শুধু Pro-তে।" },
       { id: "motion", name: "Motion Graphics", cat: "motion", art: "motion", text: "তৈরি ডিজাইন বেছে নিন, লেখা আর রঙ বদলে ভিডিওতে বসিয়ে দিন। Pro-তে আনলিমিটেড মোশন গ্রাফিক্স।" },
       { id: "cut", name: "Silence & Auto Cut", cat: "video", art: "silence", text: "চুপ থাকা আর ভুল করে দুবার বলা অংশ খুঁজে দেয়। আপনি দেখে নিলে তবেই কাটে। শুধু Pro-তে।" },
